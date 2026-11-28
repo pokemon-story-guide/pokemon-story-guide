@@ -30,6 +30,11 @@ def get_recommendation(pokemon_id: int, trainer_id: str) -> dict:
     if trainer is None:
         raise HTTPException(status_code=404, detail="존재하지 않는 인물입니다.")
 
+    return _evaluate(pokemon_id, pokemon, trainer, pokemon_by_id)
+
+
+def _evaluate(pokemon_id: int, pokemon: dict, trainer: dict, pokemon_by_id: dict) -> dict:
+    """이미 읽어 둔 포켓몬·트레이너 데이터로 한 쌍을 평가합니다. 데이터를 다시 읽지 않습니다."""
     _validate_pokemon(pokemon)
     party = []
     for member in trainer["party"]:
@@ -41,7 +46,7 @@ def get_recommendation(pokemon_id: int, trainer_id: str) -> dict:
     evaluation = evaluate_against_party(pokemon["types"], party)
     return {
         "pokemon_id": pokemon_id,
-        "trainer_id": trainer_id,
+        "trainer_id": trainer["id"],
         "score": evaluation["score"],
         "rating": evaluation["rating"],
         "rating_label": evaluation["rating_label"],
@@ -59,9 +64,9 @@ def get_trainer_evaluations(pokemon_id: int, category: str | None = None) -> dic
     _validate_pokemon(pokemon)
 
     items = []
-    # 같은 계산 기준을 유지하려고 트레이너마다 기존 평가 함수를 그대로 사용합니다.
+    # 개별 평가와 같은 계산(_evaluate)을 쓰되, 위에서 한 번 읽은 데이터를 재사용합니다.
     for trainer in trainer_service.get_trainers(category):
-        evaluation = get_recommendation(pokemon_id, trainer["id"])
+        evaluation = _evaluate(pokemon_id, pokemon, trainer, pokemon_by_id)
         items.append({
             "trainer_id": trainer["id"],
             "trainer_name": trainer["name"],
