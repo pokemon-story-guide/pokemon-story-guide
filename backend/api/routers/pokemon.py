@@ -4,8 +4,9 @@ from fastapi import APIRouter, HTTPException, Path, Query
 
 from api.schemas.location import Location
 from api.schemas.overall_recommendation import OverallRecommendation
+from api.schemas.recommended_moves import RecommendedMoves
 from api.schemas.pokemon import PokemonCard, PokemonDetail, PokemonType, PokemonTypeMatchups
-from api.services import overall_recommendation_service, pokemon_service
+from api.services import overall_recommendation_service, pokemon_service, recommended_moves_service
 
 router = APIRouter(prefix="/pokemon", tags=["pokemon"])
 
@@ -193,3 +194,37 @@ def get_pokemon_type_matchups(
     if result is None:
         raise HTTPException(status_code=404, detail="존재하지 않는 포켓몬입니다.")
     return result
+
+
+@router.get(
+    "/{pokemon_id}/recommended-moves",
+    response_model=RecommendedMoves,
+    summary="레벨·상대별 추천 기술 최대 4개 조회",
+    description=(
+        "포켓몬 상세 화면에서 사용할 추천 기술을 조회합니다. 타입은 JSON에서 찾습니다.\n\n"
+        "**사용 예시**\n"
+        "- `/api/pokemon/35/recommended-moves?level=25&trainer_id=elesa`\n"
+        "- 레벨 생략: 전체 레벨업 기술이 대상이며, 현재 배울 수 있는 기술이라는 뜻은 아닙니다.\n"
+        "- 상대 생략: 기술 기대 위력과 포켓몬과 같은 타입의 보정만 반영합니다.\n\n"
+        "**추천 기준**\n"
+        "- 기대 위력 × 같은 타입 보정(1.5배) × 상대 파티 평균 타입 배율\n"
+        "- 서로 다른 타입을 먼저 고르고 남은 자리를 채우므로 단순 점수 상위 4개와 다를 수 있습니다.\n"
+        "- 레벨업 기술만 사용합니다. 변화기·기대 위력 1 이하·전체 상대에게 무효인 기술은 제외합니다.\n"
+        "- 추천 가능한 기술이 없으면 `200 OK`와 `moves: []`를 반환합니다.\n"
+        "- 점수는 피해량·승률이 아니며 실제 보유 기술·능력치·특성·명중률은 반영하지 않습니다."
+    ),
+    responses={
+        404: {"description": "포켓몬 또는 트레이너 ID가 존재하지 않습니다."},
+        422: {"description": "잘못된 ID 형식, 1~100 범위 밖 레벨 또는 빈 상대 ID입니다."},
+        500: {"description": "필수 습득 데이터 누락·잘못된 기술 참조 등 서버 데이터 오류입니다."},
+    },
+)
+def list_recommended_moves(
+    pokemon_id: Annotated[int, Path(ge=0, description="하나도감 ID. 0도 유효합니다.", examples=[35])],
+    level: Annotated[int | None, Query(ge=1, le=100, description="현재 레벨. 생략하면 전체 레벨업 기술을 사용합니다.", examples=[25])] = None,
+    trainer_id: Annotated[str | None, Query(min_length=1, pattern=r"^\S+$", description="상대 트레이너 ID. 생략하면 상대 상성을 반영하지 않습니다.", examples=["elesa"])] = None,
+):
+    try:
+        return recommended_moves_service.get_recommended_moves(pokemon_id, level, trainer_id)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise HTTPException(status_code=500, detail="추천 기술 계산에 필요한 데이터가 올바르지 않습니다.") from error
