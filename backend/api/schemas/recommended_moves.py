@@ -15,6 +15,7 @@ class RecommendedMove(BaseModel):
     super_effective_count: int = Field(ge=0, description="2배 이상 효과를 받는 상대 파티원 수. 같은 종도 각각 셉니다.")
     not_very_effective_count: int = Field(ge=0, description="0배를 제외하고 1배 미만 효과를 받는 상대 수.")
     no_effect_count: int = Field(ge=0, description="이 기술이 통하지 않는 상대 수. 상대를 생략하면 모든 상대 수는 0입니다.")
+    is_filler: bool = Field(description="1위 기술 점수의 절반 미만이라 빈 칸을 채우려고 고른 기술인지 여부. 화면에서 흐리게 표시할 수 있습니다.")
     reason: str = Field(description="선정에 사용한 같은 타입 보정과 상대 상성 설명.")
 
 

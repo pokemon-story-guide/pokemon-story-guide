@@ -5,17 +5,15 @@ from algorithm.type_chart import get_multiplier
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
-# 추천 기술 최대 개수
 MAX_MOVES = 4
 
-# 자속 보정: 포켓몬과 같은 타입의 기술은 위력 1.5배
 STAB_BONUS = 1.5
 
-# 이 값 이하인 기대 위력은 제외 (변화기 0, 위력 변동·조건부 기술 1)
 MIN_EXPECTED_POWER = 1
 
-# True면 서로 다른 타입의 기술을 먼저 고르고, 모자라면 같은 타입으로 채움
 PREFER_TYPE_COVERAGE = True
+
+FILLER_SCORE_RATIO = 0.5
 
 
 _MOVES_BY_ID: dict[int, dict] | None = None
@@ -106,4 +104,6 @@ def recommend_moves(
         if candidate not in selected:
             selected.append(candidate)
 
-    return sorted(selected, key=lambda c: (-c["score"], c["id"]))
+    result = sorted(selected, key=lambda c: (-c["score"], c["id"]))
+    top_score = result[0]["score"] if result else 0
+    return [{**move, "is_filler": move["score"] < top_score * FILLER_SCORE_RATIO} for move in result]

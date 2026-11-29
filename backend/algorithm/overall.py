@@ -11,12 +11,12 @@ def _group_key(opponent: dict) -> str:
     return opponent["id"]
 
 
-def evaluate_overall(my_types: list[str], opponents: list[dict]) -> dict:
+def evaluate_overall(my_types: list[str], opponents: list[dict], my_base_stats: list[int] | None = None) -> dict:
     groups: dict[str, dict] = {}
     for opponent in opponents:
         if opponent["category"] not in INCLUDED_CATEGORIES and opponent["id"] not in INCLUDED_IDS:
             continue
-        result = evaluate_against_party(my_types, opponent["party"])
+        result = evaluate_against_party(my_types, opponent["party"], my_base_stats)
         key = _group_key(opponent)
         group = groups.setdefault(key, {"group": key, "category": opponent["category"], "opponents": []})
         group["opponents"].append({

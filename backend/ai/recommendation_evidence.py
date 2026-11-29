@@ -108,7 +108,7 @@ def build_recommendation_evidence(pokemon_id: int, trainer_id: str) -> dict:
         _validate_pokemon(opponent)
         party.append({**member, "name": opponent["name"], "types": opponent["types"]})
 
-    evaluation = evaluate_against_party(pokemon["types"], party)
+    evaluation = evaluate_against_party(pokemon["types"], party, pokemon.get("base_stats"))
     # 같은 포켓몬의 상성은 한 번만 기술하고 실제 파티 내 마릿수를 보존합니다.
     grouped = {}
     for detail in evaluation["details"]:

@@ -51,7 +51,7 @@ def get_overall_recommendation(pokemon_id: int) -> dict:
             party.append({**member, "name": opponent["name"], "types": opponent["types"]})
         opponents.append({**trainer, "party": party})
 
-    evaluation = evaluate_overall(pokemon["types"], opponents)
+    evaluation = evaluate_overall(pokemon["types"], opponents, pokemon.get("base_stats"))
     trainers_by_id = {trainer["id"]: trainer for trainer in opponents}
     details = []
     rating_labels = {"good": "좋음", "normal": "보통", "bad": "나쁨"}

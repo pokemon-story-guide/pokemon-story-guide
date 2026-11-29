@@ -94,7 +94,7 @@ class RecommendationApiTest(unittest.TestCase):
             "제브라이카의 전기 타입 공격은 이 포켓몬에게 효과가 없습니다.",
         ])
         self.assertEqual(data["warnings"], ["땅 타입 공격은 에몽가 2마리에게 효과가 없습니다."])
-        self.assertIn("실제 기술·특성·능력치·레벨은 반영하지 않습니다", data["evaluation_basis"])
+        self.assertIn("실제 기술·특성은 반영하지 않습니다", data["evaluation_basis"])
         self.assertEqual(set(data), {
             "pokemon_id", "trainer_id", "score", "rating", "rating_label",
             "reasons", "warnings", "evaluation_basis",
@@ -283,7 +283,7 @@ class RecommendationEvidenceTest(unittest.TestCase):
             self.assertEqual(response.status_code, 200, response.text)
             for key in ("score", "rating", "rating_label"):
                 self.assertEqual(evidence[key], response.json()[key])
-        self.assertIn("실제 기술·특성·능력치·레벨은 반영하지 않습니다", evidence["evaluation_basis"])
+        self.assertIn("실제 기술·특성은 반영하지 않습니다", evidence["evaluation_basis"])
 
     def test_unknown_pokemon_and_trainer_keep_404(self):
         from fastapi import HTTPException
@@ -511,7 +511,7 @@ class SafeExplanationServiceTest(unittest.TestCase):
         self.assertTrue(result["recommendation_reason"].startswith("두더류는 땅 타입이라"))
         self.assertIn("제브라이카는 전기 타입이라 두더류의 땅 공격에 2배", result["recommendation_reason"])
         self.assertIn("에몽가 2마리는 비행 타입", result["warning"])
-        self.assertEqual((result["score"], result["rating"], result["rating_label"]), (54, "normal", "보통"))
+        self.assertEqual((result["score"], result["rating"], result["rating_label"]), (48, "normal", "보통"))
         self.assertEqual(result["evaluation_scope"], self.evidence["evaluation_basis"])
 
     def test_unknown_missing_wrong_category_and_duplicate_ids_fall_back(self):
@@ -533,7 +533,7 @@ class SafeExplanationServiceTest(unittest.TestCase):
                 self.assertEqual(result["selected_order"], {"recommendation_order": ["F1", "F2"], "warning_order": ["F3"]})
                 self.assertIn("비행 타입이라 두더류의 땅 공격이 통하지", result["warning"])
                 self.assertNotIn("공격력이 감소", result["warning"])
-                self.assertEqual(result["score"], 54)
+                self.assertEqual(result["score"], 48)
 
     def test_connection_failure_and_timeouts_return_default_explanations(self):
         from urllib.error import URLError
@@ -551,7 +551,7 @@ class SafeExplanationServiceTest(unittest.TestCase):
                 self.assertEqual(result["fallback_reason"], reason)
                 self.assertTrue(result["recommendation_reason"])
                 self.assertTrue(result["warning"])
-                self.assertEqual(result["score"], 54)
+                self.assertEqual(result["score"], 48)
 
     def test_invalid_json_uses_fallback_without_exposing_text_in_explanation(self):
         from ai.explanation_service import generate_safe_explanation

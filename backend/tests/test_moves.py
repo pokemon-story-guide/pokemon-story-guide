@@ -83,5 +83,18 @@ class LearnableMovesTest(unittest.TestCase):
             get_learnable_moves(9999)
 
 
+class FillerFlagTest(unittest.TestCase):
+    def test_marks_weak_coverage_moves_as_filler(self):
+        moves = [
+            {"id": 1, "name": "강한 물", "type": "water", "expected_power": 90},
+            {"id": 2, "name": "약한 노말", "type": "normal", "expected_power": 20},
+        ]
+        result = {move["id"]: move["is_filler"] for move in recommend_moves(["water"], moves)}
+        self.assertEqual(result, {1: False, 2: True})
+
+    def test_empty_result_has_no_filler(self):
+        self.assertEqual(recommend_moves(["water"], []), [])
+
+
 if __name__ == "__main__":
     unittest.main()
