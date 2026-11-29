@@ -2,7 +2,7 @@
 
 from fastapi import HTTPException
 
-from algorithm.moves import get_learnable_moves, recommend_moves
+from algorithm.moves import MIN_EXPECTED_POWER, get_learnable_moves, recommend_moves
 from api.schemas.recommended_moves import RecommendedMove
 from api.services import pokemon_service, trainer_service
 from api.services.recommendation_explanation import TYPE_NAMES
@@ -28,6 +28,14 @@ def _reason(move: dict, trainer_name: str | None) -> str:
         if move["no_effect_count"]:
             parts.append(f"상대 {move['no_effect_count']}마리에게는 통하지 않습니다.")
     return " ".join(parts)
+
+
+def _empty_reason(learnable: list[dict], level: int | None) -> str:
+    if not learnable:
+        return "등록된 레벨업 기술이 없습니다." if level is None else "해당 레벨까지 배운 레벨업 기술이 없습니다."
+    if not any(move["expected_power"] > MIN_EXPECTED_POWER for move in learnable):
+        return "변화기·조건부 기술을 제외하면 추천할 공격 기술이 없습니다."
+    return "추천 대상 공격 기술이 상대 파티 전체에 통하지 않습니다."
 
 
 def get_recommended_moves(pokemon_id: int, level: int | None = None, trainer_id: str | None = None) -> dict:
@@ -64,5 +72,6 @@ def get_recommended_moves(pokemon_id: int, level: int | None = None, trainer_id:
         "pokemon_id": pokemon_id, "name": pokemon["name"], "types": pokemon["types"],
         "level": level, "trainer_id": trainer_id, "trainer_name": trainer_name,
         "moves": [RecommendedMove(**move, reason=_reason(move, trainer_name)).model_dump() for move in selected],
+        "empty_reason": _empty_reason(learnable, level) if not selected else None,
         "evaluation_scope": EVALUATION_SCOPE,
     }

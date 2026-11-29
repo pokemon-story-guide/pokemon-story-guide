@@ -50,6 +50,7 @@ class RecommendedMovesApiTest(unittest.TestCase):
         self.assertEqual((data["pokemon_id"], data["name"], data["types"]), (0, "물 후보", ["water"]))
         self.assertEqual((data["level"], data["trainer_id"], data["trainer_name"]), (None, None, None))
         self.assertEqual(len(data["moves"]), 4)
+        self.assertIsNone(data["empty_reason"])
         # 서로 다른 타입을 먼저 골라 물 기술만으로 상위 목록을 채우지 않습니다.
         self.assertEqual({m["type"] for m in data["moves"]}, {"water", "normal", "grass", "ice"})
         water = next(m for m in data["moves"] if m["id"] == 3)
@@ -89,9 +90,31 @@ class RecommendedMovesApiTest(unittest.TestCase):
         response = self.request()
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["moves"], [])
+        self.assertEqual(response.json()["empty_reason"], "변화기·조건부 기술을 제외하면 추천할 공격 기술이 없습니다.")
         self.learnsets[0] = [{"move_id": 1, "level": 10}]
         self.assertEqual(self.request(level=1).json()["moves"], [])
+        self.assertEqual(self.request(level=1).json()["empty_reason"], "해당 레벨까지 배운 레벨업 기술이 없습니다.")
         self.assertEqual(len(self.request(level=10).json()["moves"]), 1)
+        self.assertIsNone(self.request(level=10).json()["empty_reason"])
+
+    def test_empty_registered_learnset_has_no_level_up_moves_reason(self):
+        self.learnsets[0] = []
+        response = self.request()
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["moves"], [])
+        self.assertEqual(response.json()["empty_reason"], "등록된 레벨업 기술이 없습니다.")
+
+    def test_all_attacks_ineffective_has_distinct_empty_reason(self):
+        self.learnsets[0] = [{"move_id": 2, "level": 1}, {"move_id": 4, "level": 1}]
+        self.trainer["party"] = [{"name": "고스트", "types": ["ghost"]}]
+        response = self.request(level=20, trainer_id="chili")
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["moves"], [])
+        self.assertEqual(response.json()["empty_reason"], "추천 대상 공격 기술이 상대 파티 전체에 통하지 않습니다.")
+        # 같은 습득 기술이어도 상대를 생략하면 공격 기술을 추천합니다.
+        neutral = self.request(level=20).json()
+        self.assertEqual(len(neutral["moves"]), 1)
+        self.assertIsNone(neutral["empty_reason"])
 
     def test_invalid_query(self):
         for params in [{"level": 0}, {"level": 101}, {"level": "abc"}, {"level": 2.5},
@@ -137,6 +160,9 @@ class RecommendedMovesApiTest(unittest.TestCase):
         operation = self.client.get("/openapi.json").json()["paths"]["/api/pokemon/{pokemon_id}/recommended-moves"]["get"]
         self.assertEqual({p["name"] for p in operation["parameters"]}, {"pokemon_id", "level", "trainer_id"})
         self.assertIn("레벨 생략", operation["description"])
+        self.assertIn("empty_reason", operation["description"])
+        schema = self.client.get("/openapi.json").json()["components"]["schemas"]["RecommendedMoves"]
+        self.assertIn("empty_reason", schema["properties"])
 
 
 class RecommendedMovesRealDataTest(unittest.TestCase):

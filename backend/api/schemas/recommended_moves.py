@@ -26,4 +26,8 @@ class RecommendedMoves(BaseModel):
     trainer_id: str | None = Field(description="선택한 상대 ID. null이면 상대 상성을 반영하지 않습니다.")
     trainer_name: str | None = Field(description="선택한 상대 이름.")
     moves: list[RecommendedMove] = Field(max_length=4, description="추천 기술 최대 4개. 대상 기술이 없으면 빈 목록입니다.")
+    empty_reason: str | None = Field(
+        description="추천 기술이 없을 때 표시할 안내. 습득 기술 없음·추천 가능한 공격 기술 없음·상대 전원에게 무효를 구분합니다. 추천 기술이 있으면 null입니다.",
+        examples=["변화기·조건부 기술을 제외하면 추천할 공격 기술이 없습니다."],
+    )
     evaluation_scope: str = Field(description="추천 기준과 반영하지 않은 정보.")
