@@ -7,6 +7,7 @@ import { PickPokemonModal } from "../../components/battle/PickPokemonModal";
 import { detailPortraitSrc, GYM_CITIES } from "../../config/trainerGroups";
 import { playSound, SOUND_CHOOSE } from "../../sound";
 import { bwSpriteUrl, defenseMatchup, multLabel, typeLabel } from "../../lib/pokemon";
+import { useStoryAvailability } from "../../lib/storyAvailability";
 
 const ROLE_LABEL: Record<TrainerCategory, string> = {
   "gym-leader": "관장",
@@ -62,35 +63,52 @@ const REC_SHOWN = 6;
 
 /**
  * 이 상대에게 추천하는 포켓몬.
- * 임시 방식: 추천 API(#25)에 포켓몬마다 "포켓몬 vs 이 상대" 점수를 물어보고 점수 높은 순으로 줄 세웁니다
+ * 임시 방식: 추천 API(#25)에 포켓몬마다 "포켓몬 vs 이 상대" 점수를 물어보고 줄 세웁니다
  * (약 140번 요청, 처음 한 번 1~2초). 목록 API(예: /api/recommendations/top)가 생기면 요청 부분만 교체합니다.
+ *
+ * 순서 (스토리 진행 기준, lib/storyAvailability.ts):
+ * 1) 이 상대를 만나기 전에 잡거나 진화시킬 수 있는 포켓몬을 점수 높은 순으로
+ * 2) 그다음 이 상대 뒤에 잡을 수 있는 포켓몬을 먼저 갈 수 있는 장소 순으로, 같은 단계 안에서는 점수 높은 순으로
  */
-function RecommendedPokemon({ trainerId }: { trainerId: string }) {
+function RecommendedPokemon({ trainerId, level }: { trainerId: string; level: number }) {
   const [more, setMore] = useState(false);
   const list = useApi<PokemonCard[]>("/pokemon");
   const candidates = (list.data ?? []).filter((p) => !LEGENDARY_IDS.has(p.id));
   const recs = useApiAll<Recommendation>(
     candidates.map((p) => `/recommendations?pokemon_id=${p.id}&trainer_id=${encodeURIComponent(trainerId)}`),
   );
+  const story = useStoryAvailability(
+    trainerId,
+    level,
+    candidates.map((p) => p.id),
+  );
 
-  if (list.status !== "ok" || recs.status !== "ok" || candidates.length === 0) {
-    const status = list.status === "error" || recs.status === "error" ? "error" : "loading";
+  if (list.status !== "ok" || recs.status !== "ok" || story.status !== "ok" || !story.info || candidates.length === 0) {
+    const status = list.status === "error" || recs.status === "error" || story.status === "error" ? "error" : "loading";
     return (
       <StatusView
         status={status}
         what="추천 포켓몬"
-        error={list.error ?? recs.error}
+        error={list.error ?? recs.error ?? story.error}
         onRetry={() => {
           list.retry();
           recs.retry();
+          story.retry();
         }}
       />
     );
   }
 
+  const info = story.info;
   const ranked = candidates
-    .map((p, i) => ({ ...p, rec: recs.data[i] }))
-    .sort((a, b) => b.rec.score - a.rec.score || a.id - b.id);
+    .map((p, i) => ({ ...p, rec: recs.data[i], story: info(p.id) }))
+    .sort(
+      (a, b) =>
+        Number(b.story.available) - Number(a.story.available) ||
+        (a.story.available ? 0 : a.story.firstStage - b.story.firstStage) ||
+        b.rec.score - a.rec.score ||
+        a.id - b.id,
+    );
   const shown = more ? ranked : ranked.slice(0, REC_SHOWN);
   return (
     <>
@@ -99,10 +117,15 @@ function RecommendedPokemon({ trainerId }: { trainerId: string }) {
           <Link
             key={p.id}
             to={`/pokemon/${p.id}`}
-            className={`recmon ${p.rec.rating}`}
-            title={[`${p.name} · ${p.rec.rating_label} ${p.rec.score}점`, ...p.rec.reasons.map((r) => `+ ${r}`), ...p.rec.warnings.map((w) => `! ${w}`)].join("\n")}
+            className={`recmon ${p.rec.rating} ${p.story.available ? "" : "later"}`}
+            title={[
+              `${p.name} · ${p.rec.rating_label} ${p.rec.score}점 · ${p.story.note}`,
+              ...p.rec.reasons.map((r) => `+ ${r}`),
+              ...p.rec.warnings.map((w) => `! ${w}`),
+            ].join("\n")}
           >
             <span className="rank">{i + 1}</span>
+            {p.story.tag && <span className="when">{p.story.tag}</span>}
             <img src={bwSpriteUrl(p.id)} alt="" />
             <span className="rn">{p.name}</span>
             <span className="rs">
@@ -278,7 +301,7 @@ function TrainerDetailView({ trainer }: { trainer: TrainerDetail }) {
                 추천 레벨 <b title={`에이스 Lv.${ace} + 3`}>Lv.{ace + 3} 이상</b>
               </div>
               <span className="pill">{trainer.name} 상대 추천 포켓몬</span>
-              <RecommendedPokemon trainerId={trainer.id} />
+              <RecommendedPokemon trainerId={trainer.id} level={ace + 3} />
             </div>
           </section>
         </div>
