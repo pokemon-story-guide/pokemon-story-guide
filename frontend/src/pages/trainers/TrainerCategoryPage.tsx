@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { useApi, type TrainerDetail, type TrainerSummary } from "../../api/client";
 import { bwAnimatedUrl } from "../../lib/pokemon";
@@ -54,6 +54,9 @@ function Sprite({ id, size, className = "" }: { id: string; size: number; classN
 }
 
 function GymArt() {
+  const faces = GYM_FACES;
+  // 관장 카드의 두 줄 (한 줄에 4명)
+  const rows = [faces.slice(0, 4), faces.slice(4)];
   return (
     <div className="cat-art gym-art">
       {/* 몬스터볼: 마우스를 올리고 있는 동안 잡을 때처럼 흔들림 */}
@@ -64,44 +67,181 @@ function GymArt() {
           <span className="btn" />
         </span>
       </div>
-      <div className="gym-rows">
-        {GYM_FACES.map((id, i) => (
-          <span key={id} className="gym-slot" style={{ "--i": i } as CSSProperties}>
-            <AcePokemon trainerId={id} />
-            <Sprite id={id} size={76} />
-          </span>
-        ))}
-      </div>
+      {rows.map((row, r) => (
+        <div key={r} className="gym-row">
+          {row.map((id, j) => (
+            <AceSlot key={id} id={id} size={64} order={r * 4 + j} className="gym-slot" />
+          ))}
+        </div>
+      ))}
     </div>
   );
 }
 
+/* ---------- 대표 포켓몬과 함께 서기 ---------- */
+
 /**
- * 사천왕·챔피언의 대표 포켓몬: 트레이너 상세 API(GET /api/trainers/{id}) 파티에서 레벨이 가장 높은 포켓몬(에이스).
- * 카드에 마우스를 올리면 인물 뒤에서 올라옵니다. 못 받으면 아무것도 그리지 않습니다.
+ * 위치 규칙: 챔피언 노간주와 불카모스의 모습을 기준으로, 모든 관장·사천왕에 같은 비율을 씁니다.
+ * - 크기: 포켓몬은 인물과 같은 도트 배율의 0.89배 (포켓몬끼리 원래 크기 차이가 그대로 보임)
+ * - 높이: 포켓몬 발이 인물이 실제로 보이는 키의 53% 높이
+ * - 가로: 포켓몬 왼쪽 끝이 인물 가운데에서 포켓몬 폭의 18%만큼 왼쪽 (인물 오른쪽 어깨 뒤에 섬)
+ * 인물 그림은 80×80 칸 안에 여백이 사람마다 달라서, 그림에서 실제로 보이는 부분을 재서 계산합니다.
  */
-function AcePokemon({ trainerId }: { trainerId: string }) {
+const ACE_RULE = { scale: 0.89, lift: 0.53, overlap: 0.18 };
+
+interface Box {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+  /** 그림 원래 크기 */
+  width: number;
+  height: number;
+}
+
+const boxCache = new Map<string, Promise<Box>>();
+
+/** 그림에서 실제로 보이는 부분(투명 여백 제외)의 범위. 같은 사이트 그림이라 캔버스로 읽을 수 있습니다. */
+function visibleBox(src: string): Promise<Box> {
+  const hit = boxCache.get(src);
+  if (hit) return hit;
+  const job = new Promise<Box>((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const { naturalWidth: w, naturalHeight: h } = img;
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return reject(new Error("canvas"));
+      ctx.drawImage(img, 0, 0);
+      const data = ctx.getImageData(0, 0, w, h).data;
+      let left = w;
+      let top = h;
+      let right = 0;
+      let bottom = 0;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          if (data[(y * w + x) * 4 + 3] > 20) {
+            left = Math.min(left, x);
+            right = Math.max(right, x + 1);
+            top = Math.min(top, y);
+            bottom = Math.max(bottom, y + 1);
+          }
+        }
+      }
+      if (right <= left) return reject(new Error("empty"));
+      resolve({ left, top, right, bottom, width: w, height: h });
+    };
+    img.onerror = () => reject(new Error("load"));
+    img.src = src;
+  });
+  job.catch(() => boxCache.delete(src));
+  boxCache.set(src, job);
+  return job;
+}
+
+interface AceLayout {
+  src: string;
+  width: number;
+  height: number;
+  left: number;
+  bottom: number;
+  /** 인물 + 포켓몬이 차지하는 폭 */
+  slotWidth: number;
+}
+
+/** 대표 포켓몬(트레이너 상세 API 파티에서 레벨이 가장 높은 포켓몬)과 그 위치 */
+function useAceLayout(trainerId: string, size: number): AceLayout | null {
   const detail = useApi<TrainerDetail>(`/trainers/${trainerId}`);
+  const ace = detail.status === "ok" && detail.data.party.length > 0 ? detail.data.party.reduce((a, b) => (b.level >= a.level ? b : a)) : null;
+  const src = ace ? bwAnimatedUrl(ace.pokemon_id) : null;
+  const [trainerBox, setTrainerBox] = useState<Box | null>(null);
+  const [aceSize, setAceSize] = useState<{ src: string; w: number; h: number } | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    visibleBox(pngOf(trainerId)).then(
+      (b) => alive && setTrainerBox(b),
+      () => alive && setTrainerBox(null),
+    );
+    return () => {
+      alive = false;
+    };
+  }, [trainerId]);
+
+  useEffect(() => {
+    if (!src) return;
+    let alive = true;
+    const img = new Image();
+    img.onload = () => alive && setAceSize({ src, w: img.naturalWidth, h: img.naturalHeight });
+    img.src = src;
+    return () => {
+      alive = false;
+    };
+  }, [src]);
+
+  if (!src || !trainerBox || !aceSize || aceSize.src !== src) return null;
+  const k = size / trainerBox.width; // 인물 도트 배율
+  const scale = ACE_RULE.scale * k;
+  const width = aceSize.w * scale;
+  const height = aceSize.h * scale;
+  const centerX = ((trainerBox.left + trainerBox.right) / 2) * k;
+  const visibleHeight = (trainerBox.bottom - trainerBox.top) * k;
+  const left = centerX - ACE_RULE.overlap * width;
+  const bottom = (trainerBox.height - trainerBox.bottom) * k + ACE_RULE.lift * visibleHeight;
+  return { src, width, height, left, bottom, slotWidth: Math.max(size, left + width) };
+}
+
+/**
+ * 인물 한 명과 대표 포켓몬. 카드에 마우스를 올리면 포켓몬이 인물 오른쪽 어깨 뒤로 그림자처럼 올라와 색을 되찾습니다.
+ * fit이면 마우스를 올렸을 때 칸 폭을 포켓몬까지 넓혀 옆 사람과 겹치지 않게 합니다. 평소에는 인물 폭만큼 고르게 붙어 있다가
+ * 포켓몬이 나오면서 벌어집니다 (챔피언은 가운데에 서도록 넓히지 않음).
+ */
+function AceSlot({
+  id,
+  size,
+  order,
+  className,
+  fit = true,
+  children,
+}: {
+  id: string;
+  size: number;
+  order: number;
+  className: string;
+  fit?: boolean;
+  children?: ReactNode;
+}) {
+  const layout = useAceLayout(id, size);
   const [failed, setFailed] = useState(false);
-  if (detail.status !== "ok" || detail.data.party.length === 0 || failed) return null;
-  const ace = detail.data.party.reduce((a, b) => (b.level >= a.level ? b : a));
-  return <img className="ace" src={bwAnimatedUrl(ace.pokemon_id)} alt="" onError={() => setFailed(true)} />;
+  const style = { "--i": order, "--w0": `${size}px`, "--w1": `${Math.round(layout?.slotWidth ?? size)}px` } as CSSProperties;
+  return (
+    <span className={fit ? `${className} ace-fit` : className} style={style}>
+      {layout && !failed && (
+        <img
+          className="ace"
+          src={layout.src}
+          alt=""
+          style={{ left: layout.left, bottom: layout.bottom, width: layout.width, height: layout.height }}
+          onError={() => setFailed(true)}
+        />
+      )}
+      <Sprite id={id} size={size} />
+      {children}
+    </span>
+  );
 }
 
 function EliteArt() {
   return (
     <div className="cat-art elite-art">
-      <div className="champ" style={{ "--i": ELITE_FACES.length + 1 } as CSSProperties}>
-        <AcePokemon trainerId={CHAMPION_ID} />
-        <Sprite id={CHAMPION_ID} size={128} />
-      </div>
+      <AceSlot id={CHAMPION_ID} size={128} order={ELITE_FACES.length + 1} className="champ" fit={false} />
       <div className="elite-row">
         {ELITE_FACES.map((id, i) => (
-          <div key={id} className="elite-slot" style={{ "--i": i } as CSSProperties}>
-            <AcePokemon trainerId={id} />
-            <Sprite id={id} size={84} />
+          <AceSlot key={id} id={id} size={76} order={i} className="elite-slot">
             <span className="door-light" aria-hidden="true" />
-          </div>
+          </AceSlot>
         ))}
       </div>
     </div>

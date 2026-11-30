@@ -597,47 +597,41 @@
   58% { transform: rotate(-16deg); } 66% { transform: rotate(12deg); }
 }
 
-.dsg .gym-rows { display: grid; grid-template-columns: repeat(4, 76px); gap: 4px 14px; justify-items: center; }
-/* 관장 한 명 칸. 아랫줄은 윗줄보다 앞 층이라, 아랫줄 포켓몬이 올라와도 윗줄 관장에 가려지지 않습니다 */
-.dsg .gym-slot { position: relative; display: flex; justify-content: center; z-index: 1; }
-.dsg .gym-slot:nth-child(n+5) { z-index: 2; }
+/*
+ * 관장 8명: 두 줄, 한 칸 = 관장 + 대표 포켓몬 (칸 폭은 화면에서 포켓몬까지 계산해 넓힘, 관장은 칸 왼쪽).
+ * 아랫줄은 윗줄보다 앞 층이라, 아랫줄 포켓몬이 윗줄 관장에 가려지지 않습니다.
+ */
+.dsg .gym-row { position: relative; z-index: 1; display: flex; justify-content: center; align-items: flex-end; gap: 4px; }
+.dsg .gym-row + .gym-row { z-index: 2; margin-top: 26px; }
+.dsg .gym-slot { position: relative; display: flex; justify-content: flex-start; }
 
 /* 사천왕 및 챔피언: 뒤에 노간주, 앞에 사천왕 4명과 방 문의 파란 불빛 */
 .dsg .elite-art { gap: 0; padding-top: 6px; }
 .dsg .elite-art .champ { position: relative; z-index: 1; display: flex; justify-content: center; margin-bottom: -6px; transform: translateY(-18px); }
 
 /*
- * 대표 포켓몬(파티 에이스, 관장·사천왕·챔피언 공통): 평소에는 숨어 있다가, 카드에 마우스를 올리면
- * 인물 뒤에서 그림자로 올라와 색을 되찾습니다. --ax/--ay는 올라온 자리, --i는 나오는 순서입니다.
+ * 대표 포켓몬(관장·사천왕·챔피언 공통): 평소에는 숨어 있다가, 카드에 마우스를 올리면 인물 오른쪽 어깨 뒤에서
+ * 그림자로 올라와 색을 되찾습니다. 크기·위치는 화면에서 노간주·불카모스 비율로 계산해 넣고(AceSlot), --i는 나오는 순서입니다.
  */
 .dsg .cat-art .ace {
-  --ax: -6%; --ay: -22px;
-  position: absolute; z-index: 0; pointer-events: none; image-rendering: pixelated;
-  left: 50%; bottom: 14px; height: 74px; transform-origin: 50% 100%;
-  opacity: 0; transform: translate(var(--ax), 26px) scale(.55); filter: brightness(0);
+  position: absolute; z-index: 0; pointer-events: none; image-rendering: pixelated; transform-origin: 50% 100%;
+  opacity: 0; transform: translateY(26px) scale(.55); filter: brightness(0);
   transition: opacity .3s ease, transform .5s cubic-bezier(.2, .9, .3, 1.35), filter .45s ease;
 }
 .dsg .cat-art .cat-sprite { z-index: 1; }
 .dsg .cat-card:hover .cat-art .ace, .dsg .cat-card:focus-visible .cat-art .ace {
-  opacity: 1; transform: translate(var(--ax), var(--ay)) scale(1); filter: brightness(1) drop-shadow(0 3px 0 rgba(0,0,0,.3));
+  opacity: 1; transform: translateY(0) scale(1); filter: brightness(1) drop-shadow(0 3px 0 rgba(0,0,0,.3));
   transition-delay: calc(var(--i) * var(--step, 120ms) + 150ms), calc(var(--i) * var(--step, 120ms) + 150ms), calc(var(--i) * var(--step, 120ms) + 600ms);
 }
-/* 사천왕: 누구의 포켓몬인지 헷갈리지 않게 각자 머리 바로 위 뒤쪽에 섭니다 */
-.dsg .elite-art .elite-row .ace { height: 66px; bottom: 34px; --ax: -50%; --ay: -40px; }
-/* 관장: 카드 오른쪽 칸은 카드 밖으로 잘리지 않게 포켓몬이 인물의 왼쪽 뒤에 섭니다 */
-.dsg .gym-art .gym-slot:nth-child(4n) .ace,
-.dsg .gym-art .gym-slot:nth-child(4n-1) .ace { left: auto; right: 50%; --ax: 6%; }
-/* 챔피언의 포켓몬은 크게, 사천왕 줄은 챔피언보다 앞 층이라 가운데 사천왕 포켓몬이 노간주에 가려지지 않습니다 */
-.dsg .elite-art .champ .ace { height: 118px; bottom: 30px; --ax: -18%; --ay: -26px; }
-/* 관장 칸은 작아서 포켓몬도 작게, 조금만 올라옵니다 */
 .dsg .gym-art { --step: 90ms; }
-.dsg .gym-art .ace { height: 60px; bottom: 8px; --ay: -16px; }
-/* 2번째 관장(알로에)은 그림이 넓어서 포켓몬 얼굴이 가려지지 않게 더 오른쪽에 섭니다 */
-.dsg .gym-art .gym-slot:nth-child(2) .ace { --ax: 24%; }
-.dsg .elite-row { position: relative; z-index: 2; display: flex; gap: 6px; }
-.dsg .elite-slot { position: relative; display: flex; flex-direction: column; align-items: center; }
+/* 칸 폭: 평소에는 인물 폭(--w0)으로 고르게, 마우스를 올리면 포켓몬까지(--w1) 벌어짐 */
+.dsg .ace-fit { width: var(--w0); transition: width .45s cubic-bezier(.2, .8, .3, 1) .1s; }
+.dsg .cat-card:hover .ace-fit, .dsg .cat-card:focus-visible .ace-fit { width: var(--w1); }
+/* 사천왕 줄은 노간주보다 앞 층이라 사천왕 포켓몬이 노간주에 가려지지 않습니다 */
+.dsg .elite-row { position: relative; z-index: 2; display: flex; justify-content: center; align-items: flex-end; gap: 4px; }
+.dsg .elite-slot { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
 .dsg .door-light {
-  width: 70px; height: 16px; margin-top: -8px; border-radius: 50%;
+  width: 70px; height: 16px; margin-top: -8px; margin-left: 1px; border-radius: 50%;
   background: radial-gradient(ellipse, rgba(120,170,255,.55), rgba(120,170,255,0) 70%);
   opacity: .35; transition: opacity .25s ease, box-shadow .25s ease;
 }
