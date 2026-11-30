@@ -604,7 +604,7 @@
 
 /* 사천왕 및 챔피언: 뒤에 노간주, 앞에 사천왕 4명과 방 문의 파란 불빛 */
 .dsg .elite-art { gap: 0; padding-top: 6px; }
-.dsg .elite-art .champ { position: relative; z-index: 1; display: flex; justify-content: center; margin-bottom: -6px; }
+.dsg .elite-art .champ { position: relative; z-index: 1; display: flex; justify-content: center; margin-bottom: -6px; transform: translateY(-18px); }
 
 /*
  * 대표 포켓몬(파티 에이스, 관장·사천왕·챔피언 공통): 평소에는 숨어 있다가, 카드에 마우스를 올리면
@@ -622,8 +622,9 @@
   opacity: 1; transform: translate(var(--ax), var(--ay)) scale(1); filter: brightness(1) drop-shadow(0 3px 0 rgba(0,0,0,.3));
   transition-delay: calc(var(--i) * var(--step, 120ms) + 150ms), calc(var(--i) * var(--step, 120ms) + 150ms), calc(var(--i) * var(--step, 120ms) + 600ms);
 }
-/* 카드 오른쪽 칸은 카드 밖으로 잘리지 않게 포켓몬이 인물의 왼쪽 뒤에 섭니다 */
-.dsg .elite-art .elite-slot:nth-child(n+3) .ace,
+/* 사천왕: 누구의 포켓몬인지 헷갈리지 않게 각자 머리 바로 위 뒤쪽에 섭니다 */
+.dsg .elite-art .elite-row .ace { height: 66px; bottom: 34px; --ax: -50%; --ay: -40px; }
+/* 관장: 카드 오른쪽 칸은 카드 밖으로 잘리지 않게 포켓몬이 인물의 왼쪽 뒤에 섭니다 */
 .dsg .gym-art .gym-slot:nth-child(4n) .ace,
 .dsg .gym-art .gym-slot:nth-child(4n-1) .ace { left: auto; right: 50%; --ax: 6%; }
 /* 챔피언의 포켓몬은 크게, 사천왕 줄은 챔피언보다 앞 층이라 가운데 사천왕 포켓몬이 노간주에 가려지지 않습니다 */
@@ -631,6 +632,8 @@
 /* 관장 칸은 작아서 포켓몬도 작게, 조금만 올라옵니다 */
 .dsg .gym-art { --step: 90ms; }
 .dsg .gym-art .ace { height: 60px; bottom: 8px; --ay: -16px; }
+/* 2번째 관장(알로에)은 그림이 넓어서 포켓몬 얼굴이 가려지지 않게 더 오른쪽에 섭니다 */
+.dsg .gym-art .gym-slot:nth-child(2) .ace { --ax: 24%; }
 .dsg .elite-row { position: relative; z-index: 2; display: flex; gap: 6px; }
 .dsg .elite-slot { position: relative; display: flex; flex-direction: column; align-items: center; }
 .dsg .door-light {
