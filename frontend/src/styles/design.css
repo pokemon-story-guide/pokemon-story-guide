@@ -436,6 +436,14 @@
 .dsg .facts .k { background: var(--slate2); color: #fff; font-weight: 700; text-align: center; white-space: nowrap; padding: 6px 4px; }
 .dsg .facts .v { background: var(--soft); font-weight: 600; color: #6a7782; }
 .dsg .facts div:nth-last-child(-n+4) { border-bottom: 0; }
+/* 분류·특성·키·몸무게가 하나라도 없을 때 같은 자리(같은 크기)에 보여 주는 짧은 설명 */
+.dsg .pdesc {
+  /* 분류·특성 칸과 같은 높이(61px, 세 줄) */
+  height: 61px; flex: none; margin: 0; padding: 4px 10px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--soft);
+  font-size: 12px; line-height: 1.4; font-weight: 600; color: #4b5661;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3;
+}
 .dsg .mapbtn { height: 40px; border-radius: 8px; background: linear-gradient(180deg, #6b7681, #4e5862); color: #fff; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 3px 0 #333c45; flex: none; }
 .dsg .mapbtn:disabled { opacity: .5; }
 .dsg .locs h3 { font-size: 13px; color: var(--muted); font-weight: 800; margin-bottom: 7px; }
