@@ -29,9 +29,10 @@ src/battle/               모의 전투 로직 (engine: 전투 엔진 @pkmn/sim 
 src/components/battle/    모의 전투 컴포넌트 (포켓몬 고르기 창, HP 상자, 기술 메뉴)
 src/styles/battle.css     모의 전투 전용 스타일
 src/data/                 화면용 이미지·효과음·지도 데이터 (src/data/README.md, BGM 파일은 src/data/battle/bgm/README.md)
-public/trainer-images/    인물 그림 (저장소 제외, 로컬 시연용)
+public/trainer-images/    인물 그림 (서버 배포 화면에서도 보이도록 저장소에 포함)
 src/styles/theme.css      디자인 토큰 (색, 글꼴, 간격). 디자인 확정 시 여기만 수정
 src/styles/app.css        화면 구조 스타일 (토큰 변수만 사용)
+src/styles/game-theme.css 게임 분위기 테마 (DS 화면 느낌의 배경·패널·버튼·글씨, design.css 다음에 불러와 겉모습만 덮어씀)
 src/assets/               로고, 배경 등 이미지 (디자인 확정 후 추가)
 ```
 

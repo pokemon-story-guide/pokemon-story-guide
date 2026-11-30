@@ -7,6 +7,7 @@
 - `screens/`: 메인 화면 자료
   - `main-day.gif`: 메인 화면 배경 (576 × 1025, 움직이는 GIF). 1배로 표시합니다.
   - `title-logo.png`: 메인 화면 제목 로고 (PokéNav)
+- `fonts/`: 글꼴. `Galmuri11.woff2`, `Galmuri11-Bold.woff2` — 갈무리11(DS 게임 글씨 느낌의 한글 도트 글꼴, 만든 사람 Lee Minseo). SIL Open Font License 1.1이라 프로젝트에 넣어 써도 되며, 라이선스 전문은 `Galmuri-OFL.txt`입니다. 등록은 `src/styles/theme.css`.
 - `sounds/`: 효과음
   - `choose_sound.mp3`: 메뉴 선택과 방향키 이동에 쓰는 효과음
 - `plasma/`: 플라스마단 연출 자료 (띠, 문양 PNG(`plasma-emblem.png`, 멈춘 그림)·GIF(`plasma-emblem.gif`, 반짝이는 그림), 게치스·N PNG, 번개 GIF). 게치스와 N 연출, 트레이너 정보 첫 화면의 플라스마단 카드가 같이 씁니다.
@@ -19,9 +20,9 @@
 - `pokemon/`: 타입 상성표 (`type_chart.json`, 5세대). 서버에 상성 API가 없어 화면 계산용으로 둡니다. 포켓몬·장소·트레이너 정보는 서버 API에서 받습니다 (`src/api/`).
 - `map/`: 맵 정보 데이터 (`hana-graph.json`: 마을·시티 원의 중심, 도로 선 가운데, 꿈터·동굴 같은 특정 장소(지도의 초록 점) 위치. 단위는 원본 지도 픽셀. `ids`는 장소 이름 → 서버 장소 API의 장소 ID)
 
-## 인물 그림 (`public/trainer-images/`, 저장소 제외)
+## 인물 그림 (`public/trainer-images/`)
 
-저작권 검토 전이라 저장소에는 올리지 않고 로컬 시연용으로만 둡니다. 파일 이름은 트레이너 ID입니다 (N은 `n` 하나를 공유).
+서버(Docker)로 빌드한 화면에서도 보이도록 저장소에 포함합니다 (개인·학습용 프로젝트). 파일 이름은 트레이너 ID입니다 (N은 `n` 하나를 공유).
 
 | 파일 | 크기 | 쓰는 곳 |
 |---|---|---|
@@ -37,7 +38,7 @@
 ## 관리 원칙
 
 - 앞으로 프론트엔드에서 쓰는 이미지와 효과음은 이 `src/data/` 안에서 관리합니다.
-- 인물 사진(`frontend/public/trainer-images/`)은 개발 중 임시로 저장소에서 제외(.gitignore)되어 있습니다. 공개 전에 사용 범위를 정한 뒤 이 폴더 구조에 맞춰 옮깁니다.
+- 인물 사진(`frontend/public/trainer-images/`)은 저장소에 포함되어 있습니다. 예전에는 로컬 시연용으로 제외했지만, 배포 서버에서 사진이 보이지 않아 포함하기로 했습니다.
 
 ## 사용 규칙
 
