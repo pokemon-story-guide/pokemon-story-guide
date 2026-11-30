@@ -9,7 +9,8 @@ import emblemGif from "../../data/plasma/plasma-emblem.gif";
 
 /**
  * 트레이너 정보 첫 화면: 관장 / 사천왕 및 챔피언 / 플라스마단 카드 3개 (포켓몬 블랙·화이트 분위기).
- * - 관장: 체육관마다 관장 1명(8명)과 몬스터볼. 마우스를 올리면 관장들이 숨쉬고(GIF), 몬스터볼이 잡을 때처럼 계속 흔들립니다.
+ * - 관장: 체육관마다 관장 1명(8명)과 몬스터볼. 마우스를 올리면 관장들이 숨쉬고(GIF), 몬스터볼이 잡을 때처럼 계속 흔들리며,
+ *   관장마다 대표 포켓몬(파티 에이스)이 뒤에서 차례로 올라와 함께 섭니다.
  * - 사천왕 및 챔피언: 사천왕 4명 앞에 방 문의 파란 불빛(블랙·화이트 포켓몬리그에서 사천왕을 이기면 켜지는 불빛),
  *   뒤에 챔피언 노간주. 마우스를 올리면 파란 불이 차례로 켜지고, 사천왕과 노간주 뒤로 각자의 대표 포켓몬(파티 에이스)이
  *   그림자 모습으로 올라와 색을 되찾으며 함께 섭니다 (사천왕 차례로, 마지막에 노간주의 포켓몬).
@@ -63,8 +64,11 @@ function GymArt() {
         </span>
       </div>
       <div className="gym-rows">
-        {GYM_FACES.map((id) => (
-          <Sprite key={id} id={id} size={76} />
+        {GYM_FACES.map((id, i) => (
+          <span key={id} className="gym-slot" style={{ "--i": i } as CSSProperties}>
+            <AcePokemon trainerId={id} />
+            <Sprite id={id} size={76} />
+          </span>
         ))}
       </div>
     </div>
