@@ -4,6 +4,7 @@ import type { TrainerSummary } from "../../api/client";
 import { TrainersGate } from "../../api/trainers";
 import { DesignFrame, DesignTopbar } from "../../components/DesignFrame";
 import { playSound, SOUND_CHOOSE } from "../../sound";
+import { loadSaveFor } from "../../lib/gameSave";
 import nUrl from "../../data/plasma/plasma-n.png";
 
 /** 처음에 깬 스토리 수. 0이면 1번째 스토리만 열려 있습니다. */
@@ -46,7 +47,8 @@ function NStoryBoard({ stories }: { stories: TrainerSummary[] }) {
   const handlePick = (id: string, index: number) => {
     if (index >= unlocked) return;
     playSound(SOUND_CHOOSE);
-    navigate(`/trainers/detail/${id}`);
+    loadSaveFor(id); // 그 N 스토리 무렵의 세이브(묵데이터)
+    navigate(`/trainers/detail/${id}`, { state: { saveLoaded: true } });
   };
 
   /** 시연용: 지금 스토리를 깨고 다음 스토리를 엽니다. 실제에서는 N과의 배틀 승리 시 호출됩니다. */

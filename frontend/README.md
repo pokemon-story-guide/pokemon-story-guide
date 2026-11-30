@@ -25,7 +25,8 @@ src/config/               화면 설정 (지도 좌표·이동 mapGraph, 트레�
 src/api/                  백엔드 API 연결 (응답 타입, useApi, 트레이너 묶음)
 src/components/           공통 컴포넌트 (DesignFrame, LeaderFlags, EliteIntro, UnlockTrack, StatusView, MenuList)
 src/pages/                화면 단위 파일 (trainers/ 아래는 트레이너 정보 화면, battle/ 아래는 모의 전투 화면)
-src/battle/               모의 전투 로직 (engine: 전투 엔진 @pkmn/sim 연결, events: 화면 이벤트, effects: 기술 이펙트, sendout: 몬스터볼 내보내기·돌려보내기, bgm: 배틀 BGM)
+src/battle/               모의 전투 로직 (engine: 전투 엔진 @pkmn/sim 연결, events: 화면 이벤트, effects: 기술 이펙트, sendout: 몬스터볼 내보내기·돌려보내기, bgm: 배틀 BGM, sfx: 맞는 소리·대결 시작 소리)
+src/lib/gameSave.ts       게임 버전(블랙·화이트, 로고를 누르면 전환)과 세이브 묵데이터(관장을 누르면 그 시점의 세이브)
 src/components/battle/    모의 전투 컴포넌트 (포켓몬 고르기 창, HP 상자, 기술 메뉴)
 src/styles/battle.css     모의 전투 전용 스타일
 src/data/                 화면용 이미지·효과음·지도 데이터 (src/data/README.md, BGM 파일은 src/data/battle/bgm/README.md)

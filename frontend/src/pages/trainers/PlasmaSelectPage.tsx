@@ -5,6 +5,7 @@ import { LeaderFlags, type FlagItem, type FlagPerson } from "../../components/Le
 import { TrainersGate, type TrainerGroups } from "../../api/trainers";
 import { PLASMA_GHETSIS_ID } from "../../config/trainerGroups";
 import { playSound, SOUND_CHOOSE } from "../../sound";
+import { loadSaveFor } from "../../lib/gameSave";
 import { PlasmaIntro, type PlasmaPerson } from "./PlasmaIntro";
 
 /** 플라스마단 깃발 두 개: 게치스(연출 후 상대 파티), N(연출 후 스토리 목록). */
@@ -31,6 +32,8 @@ export function PlasmaSelectPage() {
 
   const handlePick = (person: FlagPerson) => {
     playSound(SOUND_CHOOSE);
+    // 게치스는 리그 무렵의 세이브를 불러옵니다. N은 스토리 목록에서 고를 때 그 시점의 세이브를 불러옵니다.
+    if (person.id === PLASMA_GHETSIS_ID) loadSaveFor(PLASMA_GHETSIS_ID);
     setIntro(person.id === PLASMA_GHETSIS_ID ? "ghetsis" : "n");
   };
 
@@ -42,7 +45,7 @@ export function PlasmaSelectPage() {
         <PlasmaIntro
           key={intro}
           who={intro}
-          onDone={() => navigate(intro === "ghetsis" ? `/trainers/detail/${PLASMA_GHETSIS_ID}` : "/trainers/plasma/n")}
+          onDone={() => (intro === "ghetsis" ? navigate(`/trainers/detail/${PLASMA_GHETSIS_ID}`, { state: { saveLoaded: true } }) : navigate("/trainers/plasma/n"))}
         />
       )}
     </DesignFrame>

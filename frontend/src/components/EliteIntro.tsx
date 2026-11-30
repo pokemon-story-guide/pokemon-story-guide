@@ -11,17 +11,22 @@ import { trainerBustSrc } from "../config/trainerGroups";
  */
 export const INTRO_TOTAL_MS = 4200;
 
+/** 띠만 보여 주는 연출(모의 전투 대결하기)의 길이(ms): 0.12초 뒤 띠가 튀어나와 1.8초 유지 */
+export const BAND_ONLY_MS = 1900;
+
 interface EliteIntroProps {
   id: string;
   /** 띠에 보여 줄 이름 (트레이너 API의 name) */
   name: string;
   /** "champion"이면 띠 색·번개는 사천왕과 같고, 사진·이름 위치만 게치스·N 연출처럼 (사진 왼쪽, 이름 띠 아래) */
   layout?: "elite" | "champion";
+  /** true면 번개·번쩍임 없이 띠·사진·이름만 바로 나옵니다 (모의 전투 대결하기). 배경은 반투명 */
+  bandOnly?: boolean;
   onDone: () => void;
 }
 
 /** 사천왕 클릭 연출: 번개 → 번쩍임 → 띠·사진·이름. 띠 색과 사진·이름 위치는 기존 그대로입니다. */
-export function EliteIntro({ id, name, layout = "elite", onDone }: EliteIntroProps) {
+export function EliteIntro({ id, name, layout = "elite", bandOnly = false, onDone }: EliteIntroProps) {
   // 0 검은 화면, 1 번개 흐름·유지, 2 번쩍임, 3 띠·사진·이름 등장
   const [phase, setPhase] = useState(0);
   // 마지막 섬광 전(2280ms) 번개를 숨깁니다. 띠는 2500ms에 딜레이 없이 나옵니다.
@@ -32,6 +37,10 @@ export function EliteIntro({ id, name, layout = "elite", onDone }: EliteIntroPro
   doneRef.current = onDone;
 
   useEffect(() => {
+    if (bandOnly) {
+      const timers = [window.setTimeout(() => setPhase(3), 120), window.setTimeout(() => doneRef.current(), BAND_ONLY_MS)];
+      return () => timers.forEach((t) => window.clearTimeout(t));
+    }
     const timers = [
       window.setTimeout(() => setPhase(1), 300),
       window.setTimeout(() => setPhase(2), 1500),
@@ -40,10 +49,10 @@ export function EliteIntro({ id, name, layout = "elite", onDone }: EliteIntroPro
       window.setTimeout(() => doneRef.current(), INTRO_TOTAL_MS),
     ];
     return () => timers.forEach((t) => window.clearTimeout(t));
-  }, []);
+  }, [bandOnly]);
 
   return (
-    <div className={layout === "champion" ? "elite-intro elite-intro--champion" : "elite-intro"} aria-hidden="true">
+    <div className={`elite-intro${layout === "champion" ? " elite-intro--champion" : ""}${bandOnly ? " elite-intro--band" : ""}`} aria-hidden="true">
       {(phase === 1 || (phase === 2 && !boltOff)) && (
         <div className={`elite-intro__boltwrap${phase === 2 ? " is-flicker" : ""}`}>
           <img className="elite-intro__bolt" src={beamUrl} alt="" />

@@ -1,9 +1,13 @@
-import { useState } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { DesignFrame, DesignTopbar } from "../../components/DesignFrame";
 import { useApi, useApiAll, type PokemonCard, type Recommendation, type TrainerCategory, type TrainerDetail } from "../../api/client";
 import { StatusView } from "../../components/StatusView";
 import { PickPokemonModal } from "../../components/battle/PickPokemonModal";
+import { SaveToast } from "../../components/battle/SaveToast";
+import { EliteIntro } from "../../components/EliteIntro";
+import { playEncounter } from "../../battle/sfx";
+import { loadSaveFor, useCurrentSave } from "../../lib/gameSave";
 import { detailPortraitSrc, GYM_CITIES } from "../../config/trainerGroups";
 import { playSound, SOUND_CHOOSE } from "../../sound";
 import { bwSpriteUrl, defenseMatchup, multLabel, typeLabel } from "../../lib/pokemon";
@@ -141,7 +145,15 @@ function Portrait({ id, name }: { id: string; name: string }) {
 function TrainerDetailView({ trainer }: { trainer: TrainerDetail }) {
   const [selected, setSelected] = useState(0);
   const [picking, setPicking] = useState(false);
+  /** 대결하기를 누른 뒤 띠 연출 중 (끝나면 포켓몬 고르기 창) */
+  const [band, setBand] = useState(false);
   const roleLabel = ROLE_LABEL[trainer.category];
+  // 세이브(묵데이터): 관장 등을 눌러 들어오면 이미 불러와 있습니다. 주소로 바로 들어와 아직 없으면 이 상대 시점으로 불러옵니다.
+  const save = useCurrentSave();
+  const fromPick = (useLocation().state as { saveLoaded?: boolean } | null)?.saveLoaded === true;
+  useEffect(() => {
+    if (!save) loadSaveFor(trainer.id);
+  }, [save, trainer.id]);
   // 관장은 체육관 번호(badge_order)로 시티를 찾습니다.
   const cityIndex = trainer.badge_order !== null ? trainer.badge_order - 1 : -1;
   const cityName = cityIndex >= 0 ? GYM_CITIES[cityIndex].name : roleLabel;
@@ -179,9 +191,11 @@ function TrainerDetailView({ trainer }: { trainer: TrainerDetail }) {
             <button
               type="button"
               className="bt-fight"
+              disabled={band}
               onClick={() => {
                 playSound(SOUND_CHOOSE);
-                setPicking(true);
+                playEncounter();
+                setBand(true);
               }}
             >
               <span className="bt-ball" aria-hidden="true" />
@@ -283,7 +297,20 @@ function TrainerDetailView({ trainer }: { trainer: TrainerDetail }) {
           </section>
         </div>
       </div>
+      {/* 대결하기: 관장 선택 때와 같은 금색 띠·사진·이름이 밀려 들어온 뒤 포켓몬 고르기 창이 열립니다 */}
+      {band && (
+        <EliteIntro
+          id={trainer.id}
+          name={trainer.name}
+          bandOnly
+          onDone={() => {
+            setBand(false);
+            setPicking(true);
+          }}
+        />
+      )}
       {picking && <PickPokemonModal trainer={trainer} level={ace + 3} onClose={() => setPicking(false)} />}
+      {fromPick && save && <SaveToast save={save} />}
     </DesignFrame>
   );
 }

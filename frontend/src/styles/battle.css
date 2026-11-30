@@ -190,3 +190,26 @@
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); filter: drop-shadow(0 0 4px #fff6b0);
 }
 .dsg .bt-dot { position: absolute; z-index: 4; pointer-events: none; background-repeat: no-repeat; image-rendering: pixelated; }
+
+/* ---------- 세이브 파일 불러옴 알림 (관장·사천왕·N을 눌러 들어왔을 때) ---------- */
+.dsg .bt-save-toast {
+  position: absolute; right: 28px; top: 74px; z-index: 25; pointer-events: none;
+  display: flex; flex-direction: column; gap: 4px; padding: 10px 16px 8px;
+  background: #fff; border: 3px solid #3c4650; border-radius: 12px; color: #3a4048;
+  box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 4px #a8b8c8, 0 4px 0 rgba(0,0,0,.25);
+  animation: bt-save-toast 3.6s ease forwards;
+}
+.dsg .bt-save-toast b { font-size: 15px; }
+.dsg .bt-save-toast span { font-size: 13px; font-weight: 700; color: #59646f; }
+.dsg .bt-save-toast .party { display: flex; gap: 2px; }
+.dsg .bt-save-toast .party img { width: 40px; height: 40px; image-rendering: pixelated; }
+@keyframes bt-save-toast {
+  0% { opacity: 0; transform: translateY(-10px); }
+  8%, 85% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) { .dsg .bt-save-toast { animation-timing-function: steps(1, end); } }
+/* 고르기 창의 내 포켓몬 탭 (세이브 파티) */
+.dsg .bt-mine { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.dsg .bt-save-line { font-size: 13.5px; font-weight: 800; color: #4b5661; padding: 6px 12px; background: #f3f5f7; border: 2px solid var(--line); border-radius: 8px; }
+.dsg .bt-cand .score.mine { background: #7b4aa0; }

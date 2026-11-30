@@ -732,3 +732,13 @@
 @media (prefers-reduced-motion: reduce) {
   .dsg .status-view .spinner { animation-duration: 2.4s; }
 }
+
+/* ---------- 숨은 버튼: 로고를 누르면 블랙 ↔ 화이트 (바뀐 버전을 잠깐 알림) ---------- */
+.dsg .topbar .brand { cursor: pointer; }
+.version-toast {
+  position: absolute; left: 50%; top: 100%; transform: translate(-50%, 8px); z-index: 30; pointer-events: none;
+  padding: 6px 16px; border-radius: 10px; background: #1e2730; color: #fff; font-size: 14px; font-weight: 800; white-space: nowrap;
+  box-shadow: 0 3px 0 rgba(0,0,0,.25); animation: version-toast 1.6s ease forwards;
+}
+@keyframes version-toast { 0% { opacity: 0; transform: translate(-50%, 0); } 12%, 80% { opacity: 1; transform: translate(-50%, 8px); } 100% { opacity: 0; transform: translate(-50%, 8px); } }
+@media (prefers-reduced-motion: reduce) { .version-toast { animation-duration: 1.6s; animation-timing-function: steps(1, end); } }

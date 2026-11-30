@@ -16,6 +16,8 @@
 - `battle/`: 모의 전투 자료
   - `fx/recall-orb.png`(32×32 × 8프레임), `fx/recall-ring.png`(48×48 × 6프레임), `fx/recall-spark.png`(9×9 × 4프레임): 포켓몬을 볼로 돌려보낼 때의 도트 이펙트 (빨간 빛 덩어리, 조여드는 고리, 빛 알갱이). 직접 그린 그림이고 화면에서 3~4배로 키워 씁니다 (`src/battle/sendout.ts`).
   - `bgm/`: 배틀 BGM 파일 자리 (`bgm/README.md`)
+  - `sfx/`: 기술에 맞는 소리·대결 시작 소리 파일 자리 (`sfx/README.md`). 없으면 코드로 만든 소리
+- `saves/mock-saves.json`: 세이브 파일 묵데이터 (관장마다 그 관장을 만날 무렵의 평균적인 파티·레벨·배지·장소). 관장·사천왕·N을 누르면 그 시점의 세이브를 불러온 것처럼 바뀝니다 (`src/lib/gameSave.ts`). 만드는 스크립트 `frontend/scripts/build_mock_saves.py`는 서버 출현 데이터로 "그 시점까지 잡거나 진화시킬 수 있는 포켓몬인지" 검증합니다.
 - `pokemon/`: 타입 상성표 (`type_chart.json`, 5세대). 서버에 상성 API가 없어 화면 계산용으로 둡니다. 포켓몬·장소·트레이너 정보는 서버 API에서 받습니다 (`src/api/`).
 - `map/`: 맵 정보 데이터 (`hana-graph.json`: 마을·시티 원의 중심, 도로 선 가운데, 꿈터·동굴 같은 특정 장소(지도의 초록 점) 위치. 단위는 원본 지도 픽셀. `ids`는 장소 이름 → 서버 장소 API의 장소 ID)
 

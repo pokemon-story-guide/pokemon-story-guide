@@ -7,6 +7,7 @@ import { TrainersGate, type TrainerGroups } from "../../api/trainers";
 import { GYM_CITIES } from "../../config/trainerGroups";
 import { TYPE_COLOR } from "../../lib/pokemon";
 import { playSound, SOUND_CHOOSE } from "../../sound";
+import { loadSaveFor } from "../../lib/gameSave";
 
 /** 처음 열려 있는 관장 수. 1이면 1번 관장(성신시티)만 열려 있습니다. */
 const START_UNLOCKED = 1;
@@ -42,8 +43,10 @@ export function GymSelectPage() {
       };
     });
 
+  /** 관장을 누르면 그 관장을 만날 무렵의 세이브(묵데이터)를 불러온 것처럼 바꿉니다. */
   const handlePick = (person: FlagPerson) => {
     playSound(SOUND_CHOOSE);
+    loadSaveFor(person.id);
     introSeq.current += 1;
     setIntro({ id: person.id, key: introSeq.current });
   };
@@ -77,7 +80,7 @@ export function GymSelectPage() {
                 key={intro.key}
                 id={intro.id}
                 name={groups.byId[intro.id]?.name ?? ""}
-                onDone={() => navigate(`/trainers/detail/${intro.id}`)}
+                onDone={() => navigate(`/trainers/detail/${intro.id}`, { state: { saveLoaded: true } })}
               />
             )}
           </>

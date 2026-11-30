@@ -285,6 +285,8 @@ export class BattleEngine {
     const ev: BattleEvent[] = [];
     const lines = this.battle.log.slice(this.logAt);
     this.logAt = this.battle.log.length;
+    // 효과가 굉장했다/별로였다 줄은 데미지 줄 바로 앞에 나옵니다. 다음 기술 데미지에 붙여 맞는 소리를 고릅니다.
+    let pendingHit: "super" | "weak" | null = null;
     for (let k = 0; k < lines.length; k++) {
       let line = lines[k];
       if (line.startsWith("|split|")) {
@@ -327,7 +329,9 @@ export class BattleEngine {
         case "-heal": {
           const w = this.who(a[1]);
           const c = this.hpOf(a[2], w.side + w.idx);
-          ev.push({ type: "hp", side: w.side, idx: w.idx, hp: c.hp, max: c.max, damage: t === "-damage" });
+          const hit = t === "-damage" && !from ? (pendingHit ?? "normal") : undefined;
+          if (t === "-damage" && !from) pendingHit = null;
+          ev.push({ type: "hp", side: w.side, idx: w.idx, hp: c.hp, max: c.max, damage: t === "-damage", hit });
           if (t === "-heal") ev.push({ type: "text", text: `${w.label}의 체력이 회복되었다!` });
           else if (from) {
             const src = from.replace("[from] ", "");
@@ -340,9 +344,11 @@ export class BattleEngine {
           ev.push({ type: "text", text: "급소에 맞았다!" });
           break;
         case "-supereffective":
+          pendingHit = "super";
           ev.push({ type: "text", text: "효과가 굉장했다!" });
           break;
         case "-resisted":
+          pendingHit = "weak";
           ev.push({ type: "text", text: "효과가 별로인 듯하다…" });
           break;
         case "-immune":

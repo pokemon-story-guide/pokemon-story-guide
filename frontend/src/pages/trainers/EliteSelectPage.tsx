@@ -8,6 +8,7 @@ import { TrainersGate, type TrainerGroups } from "../../api/trainers";
 import { CHAMPION_ID } from "../../config/trainerGroups";
 import { TYPE_COLOR, typeLabel } from "../../lib/pokemon";
 import { playSound, SOUND_CHOOSE } from "../../sound";
+import { loadSaveFor } from "../../lib/gameSave";
 
 /** 챔피언 노간주의 깃발 색 (목업의 노란 깃발 색) */
 const CHAMPION_COLOR = "#e8b919";
@@ -48,8 +49,10 @@ export function EliteSelectPage() {
         ]
       : [];
 
+  /** 사천왕·챔피언을 누르면 리그 무렵의 세이브(묵데이터)를 불러온 것처럼 바꿉니다. */
   const handlePick = (person: FlagPerson) => {
     playSound(SOUND_CHOOSE);
+    loadSaveFor(person.id);
     introSeq.current += 1;
     setIntro({ id: person.id, key: introSeq.current });
   };
@@ -85,7 +88,7 @@ export function EliteSelectPage() {
                 id={intro.id}
                 name={groups.byId[intro.id]?.name ?? ""}
                 layout={intro.id === CHAMPION_ID ? "champion" : "elite"}
-                onDone={() => navigate(`/trainers/detail/${intro.id}`)}
+                onDone={() => navigate(`/trainers/detail/${intro.id}`, { state: { saveLoaded: true } })}
               />
             )}
           </>
