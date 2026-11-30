@@ -11,6 +11,7 @@ cd frontend
 npm install        # 처음 한 번, 라이브러리 바뀔 때
 npm run dev        # http://localhost:5173
 npm run build      # 타입 검사 후 배포용 빌드
+npm test           # 모의 전투 엔진 회귀 테스트 (vitest, 실제 @pkmn/sim으로 실행)
 ```
 
 - `/api/...` 요청은 Vite가 백엔드로 넘깁니다 (`vite.config.ts`의 proxy). 백엔드 주소가 다르면 환경 변수 `API_TARGET`으로 바꿉니다.

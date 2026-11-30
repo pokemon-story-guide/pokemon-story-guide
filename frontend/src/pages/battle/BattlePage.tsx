@@ -320,6 +320,7 @@ function BattleView({ trainer, mine, foes, backTo }: { trainer: TrainerDetail; m
                 <MoveMenu
                   me={view.p.team[view.p.active] ?? me}
                   team={view.p.team}
+                  options={engine.options()}
                   locked={shown.busy || intro}
                   forceSwitch={!shown.busy && engine.needSwitch}
                   onMove={(index) => choose({ kind: "move", index })}

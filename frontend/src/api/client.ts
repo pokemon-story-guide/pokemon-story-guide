@@ -118,6 +118,8 @@ export interface RecommendedMove {
   learn_level: number;
   stab: boolean;
   score: number;
+  /** 1위 기술 점수의 절반 미만이라 칸을 채우려고 넣은 기술 (#45) */
+  is_filler: boolean;
   reason: string;
 }
 

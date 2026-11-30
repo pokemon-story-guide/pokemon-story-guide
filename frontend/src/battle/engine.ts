@@ -45,6 +45,24 @@ export interface SideView {
   team: MonView[];
 }
 
+/** 이번 턴에 고를 수 있는 기술 한 칸. index는 엔진 요청 목록 안의 순서이고, 그대로 "move index+1"로 보냅니다. */
+export interface MoveChoice extends MoveView {
+  index: number;
+  /** PP 대신 보여 줄 말: 발버둥은 "PP 없음", 구멍파기 2턴째처럼 이어서 쓰는 기술은 "이어서 사용". 평소에는 빈 문자열 */
+  note: string;
+}
+
+/** 이번 턴 내 선택지: 엔진 요청(activeRequest.active[0]) 기준 */
+export interface TurnOptions {
+  moves: MoveChoice[];
+  /**
+   * 그림자밟기·자력 등으로 교체할 수 없음 (엔진 요청의 trapped).
+   * 상대 특성이 드러나기 전에는 엔진도 "막혔을 수 있음(maybeTrapped)"만 알려 주므로 교체를 시도할 수 있고,
+   * 거부되면 "지금은 교체할 수 없다!"를 보여 준 뒤 다음 요청부터 trapped가 됩니다 (게임과 같음).
+   */
+  trapped: boolean;
+}
+
 export type Choice = { kind: "move"; index: number } | { kind: "switch"; index: number };
 
 const dex = Dex.forGen(5);
@@ -121,11 +139,42 @@ export class BattleEngine {
     return [{ type: "text", text: `${role} ${josa(this.trainer.name, "이", "가")} 승부를 걸어왔다!` }, ...events];
   }
 
-  /** 내 선택 (기술 또는 교체) 한 번 */
+  /** 내 선택 한 번. 기술은 options().moves의 index, 교체는 파티 순서(view의 team 순서)입니다. */
   act(choice: Choice): BattleEvent[] {
     if (choice.kind === "move") return this.drive(`move ${choice.index + 1}`);
     const pos = this.battle.p1.pokemon.findIndex((p) => p.name === this.names.p[choice.index]);
     return this.drive(`switch ${pos + 1}`);
+  }
+
+  /**
+   * 이번 턴에 고를 수 있는 기술과 교체 가능 여부. 화면의 기술 버튼은 이 목록으로 만듭니다.
+   * - PP를 모두 쓰면 엔진이 [발버둥] 하나만 요청합니다.
+   * - 구멍파기·역린처럼 이어서 쓰는 턴에는 그 기술 하나만 요청합니다 (원래 칸 번호와 다를 수 있음).
+   */
+  options(): TurnOptions {
+    const req = this.battle.p1.activeRequest;
+    const active = req && "active" in req ? req.active?.[0] : undefined;
+    if (!active || this.battle.ended) return { moves: [], trapped: false };
+    const slots = this.battle.p1.active[0]?.moveSlots ?? [];
+    const moves = active.moves.map((m, index): MoveChoice => {
+      const mv = dex.moves.get(m.id);
+      const slot = slots.find((s) => s.id === m.id);
+      // 평소 요청에는 PP가 있고, 발버둥·이어서 쓰는 기술 요청에는 PP가 없습니다.
+      const locked = !slot || (m as { pp?: number }).pp === undefined;
+      const note = m.id === "struggle" ? "PP 없음" : locked ? "이어서 사용" : "";
+      return {
+        index,
+        name: this.ko(m.id),
+        type: mv.type.toLowerCase(),
+        category: mv.category,
+        power: mv.basePower,
+        pp: slot?.pp ?? 0,
+        maxpp: slot?.maxpp ?? 0,
+        disabled: !!m.disabled,
+        note,
+      };
+    });
+    return { moves, trapped: !!active.trapped };
   }
 
   get needSwitch(): boolean {
@@ -208,7 +257,11 @@ export class BattleEngine {
 
   private drive(myChoice: string | null): BattleEvent[] {
     if (this.needs(this.battle.p2)) this.battle.choose("p2", this.aiChoice());
-    if (myChoice && !this.battle.choose("p1", myChoice)) throw new Error(`엔진이 선택을 거부했습니다: ${myChoice}`);
+    if (myChoice && !this.battle.choose("p1", myChoice)) {
+      // 교체를 막는 특성(그림자밟기 등)이 숨어 있으면 교체가 거부될 수 있습니다. 그 턴을 다시 고르게 합니다.
+      if (myChoice.startsWith("switch")) return [{ type: "text", text: "지금은 교체할 수 없다!" }];
+      throw new Error(`엔진이 선택을 거부했습니다: ${myChoice}`);
+    }
     let guard = 0;
     while (!this.battle.ended && this.needs(this.battle.p2) && guard++ < 10) this.battle.choose("p2", this.aiChoice());
     return this.parse();
