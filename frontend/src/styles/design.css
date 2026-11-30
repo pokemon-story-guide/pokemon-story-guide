@@ -644,7 +644,18 @@
 }
 
 /* 플라스마단: 엠블럼. 평소 PNG → 마우스를 올리면 커지며 반짝이는 GIF로 */
-.dsg .plasma-art .emblem { position: relative; display: block; width: 210px; height: 210px; transition: transform .35s cubic-bezier(.2,.8,.3,1.2); }
+.dsg .plasma-art { position: relative; }
+.dsg .plasma-art .emblem { position: relative; z-index: 1; display: block; width: 210px; height: 210px; transition: transform .35s cubic-bezier(.2,.8,.3,1.2); }
+/* 마크 뒤 인물(게치스·N): 남색 그림자처럼 흐릿하게, 아래쪽은 사라지게. 마크 가운데를 기준으로 양쪽에서 비침 */
+.dsg .plasma-art .plasma-ghost {
+  position: absolute; z-index: 0; top: 50%; width: 230px; height: 230px; pointer-events: none; image-rendering: pixelated;
+  opacity: 0; filter: brightness(.3) sepia(1) hue-rotate(185deg) saturate(2.2) blur(.6px);
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 92%); mask-image: linear-gradient(180deg, #000 45%, transparent 92%);
+  transition: opacity .5s ease .15s, transform .6s cubic-bezier(.2, .8, .3, 1) .15s;
+}
+.dsg .plasma-art .plasma-ghost.left { right: calc(50% + 10px); transform: translate(40px, -56%); }
+.dsg .plasma-art .plasma-ghost.right { left: calc(50% + 22px); transform: translate(-40px, -56%); }
+.dsg .cat-card:hover .plasma-art .plasma-ghost, .dsg .cat-card:focus-visible .plasma-art .plasma-ghost { opacity: .75; transform: translate(0, -56%); }
 .dsg .plasma-art .emblem img { position: absolute; transition: opacity .4s ease; filter: drop-shadow(0 6px 0 rgba(0,0,0,.3)); }
 .dsg .plasma-art .emblem .still { inset: 0; width: 100%; height: 100%; }
 /* GIF는 엠블럼이 그림 안에서 차지하는 비율이 PNG와 달라, 112.5%로 키우고 위치를 맞춰 정확히 겹칩니다 */

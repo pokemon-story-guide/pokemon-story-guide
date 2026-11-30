@@ -14,7 +14,8 @@ import emblemGif from "../../data/plasma/plasma-emblem.gif";
  * - 사천왕 및 챔피언: 사천왕 4명 앞에 방 문의 파란 불빛(블랙·화이트 포켓몬리그에서 사천왕을 이기면 켜지는 불빛),
  *   뒤에 챔피언 노간주. 마우스를 올리면 파란 불이 차례로 켜지고, 사천왕과 노간주 뒤로 각자의 대표 포켓몬(파티 에이스)이
  *   그림자 모습으로 올라와 색을 되찾으며 함께 섭니다 (사천왕 차례로, 마지막에 노간주의 포켓몬).
- * - 플라스마단: 엠블럼과 이름. 마우스를 올리면 카드가 커지며 엠블럼이 반짝이는 GIF로 자연스럽게 바뀝니다.
+ * - 플라스마단: 엠블럼과 이름. 마우스를 올리면 카드가 커지며 엠블럼이 반짝이는 GIF로 자연스럽게 바뀌고,
+ *   마크 뒤로 왼쪽에 게치스, 오른쪽에 N이 흐릿한 그림자처럼 비칩니다.
  * 마우스를 올린 효과는 키보드로 고를 때(포커스)도 같습니다.
  */
 
@@ -107,9 +108,19 @@ function EliteArt() {
   );
 }
 
+/** 플라스마단 마크 뒤에 그림자처럼 비치는 인물. 그림 파일이 없으면 그리지 않습니다. */
+function PlasmaGhost({ id, side }: { id: string; side: "left" | "right" }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  return <img className={`plasma-ghost ${side}`} src={pngOf(id)} alt="" onError={() => setFailed(true)} />;
+}
+
 function PlasmaArt() {
   return (
     <div className="cat-art plasma-art">
+      {/* 마우스를 올리면 마크 뒤로 왼쪽에 게치스, 오른쪽에 N이 흐릿한 그림자처럼 비칩니다 (마크에 가려짐) */}
+      <PlasmaGhost id="ghetsis" side="left" />
+      <PlasmaGhost id="n" side="right" />
       <span className="emblem">
         <span className="glow" aria-hidden="true" />
         <img className="still" src={emblemPng} alt="" />
