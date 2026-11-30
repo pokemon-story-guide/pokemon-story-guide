@@ -8,7 +8,7 @@ import { SaveToast } from "../../components/battle/SaveToast";
 import { EliteIntro } from "../../components/EliteIntro";
 import { playEncounter } from "../../battle/sfx";
 import { loadSaveFor, useCurrentSave } from "../../lib/gameSave";
-import { detailPortraitSrc, GYM_CITIES } from "../../config/trainerGroups";
+import { detailPortraitSrc, GYM_CITIES, trainerBustSrc } from "../../config/trainerGroups";
 import { playSound, SOUND_CHOOSE } from "../../sound";
 import { bwSpriteUrl, defenseMatchup, multLabel, typeLabel } from "../../lib/pokemon";
 
@@ -147,6 +147,13 @@ function TrainerDetailView({ trainer }: { trainer: TrainerDetail }) {
   const [picking, setPicking] = useState(false);
   /** 대결하기를 누른 뒤 띠 연출 중 (끝나면 포켓몬 고르기 창) */
   const [band, setBand] = useState(false);
+  // 띠 사진을 화면을 그리는 순간 가장 먼저 받아 둡니다. 추천 API 요청(약 140번)보다 늦게 받으면
+  // 띠가 사라질 때까지 사진이 안 나오기 때문입니다 (브라우저는 같은 서버에 동시에 6개씩만 요청).
+  useState(() => {
+    const img = new Image();
+    img.src = trainerBustSrc(trainer.id);
+    return img;
+  });
   const roleLabel = ROLE_LABEL[trainer.category];
   // 세이브(묵데이터): 관장 등을 눌러 들어오면 이미 불러와 있습니다. 주소로 바로 들어와 아직 없으면 이 상대 시점으로 불러옵니다.
   const save = useCurrentSave();
