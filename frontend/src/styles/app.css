@@ -32,10 +32,6 @@
   justify-content: center;
 }
 
-/* 숨은 버튼: 로고를 누르면 블랙 ↔ 화이트. 알림(.version-toast, design.css)이 로고 아래에 뜹니다. */
-.main-menu__logo { position: relative; }
-.main-menu__title img { cursor: pointer; }
-
 .main-menu__title {
   margin: 0;
   line-height: 0;

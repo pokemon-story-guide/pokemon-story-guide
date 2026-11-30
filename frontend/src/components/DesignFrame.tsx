@@ -36,8 +36,8 @@ export function DesignFrame({ children, className = "" }: { children: ReactNode;
 }
 
 /**
- * 로고를 누르면 블랙 ↔ 화이트 버전이 바뀝니다 (숨은 버튼, lib/gameSave.ts).
- * 바뀐 버전을 잠깐 알려 주는 작은 알림을 돌려줍니다.
+ * 위쪽 바의 PokéNav 로고를 누르면 블랙 ↔ 화이트 버전이 바뀝니다 (숨은 버튼, lib/gameSave.ts).
+ * 메인 화면의 큰 로고는 바꾸지 않습니다. 바뀐 버전을 잠깐 알려 주는 작은 알림을 돌려줍니다.
  */
 export function useVersionToggle() {
   const [note, setNote] = useState<{ text: string; key: number } | null>(null);
@@ -68,7 +68,7 @@ export function DesignTopbar({ backTo, backLabel = "뒤로" }: { backTo?: string
           ← {backLabel}
         </Link>
       )}
-      {/* 숨은 버튼: 로고를 누르면 블랙 ↔ 화이트 */}
+      {/* 숨은 버튼: 위쪽 바의 PokéNav 로고를 눌렀을 때만 블랙 ↔ 화이트 */}
       <img className="brand" src={logoUrl} alt="PokéNav" onClick={toggle} />
       {toast}
     </header>
