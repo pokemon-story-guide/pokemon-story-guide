@@ -9,6 +9,7 @@ import { PORTRAIT_FORMAT, trainerImageSrc } from "../config/trainerGroups";
 import { artworkUrl, attackMultiplier, bwAnimatedUrl, dexNumber, offenseMultiplier, TYPE_KEYS, typeLabel } from "../lib/pokemon";
 import mapUrl from "../data/ui/map-large.png";
 import { factsOf, pokemonDescription } from "../lib/pokemonDescription";
+import { RecommendedMovesPanel } from "../components/RecommendedMovesPanel";
 
 /**
  * 목업의 "맵보기" 팝오버: 출현 장소마다 지도 위에 빨간 원이 깜빡입니다.
@@ -65,7 +66,8 @@ function MapPopover({ name, places, onClose }: { name: string; places: Location[
  * 서버 API에서 받습니다: 기본 정보·진화(GET /api/pokemon/{id}), 출현 장소(GET /api/pokemon/{id}/locations), 관장 타입(GET /api/trainers).
  * 타입 상성과 관장 상성은 받은 타입으로 화면에서 계산합니다.
  * 분류·특성·키·몸무게는 API에 네 값이 모두 있을 때만 보여 주고, 하나라도 없으면 같은 자리에 짧은 설명을 보여 줍니다
- * (설명은 받은 타입·진화·종족값·출현 장소로 만듦, lib/pokemonDescription.ts). 추천 기술, 아래 설명 칸은 API가 없어서 연결 대기 문구를 보여 줍니다.
+ * (설명은 받은 타입·진화·종족값·출현 장소로 만듦, lib/pokemonDescription.ts). 레벨별 추천 기술은 추천 기술 API로 보여 주고(RecommendedMovesPanel),
+ * 아래 설명 칸은 API가 없어서 연결 대기 문구를 보여 줍니다.
  */
 export function PokemonDetailPage() {
   const { pokemonId } = useParams();
@@ -334,14 +336,7 @@ function PokemonDetailView({
             </div>
           </section>
 
-          <section className="panel moves" style={{ flex: 1 }}>
-            <div className="ph">레벨별 추천 기술</div>
-            <div className="pb">
-              <p className="empty" style={{ gridColumn: "1 / -1" }}>
-                기술 데이터 연결 대기
-              </p>
-            </div>
-          </section>
+          <RecommendedMovesPanel pokemon={pokemon} leaders={leaders} />
 
           <section className="panel desc">
             <p>
