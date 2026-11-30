@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { MainMenuPage } from "./pages/MainMenuPage";
 import { MapInfoPage } from "./pages/MapInfoPage";
@@ -9,6 +10,9 @@ import { NStoryPage } from "./pages/trainers/NStoryPage";
 import { PlasmaSelectPage } from "./pages/trainers/PlasmaSelectPage";
 import { TrainerCategoryPage } from "./pages/trainers/TrainerCategoryPage";
 import { TrainerDetailPage } from "./pages/trainers/TrainerDetailPage";
+
+/** 모의 전투 화면은 전투 엔진이 커서 따로 받습니다 (대결하기 창을 열 때 미리 받아 둠). */
+const BattlePage = lazy(() => import("./pages/battle/BattlePage").then((m) => ({ default: m.BattlePage })));
 
 export function App() {
   return (
@@ -25,6 +29,14 @@ export function App() {
       <Route path="/trainers/plasma" element={<PlasmaSelectPage />} />
       <Route path="/trainers/plasma/n" element={<NStoryPage />} />
       <Route path="/trainers/detail/:trainerId" element={<TrainerDetailPage />} />
+      <Route
+        path="/trainers/detail/:trainerId/battle"
+        element={
+          <Suspense fallback={null}>
+            <BattlePage />
+          </Suspense>
+        }
+      />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

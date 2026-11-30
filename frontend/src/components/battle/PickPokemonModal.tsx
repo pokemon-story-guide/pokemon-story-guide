@@ -1,0 +1,186 @@
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useApi, type PokemonCard, type TrainerDetail, type TrainerRecommendations } from "../../api/client";
+import { preloadBgm, sceneForCategory, startBgm } from "../../battle/bgm";
+import { bwSpriteUrl, matchesQuery } from "../../lib/pokemon";
+import { playSound, SOUND_CHOOSE } from "../../sound";
+
+/** 고르기 창 안에서 포켓몬·탭을 누를 때 효과음 크기 (기본 0.3보다 작게, 여러 번 눌러도 거슬리지 않게) */
+const PICK_VOLUME = 0.08;
+import { StatusView } from "../StatusView";
+import "../../styles/battle.css";
+
+/** 전투 화면으로 넘기는 내 포켓몬 (라우터 state) */
+export interface PickedPokemon {
+  pid: number;
+  name: string;
+  level: number;
+}
+
+export interface BattleRouteState {
+  team: PickedPokemon[];
+}
+
+/** 최대 파티 수 */
+const MAX_TEAM = 6;
+/** 처음에 미리 골라 두는 추천 포켓몬 수 */
+const DEFAULT_PICK = 3;
+/** 추천 탭에 보여 줄 수 */
+const REC_LIMIT = 18;
+
+/** 전투 화면 코드를 미리 받아 둡니다 (배틀 시작을 눌렀을 때 바로 넘어가도록). */
+export const preloadBattlePage = () => import("../../pages/battle/BattlePage");
+
+/**
+ * 대결하기 → 데려갈 포켓몬 고르기.
+ * - 추천 탭: 트레이너별 추천 목록 API(#30, 전설·환상 제외)의 상위 포켓몬. 처음에 3마리를 골라 둡니다.
+ * - 검색: 포켓몬 목록 API에서 이름·초성으로 찾아 추가합니다.
+ * - 내 포켓몬 탭: 실제 보유 포켓몬 API(Redis)가 생기면 연결합니다 (지금은 준비 중).
+ * - 레벨은 상대 파티 화면의 추천 레벨(에이스 + 3)로 맞춥니다.
+ * 배틀 시작을 누르면 그 자리에서 효과음과 배틀 BGM을 바로 시작하고 전투 화면으로 갑니다.
+ */
+export function PickPokemonModal({ trainer, level, onClose }: { trainer: TrainerDetail; level: number; onClose: () => void }) {
+  const navigate = useNavigate();
+  const scene = sceneForCategory(trainer.category);
+  const recs = useApi<TrainerRecommendations>(`/recommendations/trainers/${encodeURIComponent(trainer.id)}?limit=${REC_LIMIT}`);
+  const list = useApi<PokemonCard[]>("/pokemon");
+  const [tab, setTab] = useState<"rec" | "mine">("rec");
+  const [query, setQuery] = useState("");
+  const [team, setTeam] = useState<PickedPokemon[] | null>(null);
+
+  useEffect(() => {
+    void preloadBattlePage();
+    preloadBgm(scene);
+    preloadBgm("victory");
+  }, [scene]);
+
+  // 추천을 받으면 상위 3마리를 미리 골라 둡니다 (한 번만).
+  useEffect(() => {
+    if (team === null && recs.status === "ok") {
+      setTeam(recs.data.items.slice(0, DEFAULT_PICK).map((p) => ({ pid: p.pokemon_id, name: p.name, level })));
+    }
+  }, [recs.status, recs.data, team, level]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const picked = team ?? [];
+  const has = (pid: number) => picked.some((p) => p.pid === pid);
+  const toggle = (pid: number, name: string) => {
+    playSound(SOUND_CHOOSE, PICK_VOLUME);
+    setTeam((cur) => {
+      const now = cur ?? [];
+      if (now.some((p) => p.pid === pid)) return now.filter((p) => p.pid !== pid);
+      if (now.length >= MAX_TEAM) return now;
+      return [...now, { pid, name, level }];
+    });
+  };
+
+  const found = useMemo(() => {
+    if (!query.trim() || list.status !== "ok") return [];
+    return list.data.filter((p) => matchesQuery(p.name, query.trim())).slice(0, REC_LIMIT);
+  }, [query, list.status, list.data]);
+
+  const start = () => {
+    if (picked.length === 0) return;
+    playSound(SOUND_CHOOSE);
+    startBgm(scene);
+    const state: BattleRouteState = { team: picked };
+    navigate(`/trainers/detail/${encodeURIComponent(trainer.id)}/battle`, { state });
+  };
+
+  return (
+    <div className="bt-modal-bg" onClick={onClose}>
+      <section className="panel bt-modal" role="dialog" aria-label={`${trainer.name}에게 데려갈 포켓몬`} onClick={(e) => e.stopPropagation()}>
+        <div className="ph">
+          {trainer.name}에게 데려갈 포켓몬<span className="sub">최대 {MAX_TEAM}마리 · 레벨은 추천 레벨 Lv.{level}</span>
+        </div>
+        <div className="pb">
+          <div className="bt-slots">
+            {Array.from({ length: MAX_TEAM }, (_, i) => {
+              const p = picked[i];
+              if (!p) return <div key={`e${i}`} className="bt-slot empty">+ 비어 있음</div>;
+              return (
+                <button key={p.pid} type="button" className="bt-slot" onClick={() => toggle(p.pid, p.name)} title="눌러서 빼기">
+                  <span className="x">✕</span>
+                  <img src={bwSpriteUrl(p.pid)} alt="" />
+                  <span>{p.name}</span>
+                  <span className="lvl">Lv.{p.level}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="bt-tabs">
+            <button type="button" className={tab === "rec" ? "bt-tab on" : "bt-tab"} onClick={() => { playSound(SOUND_CHOOSE, PICK_VOLUME); setTab("rec"); }}>
+              {trainer.name} 상대 추천
+            </button>
+            <button type="button" className={tab === "mine" ? "bt-tab on" : "bt-tab"} onClick={() => { playSound(SOUND_CHOOSE, PICK_VOLUME); setTab("mine"); }}>
+              내 포켓몬
+            </button>
+            {tab === "rec" && (
+              <input className="bt-search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="🔍 이름·초성으로 다른 포켓몬 찾기" aria-label="포켓몬 찾기" />
+            )}
+          </div>
+
+          {tab === "mine" ? (
+            <div className="bt-wait">
+              내가 가진 포켓몬으로 대결하는 기능은 준비 중입니다.
+              <br />
+              보유 포켓몬 API(Redis)가 생기면 이 칸에 연결됩니다.
+            </div>
+          ) : query.trim() ? (
+            <div className="bt-cands">
+              {found.length === 0 && <p className="empty" style={{ gridColumn: "1 / -1" }}>찾는 포켓몬이 없습니다.</p>}
+              {found.map((p) => (
+                <button key={p.id} type="button" className={has(p.id) ? "bt-cand on" : "bt-cand"} onClick={() => toggle(p.id, p.name)}>
+                  {has(p.id) && <span className="check">✓</span>}
+                  <img src={bwSpriteUrl(p.id)} alt="" />
+                  <span>{p.name}</span>
+                </button>
+              ))}
+            </div>
+          ) : recs.status !== "ok" ? (
+            <StatusView status={recs.status} what="추천 포켓몬" error={recs.error} onRetry={recs.retry} />
+          ) : (
+            <div className="bt-cands">
+              {recs.data.items.map((p, i) => (
+                <button
+                  key={p.pokemon_id}
+                  type="button"
+                  className={`bt-cand ${p.rating} ${has(p.pokemon_id) ? "on" : ""}`}
+                  onClick={() => toggle(p.pokemon_id, p.name)}
+                  title={[...p.reasons.map((r) => `+ ${r}`), ...p.warnings.map((w) => `! ${w}`)].join("\n")}
+                >
+                  <span className="rank">{i + 1}</span>
+                  {has(p.pokemon_id) && <span className="check">✓</span>}
+                  <img src={bwSpriteUrl(p.pokemon_id)} alt="" />
+                  <span>{p.name}</span>
+                  <span className="score">
+                    {p.rating_label} {p.score}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div className="bt-foot">
+            <span className="note">{picked.length}마리 선택 · 기술은 레벨업으로 배우는 기술 중 추천 기술(최대 4개)</span>
+            <button type="button" className="bt-cancel" onClick={() => { playSound(SOUND_CHOOSE, PICK_VOLUME); onClose(); }}>
+              취소
+            </button>
+            <button type="button" className="bt-fight" disabled={picked.length === 0} onClick={start}>
+              <span className="bt-ball" aria-hidden="true" />
+              배틀 시작
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

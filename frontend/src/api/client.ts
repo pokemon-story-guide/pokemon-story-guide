@@ -88,6 +88,49 @@ export interface Recommendation {
   evaluation_basis: string;
 }
 
+/** GET /api/recommendations/trainers/{id}?limit= 항목 (트레이너별 추천 목록, #30. 전설·환상 제외) */
+export interface TrainerRecommendationItem {
+  pokemon_id: number;
+  name: string;
+  types: string[];
+  score: number;
+  rating: "good" | "normal" | "bad";
+  rating_label: "좋음" | "보통" | "나쁨";
+  reasons: string[];
+  warnings: string[];
+}
+
+/** GET /api/recommendations/trainers/{id}?limit= */
+export interface TrainerRecommendations {
+  trainer_id: string;
+  trainer_name: string;
+  total_count: number;
+  items: TrainerRecommendationItem[];
+  evaluation_basis: string;
+}
+
+/** GET /api/pokemon/{id}/recommended-moves?level=&trainer_id= 의 기술 (#44) */
+export interface RecommendedMove {
+  id: number;
+  name: string;
+  type: string;
+  expected_power: number;
+  learn_level: number;
+  stab: boolean;
+  score: number;
+  reason: string;
+}
+
+/** GET /api/pokemon/{id}/recommended-moves?level=&trainer_id= (#44, 최대 4개, 없으면 빈 목록) */
+export interface RecommendedMoves {
+  pokemon_id: number;
+  name: string;
+  types: string[];
+  level: number | null;
+  trainer_id: string | null;
+  moves: RecommendedMove[];
+}
+
 /** 응답 오류. status 404는 "정보 없음", 그 외는 "서버 오류"로 보여 줍니다. */
 export class ApiError extends Error {
   constructor(

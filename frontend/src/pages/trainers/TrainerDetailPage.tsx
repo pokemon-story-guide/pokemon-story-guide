@@ -3,7 +3,9 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { DesignFrame, DesignTopbar } from "../../components/DesignFrame";
 import { useApi, useApiAll, type PokemonCard, type Recommendation, type TrainerCategory, type TrainerDetail } from "../../api/client";
 import { StatusView } from "../../components/StatusView";
+import { PickPokemonModal } from "../../components/battle/PickPokemonModal";
 import { detailPortraitSrc, GYM_CITIES } from "../../config/trainerGroups";
+import { playSound, SOUND_CHOOSE } from "../../sound";
 import { bwSpriteUrl, defenseMatchup, multLabel, typeLabel } from "../../lib/pokemon";
 
 const ROLE_LABEL: Record<TrainerCategory, string> = {
@@ -138,6 +140,7 @@ function Portrait({ id, name }: { id: string; name: string }) {
 
 function TrainerDetailView({ trainer }: { trainer: TrainerDetail }) {
   const [selected, setSelected] = useState(0);
+  const [picking, setPicking] = useState(false);
   const roleLabel = ROLE_LABEL[trainer.category];
   // 관장은 체육관 번호(badge_order)로 시티를 찾습니다.
   const cityIndex = trainer.badge_order !== null ? trainer.badge_order - 1 : -1;
@@ -156,7 +159,7 @@ function TrainerDetailView({ trainer }: { trainer: TrainerDetail }) {
       <DesignTopbar backTo={parentPath(trainer)} backLabel={roleLabel} />
       <div className="wrap3">
         {/* 왼쪽: 인물 정보 */}
-        <section className="panel leader">
+        <section className="panel leader bt-has-battle">
           <div className="ph">
             {roleLabel} 정보<span className="sub">{subLabel}</span>
           </div>
@@ -172,6 +175,18 @@ function TrainerDetailView({ trainer }: { trainer: TrainerDetail }) {
               <span>포켓몬 {trainer.party.length}마리</span>
               <span>최고 Lv.{topLevel}</span>
             </div>
+            {/* 모의 전투: 데려갈 포켓몬을 고른 뒤 전투 화면으로 갑니다 */}
+            <button
+              type="button"
+              className="bt-fight"
+              onClick={() => {
+                playSound(SOUND_CHOOSE);
+                setPicking(true);
+              }}
+            >
+              <span className="bt-ball" aria-hidden="true" />
+              대결하기
+            </button>
           </div>
         </section>
 
@@ -268,6 +283,7 @@ function TrainerDetailView({ trainer }: { trainer: TrainerDetail }) {
           </section>
         </div>
       </div>
+      {picking && <PickPokemonModal trainer={trainer} level={ace + 3} onClose={() => setPicking(false)} />}
     </DesignFrame>
   );
 }
