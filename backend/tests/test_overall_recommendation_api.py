@@ -110,7 +110,7 @@ class OverallRecommendationApiTest(unittest.TestCase):
         self.assertIn("최고 점수 그룹은 노간주(75점)", data["explanation"])
         self.assertIn("최저 점수 그룹은 망초(25점)", data["explanation"])
         self.assertIn("최고 점수도 유리한 상성이나 승리를 보장하지 않습니다", data["explanation"])
-        self.assertIn("실제 기술·특성·능력치·레벨은 반영하지 않습니다", data["evaluation_basis"])
+        self.assertIn("실제 기술·특성은 반영하지 않습니다", data["evaluation_basis"])
         self.assertIn("포획 가능 여부는 반영하지 않습니다", data["evaluation_basis"])
 
     def test_all_neutral_groups_keep_original_tie_behavior(self):
@@ -206,7 +206,7 @@ class RealOverallRecommendationApiTest(unittest.TestCase):
                     response = client.get(f"/api/pokemon/{row['id']}/overall-recommendation")
                     self.assertEqual(response.status_code, 200, response.text)
                     data = response.json()
-                    expected = evaluate_overall(row["types"], opponents)
+                    expected = evaluate_overall(row["types"], opponents, row.get("base_stats"))
                     for key in ("score", "rating", "rating_label", "summary"):
                         self.assertEqual(data[key], expected[key])
                     self.assertEqual(data["summary"]["group_count"], 14)

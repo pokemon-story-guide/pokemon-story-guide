@@ -43,7 +43,7 @@ def _evaluate(pokemon_id: int, pokemon: dict, trainer: dict, pokemon_by_id: dict
         _validate_pokemon(opponent)
         party.append({**member, "name": opponent["name"], "types": opponent["types"]})
 
-    evaluation = evaluate_against_party(pokemon["types"], party)
+    evaluation = evaluate_against_party(pokemon["types"], party, pokemon.get("base_stats"))
     return {
         "pokemon_id": pokemon_id,
         "trainer_id": trainer["id"],

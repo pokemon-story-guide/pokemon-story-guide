@@ -64,7 +64,7 @@ class AiExplanationApiTest(unittest.TestCase):
         self.assertEqual(len(data["warnings"]), 1)
         self.assertEqual(self.request_model.call_args.kwargs["timeout"], 10)
         self.assertEqual(self.request_model.call_args.args[0]["score"], 54)
-        self.assertIn("실제 기술·특성·능력치·레벨은 반영하지 않습니다", data["evaluation_scope"])
+        self.assertIn("실제 기술·특성은 반영하지 않습니다", data["evaluation_scope"])
 
     def test_existing_single_evaluation_and_new_api_keep_same_scores(self):
         existing = self.client.get("/api/recommendations", params={"pokemon_id": 35, "trainer_id": "elesa"})

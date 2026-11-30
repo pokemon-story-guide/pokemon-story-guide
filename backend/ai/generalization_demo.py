@@ -49,7 +49,7 @@ def select_representative_cases(max_cases: int = 8) -> dict:
             continue
         for trainer in trainers:
             party = [{**member, "types": by_id[member["pokemon_id"]]["types"]} for member in trainer["party"]]
-            evaluation = evaluate_against_party(row["types"], party)
+            evaluation = evaluate_against_party(row["types"], party, row.get("base_stats"))
             unique = {detail["pokemon_id"]: detail for detail in evaluation["details"]}.values()
             advantages = 0
             warnings = 0
