@@ -76,7 +76,7 @@ def get_overall_recommendation(pokemon_id: int) -> dict:
     best = groups_by_id[summary["best_group"]]
     worst = groups_by_id[summary["worst_group"]]
     explanation = (
-        f"주요 상대 {summary['group_count']}개 그룹에 대한 타입 상성 종합 점수는 "
+         f"주요 상대 {summary['group_count']}개 그룹에 대한 타입 상성·능력치 종합 점수는 "
         f"{evaluation['score']}점({evaluation['rating_label']})입니다. "
         f"최고 점수 그룹은 {best['group_name']}({best['score']:g}점), "
         f"최저 점수 그룹은 {worst['group_name']}({worst['score']:g}점)입니다. "
