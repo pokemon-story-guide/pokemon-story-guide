@@ -17,7 +17,7 @@ RATINGS = [
     (0, "bad", "나쁨"),
 ]
 
-STAT_WEIGHT = 0.3
+STAT_WEIGHT = 0.5
 
 FIXED_IV = 15
 FIXED_EV = 0

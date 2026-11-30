@@ -198,7 +198,7 @@ class NeutralExplanationTest(unittest.TestCase):
         self.assertFalse(result["ai_used"])
         self.assertFalse(result["used_fallback"])
         self.assertIsNone(result["fallback_reason"])
-        self.assertEqual((result["score"], result["rating_label"]), (44, "보통"))
+        self.assertEqual((result["score"], result["rating_label"]), (40, "보통"))
         self.assertIn("하데리어", result["neutral_explanation"])
         self.assertIn("보르그", result["neutral_explanation"])
         self.assertEqual(result["evaluation_scope"], evidence["evaluation_basis"])
@@ -214,7 +214,7 @@ class NeutralExplanationTest(unittest.TestCase):
         self.assertFalse(result["used_neutral_explanation"])
         self.assertIsNone(result["neutral_explanation"])
         self.assertTrue(result["ai_used"])
-        self.assertEqual(result["score"], 48)
+        self.assertEqual(result["score"], 44)
         self.assertIn("제브라이카", result["recommendation_reason"])
         self.assertIn("에몽가 2마리는 비행 타입이라 두더류의 땅 공격이 통하지 않습니다", result["warning"])
 
