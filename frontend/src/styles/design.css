@@ -602,12 +602,23 @@
 /* 사천왕 및 챔피언: 뒤에 노간주, 앞에 사천왕 4명과 방 문의 파란 불빛 */
 .dsg .elite-art { gap: 0; padding-top: 6px; }
 .dsg .elite-art .champ { position: relative; display: flex; justify-content: center; margin-bottom: -6px; }
-.dsg .elite-art .aura {
-  position: absolute; left: 50%; top: 50%; width: 230px; height: 230px; transform: translate(-50%, -50%) scale(.6);
-  border-radius: 50%; background: radial-gradient(circle, rgba(255,222,110,.95) 0%, rgba(255,200,60,.45) 40%, rgba(255,200,60,0) 70%);
-  opacity: 0; transition: opacity .45s ease .45s, transform .6s ease .45s;
+/* 대표 포켓몬(파티 에이스): 평소에는 숨어 있다가, 카드에 마우스를 올리면 인물 뒤에서 그림자로 올라와 색을 되찾음 */
+.dsg .elite-art .ace {
+  position: absolute; z-index: 0; pointer-events: none; image-rendering: pixelated;
+  left: 50%; bottom: 14px; height: 74px; transform-origin: 50% 100%;
+  opacity: 0; transform: translate(-6%, 26px) scale(.55); filter: brightness(0);
+  transition: opacity .3s ease, transform .5s cubic-bezier(.2, .9, .3, 1.35), filter .45s ease;
 }
-.dsg .cat-card:hover .elite-art .aura, .dsg .cat-card:focus-visible .elite-art .aura { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.dsg .elite-art .champ .ace { height: 118px; bottom: 30px; transform: translate(-18%, 30px) scale(.55); }
+.dsg .elite-art .cat-sprite { position: relative; z-index: 1; }
+.dsg .cat-card:hover .elite-art .ace, .dsg .cat-card:focus-visible .elite-art .ace {
+  opacity: 1; transform: translate(-6%, -22px) scale(1); filter: brightness(1) drop-shadow(0 3px 0 rgba(0,0,0,.3));
+  transition-delay: calc(var(--i) * 120ms + 150ms), calc(var(--i) * 120ms + 150ms), calc(var(--i) * 120ms + 600ms);
+}
+.dsg .cat-card:hover .elite-art .champ .ace, .dsg .cat-card:focus-visible .elite-art .champ .ace { transform: translate(-18%, -26px) scale(1); }
+/* 오른쪽 두 명은 카드 밖으로 잘리지 않게 포켓몬이 인물의 왼쪽 뒤에 섭니다 */
+.dsg .elite-art .elite-slot:nth-child(n+3) .ace { left: auto; right: 50%; transform: translate(6%, 26px) scale(.55); }
+.dsg .cat-card:hover .elite-art .elite-slot:nth-child(n+3) .ace, .dsg .cat-card:focus-visible .elite-art .elite-slot:nth-child(n+3) .ace { transform: translate(6%, -22px) scale(1); }
 .dsg .elite-row { display: flex; gap: 6px; }
 .dsg .elite-slot { position: relative; display: flex; flex-direction: column; align-items: center; }
 .dsg .door-light {

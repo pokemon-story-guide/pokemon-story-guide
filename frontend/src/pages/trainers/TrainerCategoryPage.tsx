@@ -1,6 +1,7 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
-import { useApi, type TrainerSummary } from "../../api/client";
+import { useApi, type TrainerDetail, type TrainerSummary } from "../../api/client";
+import { bwAnimatedUrl } from "../../lib/pokemon";
 import { DesignFrame, DesignTopbar } from "../../components/DesignFrame";
 import { CHAMPION_ID, forVersion, TRAINER_IMAGE_BASE } from "../../config/trainerGroups";
 import emblemPng from "../../data/plasma/plasma-emblem.png";
@@ -10,7 +11,8 @@ import emblemGif from "../../data/plasma/plasma-emblem.gif";
  * 트레이너 정보 첫 화면: 관장 / 사천왕 및 챔피언 / 플라스마단 카드 3개 (포켓몬 블랙·화이트 분위기).
  * - 관장: 체육관마다 관장 1명(8명)과 몬스터볼. 마우스를 올리면 관장들이 숨쉬고(GIF), 몬스터볼이 잡을 때처럼 계속 흔들립니다.
  * - 사천왕 및 챔피언: 사천왕 4명 앞에 방 문의 파란 불빛(블랙·화이트 포켓몬리그에서 사천왕을 이기면 켜지는 불빛),
- *   뒤에 챔피언 노간주. 마우스를 올리면 파란 불이 차례로 켜지고 노간주 뒤로 금빛이 올라옵니다.
+ *   뒤에 챔피언 노간주. 마우스를 올리면 파란 불이 차례로 켜지고, 사천왕과 노간주 뒤로 각자의 대표 포켓몬(파티 에이스)이
+ *   그림자 모습으로 올라와 색을 되찾으며 함께 섭니다 (사천왕 차례로, 마지막에 노간주의 포켓몬).
  * - 플라스마단: 엠블럼과 이름. 마우스를 올리면 카드가 커지며 엠블럼이 반짝이는 GIF로 자연스럽게 바뀝니다.
  * 마우스를 올린 효과는 키보드로 고를 때(포커스)도 같습니다.
  */
@@ -69,16 +71,29 @@ function GymArt() {
   );
 }
 
+/**
+ * 사천왕·챔피언의 대표 포켓몬: 트레이너 상세 API(GET /api/trainers/{id}) 파티에서 레벨이 가장 높은 포켓몬(에이스).
+ * 카드에 마우스를 올리면 인물 뒤에서 올라옵니다. 못 받으면 아무것도 그리지 않습니다.
+ */
+function AcePokemon({ trainerId }: { trainerId: string }) {
+  const detail = useApi<TrainerDetail>(`/trainers/${trainerId}`);
+  const [failed, setFailed] = useState(false);
+  if (detail.status !== "ok" || detail.data.party.length === 0 || failed) return null;
+  const ace = detail.data.party.reduce((a, b) => (b.level >= a.level ? b : a));
+  return <img className="ace" src={bwAnimatedUrl(ace.pokemon_id)} alt="" onError={() => setFailed(true)} />;
+}
+
 function EliteArt() {
   return (
     <div className="cat-art elite-art">
-      <div className="champ">
-        <span className="aura" aria-hidden="true" />
+      <div className="champ" style={{ "--i": ELITE_FACES.length + 1 } as CSSProperties}>
+        <AcePokemon trainerId={CHAMPION_ID} />
         <Sprite id={CHAMPION_ID} size={128} />
       </div>
       <div className="elite-row">
         {ELITE_FACES.map((id, i) => (
           <div key={id} className="elite-slot" style={{ "--i": i } as CSSProperties}>
+            <AcePokemon trainerId={id} />
             <Sprite id={id} size={84} />
             <span className="door-light" aria-hidden="true" />
           </div>
