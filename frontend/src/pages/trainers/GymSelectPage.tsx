@@ -8,9 +8,8 @@ import { GYM_CITIES } from "../../config/trainerGroups";
 import { TYPE_COLOR } from "../../lib/pokemon";
 import { playSound, SOUND_CHOOSE } from "../../sound";
 import { loadSaveFor } from "../../lib/gameSave";
+import { updateProgress, useProgress } from "../../lib/progress";
 
-/** 처음 열려 있는 관장 수. 1이면 1번 관장(성신시티)만 열려 있습니다. */
-const START_UNLOCKED = 1;
 
 /** 뱃지 채우기 시연의 효과 시간(ms). 잠금 해제 색 전환 시간과 맞춥니다. */
 const FILL_MS = 900;
@@ -25,7 +24,9 @@ const CITY_COLOR_OVERRIDE: Record<number, string> = { 0: "#8a5a3b", 7: "#2b3a7a"
  */
 export function GymSelectPage() {
   const navigate = useNavigate();
-  const [unlocked, setUnlocked] = useState(START_UNLOCKED);
+  // 열린 체육관 수는 진행 상태 API에 저장해서 다른 화면에 다녀와도 유지됩니다 (처음에는 1번 체육관만).
+  const { progress, mode } = useProgress();
+  const unlocked = progress.gym_unlocked;
   const [filling, setFilling] = useState(false);
   const [intro, setIntro] = useState<{ id: string; key: number } | null>(null);
   const introSeq = useRef(0);
@@ -53,10 +54,10 @@ export function GymSelectPage() {
 
   /** 시연용: 다음 관장의 뱃지를 채웁니다. 실제에서는 관장 승리 시 호출됩니다. */
   const handleFill = () => {
-    if (filling || unlocked >= GYM_CITIES.length) return;
+    if (filling || mode === "loading" || unlocked >= GYM_CITIES.length) return;
     setFilling(true);
     window.setTimeout(() => {
-      setUnlocked((n) => Math.min(n + 1, GYM_CITIES.length));
+      void updateProgress({ gym_unlocked: Math.min(unlocked + 1, GYM_CITIES.length) });
       setFilling(false);
     }, FILL_MS);
   };
@@ -69,9 +70,12 @@ export function GymSelectPage() {
           <>
             <LeaderFlags group="gym" flags={flagsOf(groups)} onPick={(person) => handlePick(person)} />
             <div className="flag-footer">
-              <span className="flag-note">관장 8명 · 열린 체육관 {Math.min(unlocked, GYM_CITIES.length)} / {GYM_CITIES.length}</span>
-              {/* 시연용: 뱃지 채우기. 실제에서는 관장 승리 시 호출됩니다. 진행 상태 저장은 나중에 연결합니다. */}
-              <button type="button" className="demo-btn" onClick={handleFill} disabled={filling || unlocked >= GYM_CITIES.length}>
+              <span className="flag-note">
+                관장 8명 · 열린 체육관 {Math.min(unlocked, GYM_CITIES.length)} / {GYM_CITIES.length}
+                {mode === "local" && " · 서버에 저장하지 못해 이 브라우저에만 기억합니다"}
+              </span>
+              {/* 시연용: 뱃지 채우기. 실제에서는 관장 승리 시 호출됩니다. */}
+              <button type="button" className="demo-btn" onClick={handleFill} disabled={filling || mode === "loading" || unlocked >= GYM_CITIES.length}>
                 뱃지 채우기 (시연)
               </button>
             </div>

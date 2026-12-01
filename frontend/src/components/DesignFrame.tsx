@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import "../styles/design.css";
 import logoUrl from "../data/ui/logo.png";
 import { toggleVersion, VERSION_LABEL } from "../lib/gameSave";
+// 로고로 바꾼 버전을 진행 상태 API에도 저장하도록 진행 상태 모듈을 함께 불러옵니다.
+import "../lib/progress";
 import { playSound, SOUND_CHOOSE } from "../sound";
 
 /** 목업 캔버스 크기 (1440×810). 창 크기에 맞춰 같은 비율로 줄입니다. */

@@ -6,7 +6,7 @@
  * 불러온 것처럼 바꿉니다. (만드는 방법: frontend/scripts/build_mock_saves.py — 서버 출현 데이터로 검증)
  *
  * - 버전: 기본 블랙. 화면 위쪽 바의 PokéNav 로고를 눌렀을 때만 블랙 ↔ 화이트가 바뀝니다 (숨은 버튼, 메인 화면 큰 로고는 아님). 8번 관장(사간/아이리스)과 N의 성에 반영됩니다.
- * - 저장: 브라우저(localStorage)에만 둡니다. 서버 API를 쓰지 않아 배포 서버에서도 로컬과 똑같이 동작합니다.
+ * - 저장: 불러온 세이브는 브라우저(localStorage)에 둡니다. 버전은 브라우저에 두면서 진행 상태 API(#41)에도 저장합니다(lib/progress.ts).
  *   저장소를 쓸 수 없는 환경(사생활 보호 창 등)에서는 화면을 닫기 전까지만 기억합니다.
  */
 import { useSyncExternalStore } from "react";
@@ -93,11 +93,25 @@ export function getVersion(): GameVersion {
   return version;
 }
 
-/** 블랙 ↔ 화이트를 바꾸고 바뀐 버전을 돌려줍니다. */
-export function toggleVersion(): GameVersion {
-  version = version === "black" ? "white" : "black";
+/** 버전이 바뀔 때 알림을 받습니다 (진행 상태 API에 저장할 때 씀, lib/progress.ts). */
+const versionListeners = new Set<(v: GameVersion) => void>();
+export function subscribeVersion(cb: (v: GameVersion) => void): () => void {
+  versionListeners.add(cb);
+  return () => versionListeners.delete(cb);
+}
+
+/** 버전을 정합니다. silent면 서버에서 불러온 값이라 다시 저장하라는 알림을 보내지 않습니다. */
+export function setVersion(v: GameVersion, opts: { silent?: boolean } = {}): void {
+  if (v === version) return;
+  version = v;
   write(KEY_VERSION, version);
   notify();
+  if (!opts.silent) versionListeners.forEach((cb) => cb(v));
+}
+
+/** 블랙 ↔ 화이트를 바꾸고 바뀐 버전을 돌려줍니다. */
+export function toggleVersion(): GameVersion {
+  setVersion(version === "black" ? "white" : "black");
   return version;
 }
 
