@@ -65,8 +65,8 @@ function GymArt() {
           <span className="btn" />
         </span>
       </div>
-      {/* 두 줄 (한 줄에 4명). 대표 포켓몬이 가려지지 않을 만큼만 벌려 섭니다 */}
-      <AceRows rows={[faces.slice(0, 4), faces.slice(4)]} size={72} className="gym" spacing="fit" />
+      {/* 두 줄 (한 줄에 4명). 줄마다 대표 포켓몬이 가려지지 않는 간격으로 고르게 섭니다 */}
+      <AceRows rows={[faces.slice(0, 4), faces.slice(4)]} size={66} className="gym" spacing="row" />
     </div>
   );
 }
@@ -96,13 +96,60 @@ interface Box {
   height: number;
 }
 
-const boxCache = new Map<string, Promise<Box>>();
+/** 그림의 줄(위에서부터 1px)마다 실제로 보이는 [왼쪽, 오른쪽+1]. 비어 있는 줄은 null */
+type Rows = ([number, number] | null)[];
 
-/** 그림에서 실제로 보이는 부분(투명 여백 제외)의 범위. 같은 사이트 그림이라 캔버스로 읽을 수 있습니다. */
-function visibleBox(src: string): Promise<Box> {
-  const hit = boxCache.get(src);
+interface Shape {
+  box: Box;
+  rows: Rows;
+}
+
+/** 캔버스에 그린 그림에서 줄마다 보이는 범위를 모읍니다 (여러 장이면 합침). */
+function addRows(rows: Rows, data: Uint8ClampedArray, w: number, h: number): void {
+  for (let y = 0; y < h; y++) {
+    let lo = -1;
+    let hi = -1;
+    for (let x = 0; x < w; x++) {
+      if (data[(y * w + x) * 4 + 3] > 20) {
+        if (lo < 0) lo = x;
+        hi = x + 1;
+      }
+    }
+    if (lo < 0) continue;
+    const cur = rows[y];
+    rows[y] = cur ? [Math.min(cur[0], lo), Math.max(cur[1], hi)] : [lo, hi];
+  }
+}
+
+function shapeOf(rows: Rows, w: number, h: number): Shape {
+  let left = w;
+  let top = h;
+  let right = 0;
+  let bottom = 0;
+  rows.forEach((r, y) => {
+    if (!r) return;
+    left = Math.min(left, r[0]);
+    right = Math.max(right, r[1]);
+    top = Math.min(top, y);
+    bottom = Math.max(bottom, y + 1);
+  });
+  if (right <= left) throw new Error("empty");
+  return { box: { left, top, right, bottom, width: w, height: h }, rows };
+}
+
+const shapeCache = new Map<string, Promise<Shape>>();
+function cached(key: string, make: () => Promise<Shape>): Promise<Shape> {
+  const hit = shapeCache.get(key);
   if (hit) return hit;
-  const job = new Promise<Box>((resolve, reject) => {
+  const job = make();
+  job.catch(() => shapeCache.delete(key));
+  shapeCache.set(key, job);
+  return job;
+}
+
+/** 인물 그림(같은 사이트 PNG)의 윤곽 */
+function trainerShape(src: string): Promise<Shape> {
+  return cached(src, () => new Promise<Shape>((resolve, reject) => {
     const img = new Image();
     img.onload = () => {
       const { naturalWidth: w, naturalHeight: h } = img;
@@ -112,30 +159,88 @@ function visibleBox(src: string): Promise<Box> {
       const ctx = canvas.getContext("2d");
       if (!ctx) return reject(new Error("canvas"));
       ctx.drawImage(img, 0, 0);
-      const data = ctx.getImageData(0, 0, w, h).data;
-      let left = w;
-      let top = h;
-      let right = 0;
-      let bottom = 0;
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          if (data[(y * w + x) * 4 + 3] > 20) {
-            left = Math.min(left, x);
-            right = Math.max(right, x + 1);
-            top = Math.min(top, y);
-            bottom = Math.max(bottom, y + 1);
-          }
-        }
+      const rows: Rows = new Array(h).fill(null);
+      addRows(rows, ctx.getImageData(0, 0, w, h).data, w, h);
+      try {
+        resolve(shapeOf(rows, w, h));
+      } catch (e) {
+        reject(e);
       }
-      if (right <= left) return reject(new Error("empty"));
-      resolve({ left, top, right, bottom, width: w, height: h });
     };
     img.onerror = () => reject(new Error("load"));
     img.src = src;
+  }));
+}
+
+/** 브라우저의 그림 디코더(ImageDecoder, 크롬·엣지 등). 없으면 null */
+interface FrameDecoder {
+  tracks: { ready: Promise<void>; selectedTrack: { frameCount: number } | null };
+  decode(o: { frameIndex: number }): Promise<{ image: CanvasImageSource & { displayWidth: number; displayHeight: number; close(): void } }>;
+  close(): void;
+}
+type FrameDecoderClass = new (init: { data: ArrayBuffer; type: string }) => FrameDecoder;
+const Decoder = (window as unknown as { ImageDecoder?: FrameDecoderClass }).ImageDecoder ?? null;
+
+/**
+ * 움직이는 포켓몬 그림(GIF)의 모든 프레임을 합친 윤곽 (날갯짓하는 순간까지 겹치지 않게).
+ * 그림 디코더가 없는 브라우저에서는 실패하고, 그때는 사각형으로 계산합니다.
+ */
+function aceShape(src: string): Promise<Shape> {
+  return cached(src, async () => {
+    if (!Decoder) throw new Error("no ImageDecoder");
+    const data = await (await fetch(src)).arrayBuffer();
+    const dec = new Decoder({ data, type: "image/gif" });
+    try {
+      await dec.tracks.ready;
+      const count = dec.tracks.selectedTrack?.frameCount ?? 1;
+      let rows: Rows = [];
+      let w = 0;
+      let h = 0;
+      let ctx: CanvasRenderingContext2D | null = null;
+      for (let i = 0; i < count; i++) {
+        const { image } = await dec.decode({ frameIndex: i });
+        if (!ctx) {
+          w = image.displayWidth;
+          h = image.displayHeight;
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          ctx = canvas.getContext("2d", { willReadFrequently: true });
+          rows = new Array(h).fill(null);
+          if (!ctx) throw new Error("canvas");
+        }
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(image, 0, 0);
+        image.close();
+        addRows(rows, ctx.getImageData(0, 0, w, h).data, w, h);
+      }
+      return shapeOf(rows, w, h);
+    } finally {
+      dec.close();
+    }
   });
-  job.catch(() => boxCache.delete(src));
-  boxCache.set(src, job);
-  return job;
+}
+
+/** 화면에서 높이(인물 칸 바닥에서 위로 px)마다 보이는 [왼쪽, 오른쪽] (인물 가운데 기준) */
+type Profile = Map<number, [number, number]>;
+
+/** 그림 윤곽을 화면 크기·위치로 옮겨 높이마다의 범위로 바꿉니다. x0·bottom은 인물 가운데·칸 바닥 기준 */
+function profileOf(shape: Shape, scale: number, x0: number, bottom: number): Profile {
+  const out: Profile = new Map();
+  const { rows, box } = shape;
+  for (let y = 0; y < box.height; y++) {
+    const r = rows[y];
+    if (!r) continue;
+    const y0 = Math.floor(bottom + (box.height - 1 - y) * scale);
+    const y1 = Math.ceil(bottom + (box.height - y) * scale);
+    for (let yy = y0; yy < y1; yy++) {
+      const lo = x0 + r[0] * scale;
+      const hi = x0 + r[1] * scale;
+      const cur = out.get(yy);
+      out.set(yy, cur ? [Math.min(cur[0], lo), Math.max(cur[1], hi)] : [lo, hi]);
+    }
+  }
+  return out;
 }
 
 /** 인물 한 명의 배치 (모든 값은 인물 그림 칸 왼쪽 아래 기준 px) */
@@ -147,6 +252,9 @@ interface Pair {
   visRight: number;
   /** 대표 포켓몬 (없으면 null) */
   ace: { src: string; left: number; bottom: number; width: number; height: number } | null;
+  /** 인물·포켓몬 윤곽 (인물 가운데 기준). 포켓몬 윤곽을 못 구하면 aceProfile은 null */
+  bodyProfile: Profile | null;
+  aceProfile: Profile | null;
 }
 
 /**
@@ -159,17 +267,18 @@ function usePairs(ids: readonly string[], size: number): Pair[] | null {
     details.status === "ok"
       ? details.data.map((d) => (d.party.length > 0 ? bwAnimatedUrl(d.party.reduce((a, b) => (b.level >= a.level ? b : a)).pokemon_id) : null))
       : null;
-  const [boxes, setBoxes] = useState<Record<string, Box | "none">>({});
+  const [bodies, setBodies] = useState<Record<string, Shape | "none">>({});
   const [aceSizes, setAceSizes] = useState<Record<string, { w: number; h: number } | "none">>({});
+  const [aceShapes, setAceShapes] = useState<Record<string, Shape | "none">>({});
   const idsKey = ids.join("|");
   const srcKey = srcs?.join("|") ?? "";
 
   useEffect(() => {
     let alive = true;
     for (const id of idsKey.split("|")) {
-      visibleBox(pngOf(id)).then(
-        (b) => alive && setBoxes((cur) => ({ ...cur, [id]: b })),
-        () => alive && setBoxes((cur) => ({ ...cur, [id]: "none" })),
+      trainerShape(pngOf(id)).then(
+        (b) => alive && setBodies((cur) => ({ ...cur, [id]: b })),
+        () => alive && setBodies((cur) => ({ ...cur, [id]: "none" })),
       );
     }
     return () => {
@@ -185,6 +294,10 @@ function usePairs(ids: readonly string[], size: number): Pair[] | null {
       img.onload = () => alive && setAceSizes((cur) => ({ ...cur, [src]: { w: img.naturalWidth, h: img.naturalHeight } }));
       img.onerror = () => alive && setAceSizes((cur) => ({ ...cur, [src]: "none" }));
       img.src = src;
+      aceShape(src).then(
+        (sh) => alive && setAceShapes((cur) => ({ ...cur, [src]: sh })),
+        () => alive && setAceShapes((cur) => ({ ...cur, [src]: "none" })),
+      );
     }
     return () => {
       alive = false;
@@ -194,30 +307,57 @@ function usePairs(ids: readonly string[], size: number): Pair[] | null {
   if (!srcs) return null;
   const pairs: Pair[] = [];
   for (let i = 0; i < ids.length; i++) {
-    const box = boxes[ids[i]];
+    const body = bodies[ids[i]];
     const src = srcs[i];
     const aceSize = src ? aceSizes[src] : "none";
-    if (box === undefined || aceSize === undefined) return null; // 아직 재는 중
+    const aceSh = src ? aceShapes[src] : "none";
+    if (body === undefined || aceSize === undefined || aceSh === undefined) return null; // 아직 재는 중
     // 인물 그림이 없으면(첫 글자 타일) 칸 가운데를 기준으로 둡니다
-    const b: Box = box === "none" ? { left: 0, top: 0, right: 80, bottom: 80, width: 80, height: 80 } : box;
+    const b: Box = body === "none" ? { left: 0, top: 0, right: 80, bottom: 80, width: 80, height: 80 } : body.box;
     const k = size / b.width; // 인물 도트 배율
     const center = ((b.left + b.right) / 2) * k;
     let ace: Pair["ace"] = null;
-    if (src && aceSize !== "none" && box !== "none") {
+    let aceProfile: Profile | null = null;
+    if (src && aceSize !== "none" && body !== "none") {
       const scale = ACE_RULE.scale * k;
       const width = aceSize.w * scale;
       const height = aceSize.h * scale;
-      ace = {
-        src,
-        width,
-        height,
-        left: center - ACE_RULE.overlap * width,
-        bottom: (b.height - b.bottom) * k + ACE_RULE.lift * (b.bottom - b.top) * k,
-      };
+      const left = center - ACE_RULE.overlap * width;
+      const bottom = (b.height - b.bottom) * k + ACE_RULE.lift * (b.bottom - b.top) * k;
+      ace = { src, width, height, left, bottom };
+      if (aceSh !== "none") aceProfile = profileOf(aceSh, scale, left - center, bottom);
     }
-    pairs.push({ id: ids[i], visLeft: b.left * k, center, visRight: b.right * k, ace });
+    const bodyProfile = body === "none" ? null : profileOf(body, k, -center, 0);
+    pairs.push({ id: ids[i], visLeft: b.left * k, center, visRight: b.right * k, ace, bodyProfile, aceProfile });
   }
   return pairs;
+}
+
+/**
+ * 두 사람(a 다음 b) 사이에 필요한 가운데끼리 거리.
+ * 윤곽을 알면 높이마다 "a의 몸·포켓몬 오른쪽 끝"과 "b의 몸·포켓몬 왼쪽 끝"을 비교해 실제로 닿는 높이만 벌리고,
+ * 모르면 사각형(보이는 범위)으로 계산합니다.
+ */
+function gapBetween(a: Pair, b: Pair): number {
+  const rect = () => Math.max(a.visRight, a.ace ? a.ace.left + a.ace.width : 0) - a.center + ACE_GAP + (b.center - b.visLeft);
+  if (!a.bodyProfile || !b.bodyProfile || (a.ace && !a.aceProfile) || (b.ace && !b.aceProfile)) return rect();
+  const front: Profile = new Map(a.bodyProfile);
+  for (const [y, r] of a.aceProfile ?? []) {
+    const cur = front.get(y);
+    front.set(y, cur ? [Math.min(cur[0], r[0]), Math.max(cur[1], r[1])] : r);
+  }
+  const back: Profile = new Map(b.bodyProfile);
+  for (const [y, r] of b.aceProfile ?? []) {
+    const cur = back.get(y);
+    back.set(y, cur ? [Math.min(cur[0], r[0]), Math.max(cur[1], r[1])] : r);
+  }
+  let need = 0;
+  for (const [y, f] of front) {
+    const k = back.get(y);
+    if (k) need = Math.max(need, f[1] - k[0] + ACE_GAP);
+  }
+  // 몸끼리도 너무 붙지 않게 (보이는 몸 폭의 절반씩 + 여백)
+  return Math.max(need, (a.visRight - a.center) + ACE_GAP + (b.center - b.visLeft));
 }
 
 /** 인물 한 명 + 대표 포켓몬. 카드에 마우스를 올리면 포켓몬만 오른쪽 어깨 뒤로 그림자처럼 올라와 색을 되찾습니다. */
@@ -237,9 +377,10 @@ function AceFigure({ pair, id, size, order, x, className, children }: { pair: Pa
 
 /**
  * 인물을 고정 위치에 세웁니다 (마우스를 올려도 움직이지 않고 포켓몬만 나옴).
- * - spacing "fit"(관장): 이웃마다 "앞 사람 포켓몬(또는 몸) 오른쪽 끝 + 여백 + 뒷사람 왼쪽 몸 절반"만큼만 벌림
- * - spacing "even"(사천왕): 그 값 중 가장 큰 값으로 모두 같은 간격
- * 줄은 포켓몬을 빼고 인물만으로 카드 가운데에 맞춥니다 (사천왕은 인물 가운데끼리 좌우 대칭, 관장은 몸 범위 기준).
+ * 이웃끼리 겹치지 않는 최소 거리는 그림 윤곽을 높이마다 비교해 구합니다 (gapBetween).
+ * - spacing "row"(관장): 줄마다 그 줄에서 가장 큰 값으로 같은 간격 (윗줄은 좁게, 아랫줄은 넓게 → 몬스터볼 아래 피라미드 모양)
+ * - spacing "even"(사천왕): 모든 줄에서 가장 큰 값으로 같은 간격
+ * 줄은 포켓몬을 빼고 인물 가운데끼리 카드 가운데에 좌우 대칭으로 맞춥니다.
  */
 function AceRows({
   rows,
@@ -252,14 +393,13 @@ function AceRows({
   rows: readonly (readonly string[])[];
   size: number;
   className: string;
-  spacing: "fit" | "even";
+  spacing: "row" | "even";
   firstOrder?: number;
   extra?: ReactNode;
 }) {
   const pairs = usePairs(rows.flat(), size);
   const byId = new Map((pairs ?? []).map((p) => [p.id, p]));
-  const reach = (p: Pair) => Math.max(p.visRight, p.ace ? p.ace.left + p.ace.width : 0) - p.center; // 가운데에서 오른쪽 끝까지
-  const gapOf = (a: Pair, b: Pair) => reach(a) + ACE_GAP + (b.center - b.visLeft);
+  const gapOf = gapBetween;
   let even = 0;
   if (pairs) {
     for (const row of rows) {
@@ -270,20 +410,15 @@ function AceRows({
   return (
     <>
       {rows.map((row, r) => {
-        // 인물 가운데 위치 (첫 사람 = 0)
-        const centers: number[] = [0];
-        for (let i = 1; i < row.length; i++) {
-          const a = byId.get(row[i - 1]);
-          const b = byId.get(row[i]);
-          const step = !a || !b ? size * 1.15 : spacing === "even" ? even : gapOf(a, b);
-          centers.push(centers[i - 1] + step);
+        // 인물 가운데 위치 (첫 사람 = 0), 같은 간격
+        let step = size * 1.15; // 재기 전 임시 간격
+        if (pairs) {
+          step = spacing === "even" ? even : 0;
+          if (spacing === "row") for (let i = 0; i + 1 < row.length; i++) step = Math.max(step, gapOf(byId.get(row[i]) as Pair, byId.get(row[i + 1]) as Pair));
         }
-        // 가운데 맞추기: 같은 간격(사천왕)은 인물 가운데끼리 좌우 대칭, 필요한 만큼 벌린 줄(관장)은 인물 몸 범위의 가운데를 카드 가운데로
-        const first = byId.get(row[0]);
-        const last = byId.get(row[row.length - 1]);
-        const lo = centers[0] - (first ? first.center - first.visLeft : size / 2);
-        const hi = centers[centers.length - 1] + (last ? last.visRight - last.center : size / 2);
-        const mid = spacing === "even" ? (centers[0] + centers[centers.length - 1]) / 2 : (lo + hi) / 2;
+        const centers = row.map((_, i) => i * step);
+        // 가운데 맞추기: 인물 가운데끼리 좌우 대칭
+        const mid = (centers[0] + centers[centers.length - 1]) / 2;
         return (
           <div key={r} className={`ace-row ${className}-row`} style={{ height: size }}>
             {row.map((id, j) => {
