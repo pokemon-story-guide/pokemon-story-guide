@@ -11,6 +11,7 @@ cd frontend
 npm install        # 처음 한 번, 라이브러리 바뀔 때
 npm run dev        # http://localhost:5173
 npm run build      # 타입 검사 후 배포용 빌드
+npm test           # 모의 전투 엔진 회귀 테스트 (vitest, 실제 @pkmn/sim으로 실행)
 ```
 
 - `/api/...` 요청은 Vite가 백엔드로 넘깁니다 (`vite.config.ts`의 proxy). 백엔드 주소가 다르면 환경 변수 `API_TARGET`으로 바꿉니다.
@@ -23,8 +24,11 @@ src/config/menuItems.ts   메인 메뉴 항목(이름, 설명, 경로) 정의
 src/config/               화면 설정 (지도 좌표·이동 mapGraph, 트레이너 화면 설정 trainerGroups)
 src/api/                  백엔드 API 연결 (응답 타입, useApi, 트레이너 묶음)
 src/components/           공통 컴포넌트 (DesignFrame, LeaderFlags, EliteIntro, UnlockTrack, StatusView, MenuList)
-src/pages/                화면 단위 파일 (trainers/ 아래는 트레이너 정보 화면)
-src/data/                 화면용 이미지·효과음·지도 데이터 (src/data/README.md)
+src/pages/                화면 단위 파일 (trainers/ 아래는 트레이너 정보 화면, battle/ 아래는 모의 전투 화면)
+src/battle/               모의 전투 로직 (engine: 전투 엔진 @pkmn/sim 연결, events: 화면 이벤트, effects: 기술 이펙트, sendout: 몬스터볼 내보내기·돌려보내기, bgm: 배틀 BGM)
+src/components/battle/    모의 전투 컴포넌트 (포켓몬 고르기 창, HP 상자, 기술 메뉴)
+src/styles/battle.css     모의 전투 전용 스타일
+src/data/                 화면용 이미지·효과음·지도 데이터 (src/data/README.md, BGM 파일은 src/data/battle/bgm/README.md)
 public/trainer-images/    인물 그림 (저장소 제외, 로컬 시연용)
 src/styles/theme.css      디자인 토큰 (색, 글꼴, 간격). 디자인 확정 시 여기만 수정
 src/styles/app.css        화면 구조 스타일 (토큰 변수만 사용)

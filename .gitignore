@@ -18,3 +18,6 @@ frontend/public/trainer-images/
 
 # 뱃지 이미지도 저장소에 올리지 않습니다 (로컬 시연용)
 frontend/public/badge-images/
+
+# 공식 게임 음원 등 저작권이 있는 BGM은 저장소에 올리지 않습니다 (로컬 시연용)
+frontend/src/data/battle/bgm/local/

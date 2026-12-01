@@ -1,0 +1,192 @@
+/* 모의 전투 전용 스타일 (대결하기 버튼, 포켓몬 고르기 창, 전투 화면, 기술 이펙트). 모두 .dsg 아래 bt- 이름만 씁니다. */
+
+/* ---------- 상대 파티 화면: 대결하기 버튼 ---------- */
+.dsg .leader.bt-has-battle .portrait { height: 380px; }
+.dsg .bt-fight {
+  margin-top: auto; width: 100%; height: 56px; flex: none;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: linear-gradient(180deg, #ff6b4f, #e3350d); color: #fff;
+  border: 2px solid #8f1d05 !important; border-radius: 10px;
+  font-size: 20px; font-weight: 900; letter-spacing: 1px;
+  box-shadow: 0 4px 0 #8f1d05, inset 0 2px 0 rgba(255,255,255,.35);
+  text-shadow: 0 2px 0 rgba(0,0,0,.25);
+  transition: transform .08s, box-shadow .08s;
+}
+.dsg .bt-fight:hover { filter: brightness(1.06); }
+.dsg .bt-fight:active { transform: translateY(3px); box-shadow: 0 1px 0 #8f1d05; }
+.dsg .bt-ball {
+  width: 22px; height: 22px; border-radius: 50%; flex: none; position: relative;
+  background: linear-gradient(180deg, #fff 0 46%, #1e2730 46% 54%, #fff 54%);
+  border: 2px solid #1e2730;
+}
+.dsg .bt-ball::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff; border: 2px solid #1e2730; }
+
+/* ---------- 포켓몬 고르기 창 ---------- */
+.dsg .bt-modal-bg { position: absolute; inset: 64px 0 0 0; background: rgba(30,39,48,.55); display: flex; align-items: center; justify-content: center; z-index: 20; }
+.dsg .bt-modal { width: 1140px; height: 680px; }
+.dsg .bt-modal .pb { display: flex; flex-direction: column; gap: 14px; padding: 16px; }
+.dsg .bt-slots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.dsg .bt-slot {
+  height: 118px; border: 2px solid var(--slate); border-radius: 10px; background: #fffbea;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; position: relative;
+  font-weight: 800; font-size: 14px;
+}
+.dsg .bt-slot img { width: 64px; height: 64px; image-rendering: pixelated; }
+.dsg .bt-slot .lvl { color: #7b4aa0; font-size: 12.5px; }
+.dsg .bt-slot.empty { background: #f4f6f8; border-style: dashed; color: #9aa4ae; font-size: 13px; }
+.dsg .bt-slot .x { position: absolute; right: 6px; top: 4px; font-size: 14px; color: #9aa4ae; }
+.dsg .bt-slot:not(.empty):hover .x { color: var(--red); }
+.dsg .bt-tabs { display: flex; align-items: center; gap: 8px; }
+.dsg .bt-tab { padding: 6px 16px; border-radius: 18px; border: 2px solid var(--line) !important; font-weight: 800; font-size: 14px; color: var(--slate2); background: #fff; }
+.dsg .bt-tab.on { background: var(--slate); color: #fff; border-color: var(--slate) !important; }
+.dsg .bt-tab:disabled { opacity: .55; cursor: not-allowed; }
+.dsg .bt-search { margin-left: auto; width: 270px; height: 36px; border: 2px solid var(--line); border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; }
+.dsg .bt-search:focus { outline: none; border-color: #8db3ef; }
+.dsg .bt-cands { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; align-content: start; flex: 1; min-height: 0; overflow-y: auto; padding: 2px; }
+.dsg .bt-cand {
+  height: 104px; border: 2px solid var(--line) !important; border-radius: 10px; background: #fff; position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-weight: 800; font-size: 14px;
+}
+.dsg .bt-cand:hover { border-color: #8db3ef !important; }
+.dsg .bt-cand.on { border-color: #2a5fb0 !important; background: #eef5ff; }
+.dsg .bt-cand img { width: 56px; height: 56px; image-rendering: pixelated; }
+.dsg .bt-cand .rank { position: absolute; left: 8px; top: 5px; font-size: 12px; color: var(--muted); }
+.dsg .bt-cand .check { position: absolute; right: 7px; top: 6px; width: 20px; height: 20px; border-radius: 50%; background: #2a5fb0; color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+.dsg .bt-cand .score { font-size: 11.5px; color: #fff; background: #2a5fb0; border-radius: 10px; padding: 0 8px; }
+.dsg .bt-cand.bad .score { background: #9aa4ae; }
+.dsg .bt-wait { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--muted); font-weight: 700; line-height: 1.7; border: 2px dashed #c3cad1; border-radius: 10px; }
+.dsg .bt-foot { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+.dsg .bt-foot .note { margin-right: auto; color: var(--muted); font-size: 13px; font-weight: 700; }
+.dsg .bt-cancel { width: 140px; height: 52px; border: 2px solid var(--slate) !important; border-radius: 10px; background: #fff; font-weight: 800; font-size: 16px; }
+.dsg .bt-foot .bt-fight { width: 260px; margin-top: 0; }
+.dsg .bt-fight:disabled { filter: grayscale(.8); opacity: .6; cursor: not-allowed; }
+
+/* ---------- 전투 화면 ---------- */
+.dsg .bt-wrap { display: grid; grid-template-columns: 940px 1fr; gap: 20px; padding: 20px 28px; height: 746px; }
+.dsg .bt-left { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.dsg .bt-stage {
+  position: relative; height: 520px; flex: none; border: 2px solid var(--slate); border-radius: 10px; overflow: hidden;
+  background: linear-gradient(180deg, #bfe2ff 0%, #e4f4ff 48%, #a9d88c 48%, #8cc96d 100%);
+  box-shadow: 0 3px 0 rgba(30,39,48,.18);
+}
+.dsg .bt-pad { position: absolute; border-radius: 50%; background: radial-gradient(ellipse at center, #d9f2b8 0%, #9fd17a 60%, #7fb85c 100%); box-shadow: 0 6px 0 #6aa04b; }
+.dsg .bt-pad.e { width: 320px; height: 64px; right: 80px; top: 214px; }
+.dsg .bt-pad.p { width: 360px; height: 70px; left: 60px; top: 438px; }
+.dsg .bt-mon { position: absolute; image-rendering: pixelated; transition: opacity .25s; transform-origin: 50% 100%; }
+.dsg .bt-mon.e { right: 160px; bottom: 270px; height: 160px; }
+.dsg .bt-mon.p { left: 140px; bottom: 40px; height: 210px; }
+.dsg .bt-mon.out { opacity: 0; }
+.dsg .bt-mon.faint { animation: bt-faint .45s ease-in forwards; }
+@keyframes bt-faint { to { transform: translateY(60px); opacity: 0; } }
+
+.dsg .bt-box {
+  position: absolute; width: 330px; padding: 10px 14px 10px; background: #fcfbf2; border: 3px solid #2b3540; border-radius: 10px;
+  box-shadow: 5px 5px 0 rgba(43,53,64,.35); font-weight: 800; z-index: 3;
+}
+.dsg .bt-box.e { left: 32px; top: 28px; }
+.dsg .bt-box.p { right: 30px; top: 320px; }
+.dsg .bt-box .row { display: flex; justify-content: space-between; align-items: center; font-size: 18px; gap: 8px; }
+.dsg .bt-box .st { font-size: 11px; color: #fff; background: #c0392b; border-radius: 3px; padding: 1px 5px; margin-left: 6px; vertical-align: 2px; }
+.dsg .bt-hp { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.dsg .bt-hp i { font-style: normal; font-size: 11px; color: #f5c63c; background: #2b3540; padding: 0 5px; border-radius: 3px; }
+.dsg .bt-bar { flex: 1; height: 10px; border-radius: 5px; background: #4a525a; overflow: hidden; }
+.dsg .bt-bar div { height: 100%; border-radius: 5px; transition: width .55s ease-out, background-color .3s; }
+.dsg .bt-hpnum { text-align: right; font-size: 15px; margin-top: 4px; }
+.dsg .bt-balls { display: flex; gap: 4px; margin-top: 6px; }
+.dsg .bt-balls span { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(180deg, #e3350d 0 45%, #2b3540 45% 55%, #fff 55%); border: 1px solid #2b3540; }
+.dsg .bt-balls span.f { filter: grayscale(1); opacity: .45; }
+
+.dsg .bt-cmd {
+  flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 600px; gap: 12px; padding: 16px 18px;
+  background: #262c46; border: 2px solid var(--slate); border-top: 5px solid #d9a521; border-radius: 10px; color: #fff; position: relative;
+}
+.dsg .bt-msg { font-size: 21px; font-weight: 700; line-height: 1.5; white-space: pre-line; }
+.dsg .bt-moves { display: grid; grid-template-columns: 1fr 1fr 96px; grid-template-rows: 1fr 1fr; gap: 10px; }
+.dsg .bt-moves .switch { grid-column: 3; grid-row: 1 / span 2; align-items: center; text-align: center; }
+.dsg .bt-move {
+  border-radius: 8px; padding: 8px 14px; text-align: left; color: #fff; border: 2px solid rgba(0,0,0,.25) !important;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,.2); display: flex; flex-direction: column; justify-content: center; gap: 2px;
+}
+.dsg .bt-move b { font-size: 17px; text-shadow: 0 1px 0 rgba(0,0,0,.3); }
+.dsg .bt-move span { font-size: 11.5px; font-weight: 700; opacity: .92; }
+.dsg .bt-move:hover:not(:disabled) { filter: brightness(1.1); }
+.dsg .bt-move:disabled { filter: grayscale(.7) brightness(.75); cursor: default; }
+.dsg .bt-move.blank { background: #3a405c; }
+.dsg .bt-move.switch { background: #3b4366; }
+.dsg .bt-party-pop {
+  position: absolute; right: 18px; bottom: 100%; margin-bottom: 8px; width: 520px; padding: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  background: #fff; border: 2px solid var(--slate); border-radius: 10px; box-shadow: 0 6px 0 rgba(30,39,48,.25); color: var(--ink); z-index: 5;
+}
+.dsg .bt-pk { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 2px solid var(--line) !important; border-radius: 8px; text-align: left; font-size: 13px; font-weight: 700; }
+.dsg .bt-pk img { width: 40px; height: 40px; image-rendering: pixelated; }
+.dsg .bt-pk:hover:not(:disabled) { border-color: #8db3ef !important; background: #f2f7ff; }
+.dsg .bt-pk:disabled { opacity: .45; cursor: default; }
+.dsg .bt-end { display: flex; gap: 10px; align-items: center; justify-content: flex-end; }
+.dsg .bt-end button { height: 52px; padding: 0 22px; border-radius: 10px; font-weight: 900; font-size: 16px; }
+.dsg .bt-end .again { background: linear-gradient(180deg, #ff6b4f, #e3350d); color: #fff; box-shadow: 0 4px 0 #8f1d05; }
+.dsg .bt-end .leave { background: #fff; color: var(--slate); border: 2px solid #fff !important; }
+
+.dsg .bt-right { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
+.dsg .bt-party .pb { padding: 0; }
+.dsg .bt-prow { display: grid; grid-template-columns: 36px 1fr 150px; align-items: center; gap: 10px; padding: 6px 14px; border-bottom: 1px solid var(--line); font-size: 13.5px; font-weight: 700; }
+.dsg .bt-prow img { width: 36px; height: 36px; image-rendering: pixelated; }
+.dsg .bt-prow.f { opacity: .4; }
+.dsg .bt-prow.sep { display: block; padding: 4px 14px; font-size: 12px; color: var(--muted); background: var(--soft); }
+.dsg .bt-mini { height: 7px; border-radius: 4px; background: #e2e6ea; overflow: hidden; }
+.dsg .bt-mini div { height: 100%; transition: width .55s ease-out; }
+.dsg .bt-log .pb { overflow-y: auto; padding: 0; font-size: 13.5px; }
+.dsg .bt-log .pb div { padding: 7px 14px; border-bottom: 1px dashed var(--line); }
+.dsg .bt-log .pb .t { color: #c08a00; font-weight: 800; border-bottom-style: solid; }
+
+/* 전투 시작 연출: 검은 띠가 위아래에서 닫혔다 열림 + 번쩍임 */
+.dsg .bt-intro { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
+.dsg .bt-intro::before, .dsg .bt-intro::after { content: ""; position: absolute; left: 0; right: 0; height: 50%; background: #10131c; }
+.dsg .bt-intro::before { top: 0; animation: bt-bar-top 1.1s ease-in-out forwards; }
+.dsg .bt-intro::after { bottom: 0; animation: bt-bar-bottom 1.1s ease-in-out forwards; }
+.dsg .bt-intro i { position: absolute; inset: 0; background: #fff; opacity: 0; animation: bt-flash 1.1s linear forwards; z-index: 1; }
+@keyframes bt-bar-top { 0% { transform: translateY(-100%); } 35%, 55% { transform: translateY(0); } 100% { transform: translateY(-100%); } }
+@keyframes bt-bar-bottom { 0% { transform: translateY(100%); } 35%, 55% { transform: translateY(0); } 100% { transform: translateY(100%); } }
+@keyframes bt-flash { 0%, 8% { opacity: 0; } 12% { opacity: .9; } 18% { opacity: 0; } 22% { opacity: .7; } 28%, 100% { opacity: 0; } }
+
+/* ---------- 기술 이펙트 입자 (battle/effects.ts) ---------- */
+.dsg .fx { position: absolute; pointer-events: none; z-index: 4; background: var(--fx-c); box-shadow: 0 0 10px var(--fx-g), 0 0 3px var(--fx-g); }
+.dsg .fx-star { clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); box-shadow: none; filter: drop-shadow(0 0 4px var(--fx-g)); }
+.dsg .fx-flame { border-radius: 50% 0 50% 50%; transform: rotate(-45deg); background: radial-gradient(circle at 60% 60%, #fff6a8 0 20%, var(--fx-c) 45%, var(--fx-g) 100%); }
+.dsg .fx-drop { border-radius: 0 50% 50% 50%; background: radial-gradient(circle at 35% 35%, #fff 0 15%, var(--fx-c) 40%, var(--fx-g) 100%); }
+.dsg .fx-bolt { clip-path: polygon(40% 0, 75% 0, 55% 40%, 85% 40%, 30% 100%, 42% 55%, 15% 55%); box-shadow: none; filter: drop-shadow(0 0 5px var(--fx-g)); }
+.dsg .fx-leaf { border-radius: 0 100% 0 100%; background: linear-gradient(135deg, var(--fx-c), var(--fx-g)); }
+.dsg .fx-shard { clip-path: polygon(50% 0, 80% 50%, 50% 100%, 20% 50%); box-shadow: none; background: linear-gradient(160deg, #fff, var(--fx-c) 45%, var(--fx-g)); filter: drop-shadow(0 0 4px var(--fx-g)); }
+.dsg .fx-orb { border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fff 0 12%, var(--fx-c) 40%, var(--fx-g) 100%); }
+.dsg .fx-rock { clip-path: polygon(20% 5%, 75% 0, 100% 45%, 80% 95%, 25% 100%, 0 55%); box-shadow: none; background: linear-gradient(150deg, var(--fx-c), var(--fx-g)); }
+.dsg .fx-wisp { border-radius: 50% 50% 50% 0; background: radial-gradient(circle at 50% 40%, var(--fx-c), transparent 75%); box-shadow: 0 0 14px var(--fx-g); opacity: .85; }
+.dsg .fx-bubble { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 10%, transparent 12%), radial-gradient(circle, transparent 55%, var(--fx-c) 60%, var(--fx-g) 100%); box-shadow: none; }
+.dsg .fx-ring { border-radius: 50%; background: transparent; border: 4px solid var(--fx-c); box-shadow: 0 0 12px var(--fx-g), inset 0 0 8px var(--fx-g); }
+.dsg .fx-slash { height: 6px !important; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--fx-c), transparent); transform: rotate(-30deg); }
+.dsg .fx-dot { border-radius: 50%; width: 9px !important; height: 9px !important; }
+.dsg .fx-veil { position: absolute; inset: 0; pointer-events: none; z-index: 5; opacity: 0; }
+.dsg .fx-veil.flash { background: #fffbe0; }
+.dsg .fx-veil.dark { background: #120c1e; }
+
+/* ---------- 내보내기·돌려보내기 연출 (battle/sendout.ts) ---------- */
+.dsg .bt-trainer { position: absolute; right: 175px; bottom: 262px; height: 250px; z-index: 2; image-rendering: pixelated; }
+.dsg .bt-lineup { position: absolute; display: flex; gap: 6px; padding: 6px 10px; background: rgba(30,39,48,.55); border-radius: 16px; z-index: 3; }
+.dsg .bt-lineup.e { left: 32px; top: 40px; }
+.dsg .bt-lineup.p { right: 30px; top: 360px; }
+.dsg .bt-lineup span { width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(180deg, #e3350d 0 45%, #2b3540 45% 55%, #fff 55%); border: 1px solid #2b3540; }
+.dsg .bt-lineup span.x { background: #6b737b; opacity: .5; }
+.dsg .bt-box.e { animation: bt-box-e .28s ease-out; }
+.dsg .bt-box.p { animation: bt-box-p .28s ease-out; }
+@keyframes bt-box-e { from { transform: translateX(-420px); } }
+@keyframes bt-box-p { from { transform: translateX(420px); } }
+.dsg .bt-sball {
+  position: absolute; z-index: 4; pointer-events: none; border-radius: 50%;
+  background: linear-gradient(180deg, #e3350d 0 45%, #1e2730 45% 55%, #fafafa 55%); box-shadow: inset 0 0 0 2px #1e2730, 0 2px 4px rgba(0,0,0,.3);
+}
+.dsg .bt-sball::after { content: ""; position: absolute; left: 34%; top: 34%; width: 32%; height: 32%; border-radius: 50%; background: #fafafa; box-shadow: 0 0 0 2px #1e2730; }
+.dsg .bt-glow { position: absolute; z-index: 4; pointer-events: none; border-radius: 50%; }
+.dsg .bt-glow.white { background: radial-gradient(circle, #fff 0 35%, rgba(255,255,240,.7) 50%, rgba(255,255,255,0) 70%); }
+.dsg .bt-spark {
+  position: absolute; z-index: 4; pointer-events: none; background: #fff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); filter: drop-shadow(0 0 4px #fff6b0);
+}
+.dsg .bt-dot { position: absolute; z-index: 4; pointer-events: none; background-repeat: no-repeat; image-rendering: pixelated; }
