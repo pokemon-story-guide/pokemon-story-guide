@@ -17,6 +17,8 @@
 - `battle/`: 모의 전투 자료
   - `fx/recall-orb.png`(32×32 × 8프레임), `fx/recall-ring.png`(48×48 × 6프레임), `fx/recall-spark.png`(9×9 × 4프레임): 포켓몬을 볼로 돌려보낼 때의 도트 이펙트 (빨간 빛 덩어리, 조여드는 고리, 빛 알갱이). 직접 그린 그림이고 화면에서 3~4배로 키워 씁니다 (`src/battle/sendout.ts`).
   - `bgm/`: 배틀 BGM 파일 자리 (`bgm/README.md`)
+  - `field/battle-field.png`(246×143): 전투 무대 배경. 4세대 배틀 화면 사진을 DS 해상도로 되돌리고, 그려져 있던 빈 HP 상자를 지운 것입니다. 화면에서 3.805배(936×544)로 키워 쓰며, `battle.css`의 위치 값은 이 그림의 좌표 × 3.805입니다.
+  - `field/hp-box-foe.png`(128×36), `field/hp-box-me.png`(120×49): 같은 사진에서 떼어 낸 HP 상자 틀 (바깥 투명, 글자·막대 채움은 지움). 이름·레벨·HP 막대는 화면에서 그 위에 그립니다 (`components/battle/HpBox.tsx`).
 - `pokemon/`: 타입 상성표 (`type_chart.json`, 5세대). 서버에 상성 API가 없어 화면 계산용으로 둡니다. 포켓몬·장소·트레이너 정보는 서버 API에서 받습니다 (`src/api/`).
 - `map/`: 맵 정보 데이터 (`hana-graph.json`: 마을·시티 원의 중심, 도로 선 가운데, 꿈터·동굴 같은 특정 장소(지도의 초록 점) 위치. 단위는 원본 지도 픽셀. `ids`는 장소 이름 → 서버 장소 API의 장소 ID)
 
