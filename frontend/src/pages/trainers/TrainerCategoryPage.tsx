@@ -65,8 +65,8 @@ function GymArt() {
           <span className="btn" />
         </span>
       </div>
-      {/* 두 줄 (한 줄에 4명). 두 줄 모두 같은 간격으로 섭니다 */}
-      <AceRows rows={[faces.slice(0, 4), faces.slice(4)]} size={64} className="gym" />
+      {/* 두 줄 (한 줄에 4명). 대표 포켓몬이 가려지지 않을 만큼만 벌려 섭니다 */}
+      <AceRows rows={[faces.slice(0, 4), faces.slice(4)]} size={72} className="gym" spacing="fit" />
     </div>
   );
 }
@@ -80,8 +80,7 @@ function GymArt() {
  * - 가로: 포켓몬 왼쪽 끝이 인물 가운데에서 포켓몬 폭의 18%만큼 왼쪽 (인물 오른쪽 어깨 뒤에 섬)
  * 인물 그림은 80×80 칸 안에 여백이 사람마다 달라서, 그림에서 실제로 보이는 부분을 재서 계산합니다.
  *
- * 인물은 마우스를 올려도 움직이지 않습니다. 처음부터 포켓몬이 들어갈 자리를 두고 같은 간격으로 서며,
- * 간격은 "자기 포켓몬이 다음 인물과 겹치지 않는 거리" 중 가장 큰 값으로 모두 맞춥니다.
+ * 인물은 마우스를 올려도 움직이지 않습니다. 처음부터 포켓몬이 들어갈 자리를 두고 고정 위치에 섭니다 (AceRows).
  */
 const ACE_RULE = { scale: 0.89, lift: 0.53, overlap: 0.18 };
 /** 포켓몬과 다음 인물 사이 최소 여백(px) */
@@ -226,7 +225,7 @@ function AceFigure({ pair, id, size, order, x, className, children }: { pair: Pa
   const [failed, setFailed] = useState(false);
   const ace = pair?.ace;
   return (
-    <span className={className} style={{ "--i": order, left: x } as CSSProperties}>
+    <span className={className} style={{ "--i": order, left: x === undefined ? undefined : `calc(50% + ${x}px)` } as CSSProperties}>
       {ace && !failed && (
         <img className="ace" src={ace.src} alt="" style={{ left: ace.left, bottom: ace.bottom, width: ace.width, height: ace.height }} onError={() => setFailed(true)} />
       )}
@@ -237,42 +236,59 @@ function AceFigure({ pair, id, size, order, x, className, children }: { pair: Pa
 }
 
 /**
- * 여러 줄의 인물을 같은 간격으로 고정해 세웁니다 (관장 두 줄, 사천왕 한 줄).
- * 간격 = 모든 이웃 쌍에서 "앞 사람의 포켓몬(또는 몸) 오른쪽 끝 + 여백 + 뒷사람 왼쪽 몸 절반" 중 가장 큰 값.
- * 줄마다 실제로 그려지는 범위의 가운데를 카드 가운데에 맞춥니다.
+ * 인물을 고정 위치에 세웁니다 (마우스를 올려도 움직이지 않고 포켓몬만 나옴).
+ * - spacing "fit"(관장): 이웃마다 "앞 사람 포켓몬(또는 몸) 오른쪽 끝 + 여백 + 뒷사람 왼쪽 몸 절반"만큼만 벌림
+ * - spacing "even"(사천왕): 그 값 중 가장 큰 값으로 모두 같은 간격
+ * 줄은 포켓몬을 빼고 인물만으로 카드 가운데에 맞춥니다 (사천왕은 인물 가운데끼리 좌우 대칭, 관장은 몸 범위 기준).
  */
-function AceRows({ rows, size, className, firstOrder = 0, extra }: { rows: readonly (readonly string[])[]; size: number; className: string; firstOrder?: number; extra?: ReactNode }) {
-  const all = rows.flat();
-  const pairs = usePairs(all, size);
+function AceRows({
+  rows,
+  size,
+  className,
+  spacing,
+  firstOrder = 0,
+  extra,
+}: {
+  rows: readonly (readonly string[])[];
+  size: number;
+  className: string;
+  spacing: "fit" | "even";
+  firstOrder?: number;
+  extra?: ReactNode;
+}) {
+  const pairs = usePairs(rows.flat(), size);
   const byId = new Map((pairs ?? []).map((p) => [p.id, p]));
   const reach = (p: Pair) => Math.max(p.visRight, p.ace ? p.ace.left + p.ace.width : 0) - p.center; // 가운데에서 오른쪽 끝까지
-  let step = size * 1.3; // 재기 전 임시 간격
+  const gapOf = (a: Pair, b: Pair) => reach(a) + ACE_GAP + (b.center - b.visLeft);
+  let even = 0;
   if (pairs) {
-    step = 0;
     for (const row of rows) {
-      for (let i = 0; i + 1 < row.length; i++) {
-        const a = byId.get(row[i]) as Pair;
-        const b = byId.get(row[i + 1]) as Pair;
-        step = Math.max(step, reach(a) + ACE_GAP + (b.center - b.visLeft));
-      }
+      for (let i = 0; i + 1 < row.length; i++) even = Math.max(even, gapOf(byId.get(row[i]) as Pair, byId.get(row[i + 1]) as Pair));
     }
   }
   let order = firstOrder;
   return (
     <>
       {rows.map((row, r) => {
-        // 줄의 가운데 위치들: 첫 사람 가운데 = 0
+        // 인물 가운데 위치 (첫 사람 = 0)
+        const centers: number[] = [0];
+        for (let i = 1; i < row.length; i++) {
+          const a = byId.get(row[i - 1]);
+          const b = byId.get(row[i]);
+          const step = !a || !b ? size * 1.15 : spacing === "even" ? even : gapOf(a, b);
+          centers.push(centers[i - 1] + step);
+        }
+        // 가운데 맞추기: 같은 간격(사천왕)은 인물 가운데끼리 좌우 대칭, 필요한 만큼 벌린 줄(관장)은 인물 몸 범위의 가운데를 카드 가운데로
         const first = byId.get(row[0]);
         const last = byId.get(row[row.length - 1]);
-        const minX = first ? -(first.center - first.visLeft) : -size / 2;
-        const maxX = (row.length - 1) * step + (last ? reach(last) : size / 2);
-        const width = maxX - minX;
+        const lo = centers[0] - (first ? first.center - first.visLeft : size / 2);
+        const hi = centers[centers.length - 1] + (last ? last.visRight - last.center : size / 2);
+        const mid = spacing === "even" ? (centers[0] + centers[centers.length - 1]) / 2 : (lo + hi) / 2;
         return (
-          <div key={r} className={`ace-row ${className}-row`} style={{ width, height: size }}>
+          <div key={r} className={`ace-row ${className}-row`} style={{ height: size }}>
             {row.map((id, j) => {
               const pair = byId.get(id) ?? null;
-              const center = -minX + j * step;
-              const x = center - (pair ? pair.center : size / 2);
+              const x = centers[j] - mid - (pair ? pair.center : size / 2);
               const o = order++;
               return (
                 <AceFigure key={id} pair={pair} id={id} size={size} order={o} x={x} className={`${className}-slot`}>
@@ -297,7 +313,7 @@ function EliteArt() {
   return (
     <div className="cat-art elite-art">
       <ChampionFigure id={CHAMPION_ID} size={128} order={ELITE_FACES.length + 1} />
-      <AceRows rows={[ELITE_FACES]} size={76} className="elite" extra={<span className="door-light" aria-hidden="true" />} />
+      <AceRows rows={[ELITE_FACES]} size={76} className="elite" spacing="even" extra={<span className="door-light" aria-hidden="true" />} />
     </div>
   );
 }
