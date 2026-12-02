@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { useApi, useApiAll, type PokemonDetail, type TrainerDetail, type TrainerSummary } from "../api/client";
-import type { SuggestedMoves } from "../api/moves";
+import { useApi, useApiAll, type PokemonDetail, type RecommendedMoves, type TrainerDetail, type TrainerSummary } from "../api/client";
 import { typeLabel } from "../lib/pokemon";
 import { StatusView } from "./StatusView";
 
@@ -20,7 +19,7 @@ export function RecommendedMovesPanel({ pokemon, leaders }: { pokemon: PokemonDe
   const level = index >= 0 ? levelOf(index) : null;
   const path =
     index < 0 ? `/pokemon/${pokemon.id}/recommended-moves` : level !== null ? `/pokemon/${pokemon.id}/recommended-moves?level=${level}&trainer_id=${encodeURIComponent(pick)}` : null;
-  const moves = useApi<SuggestedMoves>(path);
+  const moves = useApi<RecommendedMoves>(path);
 
   return (
     <section className="panel moves" style={{ flex: 1 }}>

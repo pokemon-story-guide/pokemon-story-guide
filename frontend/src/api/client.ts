@@ -130,7 +130,13 @@ export interface RecommendedMoves {
   types: string[];
   level: number | null;
   trainer_id: string | null;
+  /** 상대를 주면 그 상대 이름 */
+  trainer_name?: string | null;
   moves: RecommendedMove[];
+  /** 빈 목록일 때 이유 */
+  empty_reason?: string | null;
+  /** 계산 기준 설명 */
+  evaluation_scope?: string;
 }
 
 /** 응답 오류. status 404는 "정보 없음", 그 외는 "서버 오류"로 보여 줍니다. */
