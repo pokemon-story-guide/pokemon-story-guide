@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import "../styles/design.css";
+import "../styles/game-theme.css";
 import logoUrl from "../data/ui/logo.png";
 import { toggleVersion, VERSION_LABEL } from "../lib/gameSave";
 // 로고로 바꾼 버전을 진행 상태 API에도 저장하도록 진행 상태 모듈을 함께 불러옵니다.

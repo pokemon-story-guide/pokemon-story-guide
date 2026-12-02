@@ -7,6 +7,7 @@
 - `screens/`: 메인 화면 자료
   - `main-day.gif`: 메인 화면 배경 (576 × 1025, 움직이는 GIF). 1배로 표시합니다.
   - `title-logo.png`: 메인 화면 제목 로고 (PokéNav)
+- `fonts/`: 글꼴. `Galmuri11.woff2`, `Galmuri11-Bold.woff2` — 갈무리11(DS 게임 글씨 느낌의 한글 도트 글꼴, 만든 사람 Lee Minseo). SIL Open Font License 1.1이라 프로젝트에 넣어 써도 되며, 라이선스 전문은 `Galmuri-OFL.txt`입니다. 등록은 `src/styles/theme.css`.
 - `sounds/`: 효과음
   - `choose_sound.mp3`: 메뉴 선택과 방향키 이동에 쓰는 효과음
 - `plasma/`: 플라스마단 연출 자료 (띠, 문양 PNG(`plasma-emblem.png`, 멈춘 그림)·GIF(`plasma-emblem.gif`, 반짝이는 그림), 게치스·N PNG, 번개 GIF). 게치스와 N 연출, 트레이너 정보 첫 화면의 플라스마단 카드가 같이 씁니다.
@@ -16,14 +17,16 @@
 - `battle/`: 모의 전투 자료
   - `fx/recall-orb.png`(32×32 × 8프레임), `fx/recall-ring.png`(48×48 × 6프레임), `fx/recall-spark.png`(9×9 × 4프레임): 포켓몬을 볼로 돌려보낼 때의 도트 이펙트 (빨간 빛 덩어리, 조여드는 고리, 빛 알갱이). 직접 그린 그림이고 화면에서 3~4배로 키워 씁니다 (`src/battle/sendout.ts`).
   - `bgm/`: 배틀 BGM 파일 자리 (`bgm/README.md`)
+  - `field/battle-field.png`(246×143): 전투 무대 배경. 4세대 배틀 화면 사진을 DS 해상도로 되돌리고, 그려져 있던 빈 HP 상자를 지운 것입니다. 화면에서 3.805배(936×544)로 키워 쓰며, `battle.css`의 위치 값은 이 그림의 좌표 × 3.805입니다.
+  - `field/hp-box-foe.png`(128×36), `field/hp-box-me.png`(120×49): 같은 사진에서 떼어 낸 HP 상자 틀 (바깥 투명, 글자·막대 채움은 지움). 이름·레벨·HP 막대는 화면에서 그 위에 그립니다 (`components/battle/HpBox.tsx`).
   - `sfx/`: 기술에 맞는 소리·대결 시작 소리 파일 자리 (`sfx/README.md`). 없으면 코드로 만든 소리
 - `saves/mock-saves.json`: 세이브 파일 묵데이터 (관장마다 그 관장을 만날 무렵의 평균적인 파티·레벨·배지·장소). 관장·사천왕·N을 누르면 그 시점의 세이브를 불러온 것처럼 바뀝니다 (`src/lib/gameSave.ts`). 만드는 스크립트 `frontend/scripts/build_mock_saves.py`는 서버 출현 데이터로 "그 시점까지 잡거나 진화시킬 수 있는 포켓몬인지" 검증합니다.
 - `pokemon/`: 타입 상성표 (`type_chart.json`, 5세대). 서버에 상성 API가 없어 화면 계산용으로 둡니다. 포켓몬·장소·트레이너 정보는 서버 API에서 받습니다 (`src/api/`).
 - `map/`: 맵 정보 데이터 (`hana-graph.json`: 마을·시티 원의 중심, 도로 선 가운데, 꿈터·동굴 같은 특정 장소(지도의 초록 점) 위치. 단위는 원본 지도 픽셀. `ids`는 장소 이름 → 서버 장소 API의 장소 ID)
 
-## 인물 그림 (`public/trainer-images/`, 저장소 제외)
+## 인물 그림 (`public/trainer-images/`)
 
-저작권 검토 전이라 저장소에는 올리지 않고 로컬 시연용으로만 둡니다. 파일 이름은 트레이너 ID입니다 (N은 `n` 하나를 공유).
+서버(Docker)로 빌드한 화면에서도 보이도록 저장소에 포함합니다 (개인·학습용 프로젝트). 파일 이름은 트레이너 ID입니다 (N은 `n` 하나를 공유).
 
 | 파일 | 크기 | 쓰는 곳 |
 |---|---|---|
@@ -39,7 +42,7 @@
 ## 관리 원칙
 
 - 앞으로 프론트엔드에서 쓰는 이미지와 효과음은 이 `src/data/` 안에서 관리합니다.
-- 인물 사진(`frontend/public/trainer-images/`)은 개발 중 임시로 저장소에서 제외(.gitignore)되어 있습니다. 공개 전에 사용 범위를 정한 뒤 이 폴더 구조에 맞춰 옮깁니다.
+- 인물 사진(`frontend/public/trainer-images/`)은 저장소에 포함되어 있습니다. 예전에는 로컬 시연용으로 제외했지만, 배포 서버에서 사진이 보이지 않아 포함하기로 했습니다.
 
 ## 사용 규칙
 
