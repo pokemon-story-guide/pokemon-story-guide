@@ -8,6 +8,7 @@ import { MAP_MOVES, MAP_STOPS, markerStyle, nodeHitStyle, type MapStop } from ".
 import { GYM_CITIES, PORTRAIT_FORMAT, trainerImageSrc } from "../config/trainerGroups";
 import { bwSpriteUrl, typeLabel } from "../lib/pokemon";
 import mapUrl from "../data/ui/map-large.png";
+import { playSound, SOUND_CHOOSE, SOUND_MOVE } from "../sound";
 
 type Direction = "left" | "right" | "up" | "down";
 
@@ -186,6 +187,7 @@ export function MapInfoPage() {
       if (s.open && s.cursor !== null) {
         if (!dir && !isSelect && e.key !== "Escape") return;
         e.preventDefault();
+        playSound(dir ? SOUND_MOVE : SOUND_CHOOSE);
         const last = s.rows.length - 1;
         if (e.key === "Escape") s.setCursor(null);
         else if (dir === "up") s.setCursor(Math.max(0, s.cursor - 1));
@@ -205,13 +207,16 @@ export function MapInfoPage() {
 
       if (dir) {
         e.preventDefault();
+        playSound(SOUND_MOVE);
         s.go(dir);
       } else if (isSelect) {
         e.preventDefault();
+        playSound(SOUND_CHOOSE);
         if (!s.open) s.write({ open: true });
         else if (s.rows.length > 0) s.setCursor(0);
       } else if (e.key === "Escape" && s.open) {
         e.preventDefault();
+        playSound(SOUND_CHOOSE);
         s.write({ open: false, p: 0 });
       }
     };
@@ -273,6 +278,7 @@ export function MapInfoPage() {
                     style={nodeHitStyle(s.px, s.py, s.kind === "town" ? 13 : 8)}
                     onClick={(e) => {
                       e.currentTarget.blur();
+                      playSound(SOUND_CHOOSE);
                       moveTo(s.name, true);
                     }}
                     aria-label={`${s.name} 선택`}
@@ -289,7 +295,16 @@ export function MapInfoPage() {
                 />
               </div>
               {/* 미리보기: 지도만 볼 때 빨간 원 옆에 따라다닙니다 (지도 테두리에 잘리지 않게 지도 위 겹칠 층에 둡니다) */}
-              {!open && <PlacePreview stop={stop} info={info} onOpen={() => write({ open: true })} />}
+              {!open && (
+                <PlacePreview
+                  stop={stop}
+                  info={info}
+                  onOpen={() => {
+                    playSound(SOUND_CHOOSE);
+                    write({ open: true });
+                  }}
+                />
+              )}
               <div className="placebar">
                 <span className="pname">{stop.name}</span>
                 <span className="navgroup">
@@ -300,6 +315,7 @@ export function MapInfoPage() {
                       className="navbtn"
                       onClick={(e) => {
                         e.currentTarget.blur();
+                        playSound(SOUND_MOVE);
                         go(b.dir);
                       }}
                       disabled={!moves[b.dir]}
@@ -320,11 +336,17 @@ export function MapInfoPage() {
               pages={pages}
               cursor={cursor}
               onPage={(p) => {
+                playSound(SOUND_CHOOSE);
                 setCursor(null);
                 write({ p });
               }}
-              onRow={(i) => rows[i] && openDetail(rows[i].path)}
+              onRow={(i) => {
+                if (!rows[i]) return;
+                playSound(SOUND_CHOOSE);
+                openDetail(rows[i].path);
+              }}
               onClose={() => {
+                playSound(SOUND_CHOOSE);
                 setCursor(null);
                 write({ open: false, p: 0 });
               }}

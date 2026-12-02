@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useApi, type PokemonCard, type TrainerDetail, type TrainerRecommendations } from "../../api/client";
-import { preloadBgm, sceneForCategory, startBgm } from "../../battle/bgm";
+import { useApi, type PokemonCard, type TrainerDetail } from "../../api/client";
+import { expectBattleScreen, preloadBgm, sceneForCategory, startBgm } from "../../battle/bgm";
 import { playTime, useCurrentSave, useGameVersion, VERSION_LABEL } from "../../lib/gameSave";
 import { bwSpriteUrl, matchesQuery } from "../../lib/pokemon";
+import { useStoryRecommendations } from "../../lib/storyRecommendations";
 import { playSound, SOUND_CHOOSE } from "../../sound";
 
 /** 고르기 창 안에서 포켓몬·탭을 누를 때 효과음 크기 (기본 0.3보다 작게, 여러 번 눌러도 거슬리지 않게) */
@@ -34,7 +35,8 @@ export const preloadBattlePage = () => import("../../pages/battle/BattlePage");
 
 /**
  * 대결하기 → 데려갈 포켓몬 고르기.
- * - 추천 탭: 트레이너별 추천 목록 API(#30, 전설·환상 제외)의 상위 포켓몬. 처음에 3마리를 골라 둡니다.
+ * - 추천 탭: 상대 파티 화면의 추천 포켓몬과 같은 순서(스토리 순서 → 추천 점수, lib/storyRecommendations.ts)의 상위 포켓몬.
+ *   그 상대 전에는 못 구하는 포켓몬은 뒤로 가고 "배지 6개 후" 같은 표시가 붙습니다. 세이브가 없으면 처음에 3마리를 골라 둡니다.
  * - 검색: 포켓몬 목록 API에서 이름·초성으로 찾아 추가합니다.
  * - 내 포켓몬 탭: 불러온 세이브 파일(묵데이터, lib/gameSave.ts)의 파티. 처음에는 이 파티를 세이브 레벨 그대로 골라 둡니다.
  *   (실제 세이브 파일·보유 포켓몬 API가 생기면 이 자리만 바꿉니다)
@@ -44,7 +46,7 @@ export const preloadBattlePage = () => import("../../pages/battle/BattlePage");
 export function PickPokemonModal({ trainer, level, onClose }: { trainer: TrainerDetail; level: number; onClose: () => void }) {
   const navigate = useNavigate();
   const scene = sceneForCategory(trainer.category);
-  const recs = useApi<TrainerRecommendations>(`/recommendations/trainers/${encodeURIComponent(trainer.id)}?limit=${REC_LIMIT}`);
+  const recs = useStoryRecommendations(trainer.id, level);
   const list = useApi<PokemonCard[]>("/pokemon");
   const save = useCurrentSave();
   const version = useGameVersion();
@@ -64,10 +66,10 @@ export function PickPokemonModal({ trainer, level, onClose }: { trainer: Trainer
     if (team !== null) return;
     if (save && list.status === "ok") {
       setTeam(save.party.map((p) => ({ pid: p.pid, name: list.data.find((x) => x.id === p.pid)?.name ?? "", level: p.level })));
-    } else if (!save && recs.status === "ok") {
-      setTeam(recs.data.items.slice(0, DEFAULT_PICK).map((p) => ({ pid: p.pokemon_id, name: p.name, level })));
+    } else if (!save && recs.ranked) {
+      setTeam(recs.ranked.slice(0, DEFAULT_PICK).map((p) => ({ pid: p.id, name: p.name, level })));
     }
-  }, [save, list.status, list.data, recs.status, recs.data, team, level]);
+  }, [save, list.status, list.data, recs.ranked, team, level]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -98,7 +100,8 @@ export function PickPokemonModal({ trainer, level, onClose }: { trainer: Trainer
   const start = () => {
     if (picked.length === 0) return;
     playSound(SOUND_CHOOSE);
-    startBgm(scene);
+    startBgm(scene); // 대결하기 때 이미 나오고 있으면 그대로 이어짐
+    expectBattleScreen(); // 전투 화면이 열리는 동안 BGM을 끄지 않도록
     const state: BattleRouteState = { team: picked };
     navigate(`/trainers/detail/${encodeURIComponent(trainer.id)}/battle`, { state });
   };
@@ -160,32 +163,43 @@ export function PickPokemonModal({ trainer, level, onClose }: { trainer: Trainer
           ) : query.trim() ? (
             <div className="bt-cands">
               {found.length === 0 && <p className="empty" style={{ gridColumn: "1 / -1" }}>찾는 포켓몬이 없습니다.</p>}
-              {found.map((p) => (
-                <button key={p.id} type="button" className={has(p.id) ? "bt-cand on" : "bt-cand"} onClick={() => toggle(p.id, p.name)}>
-                  {has(p.id) && <span className="check">✓</span>}
-                  <img src={bwSpriteUrl(p.id)} alt="" />
-                  <span>{p.name}</span>
-                </button>
-              ))}
+              {found.map((p) => {
+                const story = recs.info?.(p.id);
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className={`bt-cand ${story && !story.available ? "later" : ""} ${has(p.id) ? "on" : ""}`}
+                    onClick={() => toggle(p.id, p.name)}
+                    title={story ? `${p.name} · ${story.note}` : p.name}
+                  >
+                    {has(p.id) && <span className="check">✓</span>}
+                    {story?.tag && <span className="when">{story.tag}</span>}
+                    <img src={bwSpriteUrl(p.id)} alt="" />
+                    <span>{p.name}</span>
+                  </button>
+                );
+              })}
             </div>
-          ) : recs.status !== "ok" ? (
+          ) : recs.status !== "ok" || !recs.ranked ? (
             <StatusView status={recs.status} what="추천 포켓몬" error={recs.error} onRetry={recs.retry} />
           ) : (
             <div className="bt-cands">
-              {recs.data.items.map((p, i) => (
+              {recs.ranked.slice(0, REC_LIMIT).map((p, i) => (
                 <button
-                  key={p.pokemon_id}
+                  key={p.id}
                   type="button"
-                  className={`bt-cand ${p.rating} ${has(p.pokemon_id) ? "on" : ""}`}
-                  onClick={() => toggle(p.pokemon_id, p.name)}
-                  title={[...p.reasons.map((r) => `+ ${r}`), ...p.warnings.map((w) => `! ${w}`)].join("\n")}
+                  className={`bt-cand ${p.rec.rating} ${p.story.available ? "" : "later"} ${has(p.id) ? "on" : ""}`}
+                  onClick={() => toggle(p.id, p.name)}
+                  title={[`${p.name} · ${p.story.note}`, ...p.rec.reasons.map((r) => `+ ${r}`), ...p.rec.warnings.map((w) => `! ${w}`)].join("\n")}
                 >
                   <span className="rank">{i + 1}</span>
-                  {has(p.pokemon_id) && <span className="check">✓</span>}
-                  <img src={bwSpriteUrl(p.pokemon_id)} alt="" />
+                  {has(p.id) && <span className="check">✓</span>}
+                  {p.story.tag && <span className="when">{p.story.tag}</span>}
+                  <img src={bwSpriteUrl(p.id)} alt="" />
                   <span>{p.name}</span>
                   <span className="score">
-                    {p.rating_label} {p.score}
+                    {p.rec.rating_label} {p.rec.score}
                   </span>
                 </button>
               ))}

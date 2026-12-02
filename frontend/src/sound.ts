@@ -41,23 +41,34 @@ export function getAudioContext(): AudioContext | null {
 }
 
 const buffers = new Map<string, AudioBuffer>();
-const decoding = new Set<string>();
+const decoding = new Map<string, Promise<AudioBuffer | undefined>>();
 
 /**
- * 소리 파일을 미리 받아 풀어 둡니다. 같은 파일은 한 번만 합니다.
+ * 소리 파일을 받아 풀고, 다 풀리면 그 소리를 돌려줍니다 (못 풀면 undefined). 같은 파일은 한 번만 합니다.
  * (재생용 AudioContext 없이 OfflineAudioContext로 풀어서, 페이지가 열릴 때 불러도 브라우저 경고가 나지 않습니다)
  */
-export function preloadSound(url: string): void {
-  if (buffers.has(url) || decoding.has(url) || typeof OfflineAudioContext === "undefined") return;
-  decoding.add(url);
-  fetch(url)
+export function loadSound(url: string): Promise<AudioBuffer | undefined> {
+  const done = buffers.get(url);
+  if (done) return Promise.resolve(done);
+  const pending = decoding.get(url);
+  if (pending) return pending;
+  if (typeof OfflineAudioContext === "undefined") return Promise.resolve(undefined);
+  const job = fetch(url)
     .then((res) => res.arrayBuffer())
     .then((data) => new OfflineAudioContext(1, 1, 44100).decodeAudioData(data))
-    .then((buffer) => buffers.set(url, buffer))
-    .catch(() => {
-      /* 못 풀면 <audio> 재생으로 넘어갑니다. */
+    .then((buffer) => {
+      buffers.set(url, buffer);
+      return buffer;
     })
+    .catch(() => undefined /* 못 풀면 <audio> 재생으로 넘어갑니다. */)
     .finally(() => decoding.delete(url));
+  decoding.set(url, job);
+  return job;
+}
+
+/** 소리 파일을 미리 받아 풀어 둡니다 (화면이 열릴 때 부릅니다). */
+export function preloadSound(url: string): void {
+  void loadSound(url);
 }
 
 /** 미리 풀어 둔 소리 (없으면 undefined). BGM 파일 재생에도 씁니다. */

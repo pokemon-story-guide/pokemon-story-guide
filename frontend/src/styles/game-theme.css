@@ -111,7 +111,6 @@
 .dsg .pill { border: 2px solid var(--ds-line); }
 .dsg .placebar { background: linear-gradient(180deg, #f8a860 0 50%, #e8803a 50%); border-color: var(--ds-line); }
 .dsg .sbox, .dsg .filter { border-color: var(--ds-line); }
-.dsg .demo-btn { background: linear-gradient(#fff 0 50%, #e4e7de 50%); border: 3px solid var(--ds-line); border-radius: 12px; }
 .dsg .fade { background: linear-gradient(180deg, rgba(239,241,232,0), #eff1e8); }
 
 /* ---------- 안내·빈 상태·오류: 게임 대화창 ---------- */

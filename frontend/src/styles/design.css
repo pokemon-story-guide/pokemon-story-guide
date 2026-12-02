@@ -185,7 +185,9 @@
 }
 .dsg .vsp .vph img {
   display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%;
-  image-rendering: pixelated; filter: drop-shadow(0 4px 0 rgba(0,0,0,.3));
+  image-rendering: pixelated; filter: brightness(1) drop-shadow(0 4px 0 rgba(0,0,0,.3));
+  /* 잠김 → 열림 때 그림자에서 색으로 서서히 (두 filter의 함수 목록을 같게 둬야 부드럽게 바뀜) */
+  transition: filter .9s ease .2s;
 }
 .dsg .vsp .person.shadow img { filter: brightness(0) drop-shadow(0 4px 0 rgba(0,0,0,.25)); }
 .dsg .vsp .nm {
@@ -203,14 +205,29 @@
 .dsg .vsp.locked { background: linear-gradient(180deg, #8a8f96, #5d636b 48%, #3a3f45); }
 .dsg .vsp.locked .person { cursor: default; }
 .dsg .vsp.locked .sub { color: #c9ced4; }
+/*
+ * 새로 열린 패널 (화면에 돌아왔을 때, lib/unlock.ts): 회색 덮개가 걷히고 그림자가 색을 되찾으며 노란 빛이 퍼집니다.
+ * 배경 그라데이션은 서서히 바뀌지 않아서, 잠긴 색의 덮개(::before)를 위에 두었다가 투명하게 합니다.
+ */
+.dsg .vsp.unlocking { animation: vsp-unlock 1.5s ease-out; }
+.dsg .vsp.unlocking::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg, #8a8f96, #5d636b 48%, #3a3f45);
+  animation: vsp-cover 1s ease .2s forwards;
+}
+.dsg .vsp.unlocking .vsp-in { z-index: 1; }
+@keyframes vsp-cover { to { opacity: 0; } }
+@keyframes vsp-unlock {
+  0% { box-shadow: 6px 6px 0 rgba(30,39,48,.22); }
+  40% { box-shadow: 0 0 0 6px #ffd84a, 0 0 34px 12px rgba(255,216,74,.9); filter: brightness(1.2); }
+  100% { box-shadow: 6px 6px 0 rgba(30,39,48,.22); filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dsg .vsp.unlocking, .dsg .vsp.unlocking::before { animation-duration: 1ms; }
+}
 
 .dsg .flag-footer { position: absolute; left: 28px; right: 28px; bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .dsg .flag-note { font-size: 13px; color: #5b6775; font-weight: 700; }
-.dsg .demo-btn {
-  height: 38px; padding: 0 16px; border-radius: 8px; background: #fff; border: 2px solid var(--slate);
-  font-size: 14px; font-weight: 800; box-shadow: 0 3px 0 rgba(30,39,48,.25);
-}
-.dsg .demo-btn:disabled { opacity: .5; cursor: default; }
 
 /* ---------- trainer: party page (상대 파티) ---------- */
 .dsg .wrap3 { display: grid; grid-template-columns: 340px 1fr 440px; gap: 18px; padding: 18px 28px; height: 746px; }
@@ -771,8 +788,8 @@
 }
 .dsg .nstep .face img {
   width: 160px; height: 80px; image-rendering: pixelated; display: block;
-  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .25));
-  transition: filter .9s ease;
+  filter: brightness(1) drop-shadow(0 4px 0 rgba(0, 0, 0, .25));
+  transition: filter .9s ease .2s;
 }
 .dsg .nstep .place {
   color: #fff; font-weight: 900; font-size: 18px; letter-spacing: -.3px; text-align: center;
@@ -789,6 +806,20 @@
 .dsg .nstep.locked .face img { filter: brightness(0) drop-shadow(0 4px 0 rgba(0, 0, 0, .25)); }
 .dsg .nstep.locked .no { color: #c9ced4; }
 .dsg .nstep.locked .place { color: #c9ced4; }
+/* 새로 열린 스토리 (화면에 돌아왔을 때): 관장 패널과 같은 효과 — 회색 덮개가 걷히고 N이 색을 되찾으며 노란 빛 */
+.dsg .nstep.unlocking { animation: nstep-unlock 1.5s ease-out; }
+.dsg .nstep.unlocking::before {
+  content: ""; position: absolute; inset: 0; border-radius: 11px; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg, #5d636b, #42474e);
+  animation: vsp-cover 1s ease .2s forwards;
+}
+.dsg .nstep.unlocking > * { position: relative; z-index: 1; }
+@keyframes nstep-unlock {
+  40% { box-shadow: 0 0 0 5px #ffd84a, 0 0 30px 10px rgba(255, 216, 74, .9); filter: brightness(1.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dsg .nstep.unlocking, .dsg .nstep.unlocking::before { animation-duration: 1ms; }
+}
 /* 스토리 사이 화살표: 앞 스토리를 깨면 노랗게 켜져 다음을 가리킵니다 */
 .dsg .narrow { flex: none; width: 46px; height: 30px; display: flex; align-items: center; justify-content: center; }
 .dsg .narrow i {
