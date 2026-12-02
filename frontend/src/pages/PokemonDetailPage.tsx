@@ -8,6 +8,8 @@ import { markerStyle, placePosition } from "../config/mapGraph";
 import { PORTRAIT_FORMAT, trainerImageSrc } from "../config/trainerGroups";
 import { artworkUrl, attackMultiplier, bwAnimatedUrl, dexNumber, offenseMultiplier, TYPE_KEYS, typeLabel } from "../lib/pokemon";
 import mapUrl from "../data/ui/map-large.png";
+import { factsOf, pokemonDescription } from "../lib/pokemonDescription";
+import { RecommendedMovesPanel } from "../components/RecommendedMovesPanel";
 
 /**
  * 목업의 "맵보기" 팝오버: 출현 장소마다 지도 위에 빨간 원이 깜빡입니다.
@@ -63,7 +65,9 @@ function MapPopover({ name, places, onClose }: { name: string; places: Location[
  * 포켓몬 상세 화면 (목업 detail2 구성).
  * 서버 API에서 받습니다: 기본 정보·진화(GET /api/pokemon/{id}), 출현 장소(GET /api/pokemon/{id}/locations), 관장 타입(GET /api/trainers).
  * 타입 상성과 관장 상성은 받은 타입으로 화면에서 계산합니다.
- * 분류·특성·키·몸무게, 추천 기술, 설명은 API가 없어서 연결 대기 문구를 보여 줍니다.
+ * 분류·특성·키·몸무게는 API에 네 값이 모두 있을 때만 보여 주고, 하나라도 없으면 같은 자리에 짧은 설명을 보여 줍니다
+ * (설명은 받은 타입·진화·종족값·출현 장소로 만듦, lib/pokemonDescription.ts). 레벨별 추천 기술은 추천 기술 API로 보여 주고(RecommendedMovesPanel),
+ * 아래 설명 칸은 API가 없어서 연결 대기 문구를 보여 줍니다.
  */
 export function PokemonDetailPage() {
   const { pokemonId } = useParams();
@@ -110,6 +114,8 @@ function PokemonDetailView({
 }) {
   const [mapOpen, setMapOpen] = useState(false);
   const typeNames = pokemon.types.map(typeLabel).join(" · ");
+  const facts = factsOf(pokemon);
+  const description = pokemonDescription(pokemon, locations);
 
   /** 공격 기준: 이 포켓몬의 타입으로 상대에게 주는 배율 */
   const hits = TYPE_KEYS.filter((d) => offenseMultiplier(pokemon.types, d) >= 2);
@@ -169,29 +175,33 @@ function PokemonDetailView({
                 </span>
               ))}
             </div>
-            <div className="facts">
-              <div className="k">분류</div>
-              <div className="v">연결 대기</div>
-              <div className="k">특성</div>
-              <div className="v">연결 대기</div>
-              <div className="k">키</div>
-              <div className="v">연결 대기</div>
-              <div className="k">몸무게</div>
-              <div className="v">연결 대기</div>
-            </div>
+            {facts ? (
+              <div className="facts">
+                <div className="k">분류</div>
+                <div className="v">{facts.category}</div>
+                <div className="k">특성</div>
+                <div className="v">{facts.ability}</div>
+                <div className="k">키</div>
+                <div className="v">{facts.height}</div>
+                <div className="k">몸무게</div>
+                <div className="v">{facts.weight}</div>
+              </div>
+            ) : (
+              // 분류·특성·키·몸무게 중 하나라도 없으면 같은 크기의 포켓몬 설명란
+              <p className="pdesc" title={description}>
+                {description}
+              </p>
+            )}
             <button type="button" className="mapbtn" disabled={locations.length === 0} onClick={() => setMapOpen(true)}>
               <span className="pin" />
               맵보기
             </button>
             <div className="locs">
-              <h3>출현 장소 · 시간대</h3>
+              <h3>출현 장소</h3>
               {locations.length === 0 && <p className="empty">출현 장소 데이터가 없습니다.</p>}
               {locations.map((place) => (
                 <div key={place.id} className="loc">
                   {place.name}
-                  <span className="chips">
-                    <span className="chip">시간대 대기</span>
-                  </span>
                 </div>
               ))}
             </div>
@@ -318,22 +328,16 @@ function PokemonDetailView({
               <LeaderRow tag="좋음" cls="good" leaders={goodLeaders} />
               <div className="lsep" />
               <LeaderRow tag="나쁨" cls="bad" leaders={badLeaders} />
+              {/* 평가 기준은 추천 API가 주는 문장(evaluation_basis)을 그대로 보여 줍니다 (#45 능력치 반영 이후 기준이 바뀜) */}
               <p className="lnote">
-                보통 {normalCount}명 · 점수는 상대 파티 전체와의 타입 상성 기준(0~100)이며, 기술·레벨은 반영하지 않습니다.
+                보통 {normalCount}명 · 점수(0~100)는 {rated[0]?.rec.evaluation_basis ?? "상대 파티 전체와의 상성 기준입니다."}
               </p>
                 </>
               )}
             </div>
           </section>
 
-          <section className="panel moves" style={{ flex: 1 }}>
-            <div className="ph">레벨별 추천 기술</div>
-            <div className="pb">
-              <p className="empty" style={{ gridColumn: "1 / -1" }}>
-                기술 데이터 연결 대기
-              </p>
-            </div>
-          </section>
+          <RecommendedMovesPanel pokemon={pokemon} leaders={leaders} />
 
           <section className="panel desc">
             <p>
