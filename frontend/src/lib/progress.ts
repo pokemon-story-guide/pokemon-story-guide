@@ -65,15 +65,23 @@ async function request(method: "GET" | "PATCH", body?: Partial<Progress>): Promi
 }
 
 let loading: Promise<void> | null = null;
+/**
+ * 불러오기를 마치기 전에 로고로 버전을 바꿨는지.
+ * 진행 상태를 아직 안 불러온 화면(트레이너 첫 화면·맵 등)에서 로고를 누르면 그때 불러오기가 시작되는데,
+ * 서버 응답에 담긴 "누르기 전 버전"으로 방금 바꾼 버전을 되돌리지 않기 위해 씁니다.
+ */
+let versionChangedLocally = false;
 /** 처음 쓸 때 한 번 서버에서 불러옵니다. */
 function load(): Promise<void> {
   if (loading) return loading;
   loading = request("GET").then(
     (server) => {
-      // 서버에 버전이 없으면 지금 버전(기본 블랙)을 서버에도 저장합니다.
-      if (server.version) setVersion(server.version, { silent: true });
-      else void save({ version: getVersion() });
-      set({ progress: { ...server, version: server.version ?? getVersion() }, mode: "server" });
+      // 서버에 버전이 없거나 불러오는 사이에 로고로 바꿨으면 지금 버전을 쓰고 서버에도 저장합니다.
+      const keepLocal = versionChangedLocally || !server.version;
+      const version = keepLocal || !server.version ? getVersion() : server.version;
+      if (!keepLocal) setVersion(version, { silent: true });
+      if (version !== server.version) void save({ version });
+      set({ progress: { ...server, version }, mode: "server" });
     },
     () => set({ progress: { ...state.progress, version: getVersion() }, mode: "local" }),
   );
@@ -97,6 +105,7 @@ export function updateProgress(patch: Partial<Progress>): Promise<void> {
 
 // 로고로 버전을 바꾸면 서버에도 저장합니다 (아직 불러오기 전이면 불러온 뒤에).
 subscribeVersion((v) => {
+  versionChangedLocally = true;
   void load().then(() => {
     if (state.progress.version !== v) void save({ version: v });
   });
