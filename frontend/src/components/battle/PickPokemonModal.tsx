@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useApi, type PokemonCard, type TrainerDetail, type TrainerRecommendations } from "../../api/client";
 import { preloadBgm, sceneForCategory, startBgm } from "../../battle/bgm";
+import { playTime, useCurrentSave, useGameVersion, VERSION_LABEL } from "../../lib/gameSave";
 import { bwSpriteUrl, matchesQuery } from "../../lib/pokemon";
 import { playSound, SOUND_CHOOSE } from "../../sound";
 
@@ -35,8 +36,9 @@ export const preloadBattlePage = () => import("../../pages/battle/BattlePage");
  * 대결하기 → 데려갈 포켓몬 고르기.
  * - 추천 탭: 트레이너별 추천 목록 API(#30, 전설·환상 제외)의 상위 포켓몬. 처음에 3마리를 골라 둡니다.
  * - 검색: 포켓몬 목록 API에서 이름·초성으로 찾아 추가합니다.
- * - 내 포켓몬 탭: 실제 보유 포켓몬 API(Redis)가 생기면 연결합니다 (지금은 준비 중).
- * - 레벨은 상대 파티 화면의 추천 레벨(에이스 + 3)로 맞춥니다.
+ * - 내 포켓몬 탭: 불러온 세이브 파일(묵데이터, lib/gameSave.ts)의 파티. 처음에는 이 파티를 세이브 레벨 그대로 골라 둡니다.
+ *   (실제 세이브 파일·보유 포켓몬 API가 생기면 이 자리만 바꿉니다)
+ * - 추천·검색으로 더 고른 포켓몬은 상대 파티 화면의 추천 레벨(에이스 + 3)로 맞춥니다.
  * 배틀 시작을 누르면 그 자리에서 효과음과 배틀 BGM을 바로 시작하고 전투 화면으로 갑니다.
  */
 export function PickPokemonModal({ trainer, level, onClose }: { trainer: TrainerDetail; level: number; onClose: () => void }) {
@@ -44,7 +46,9 @@ export function PickPokemonModal({ trainer, level, onClose }: { trainer: Trainer
   const scene = sceneForCategory(trainer.category);
   const recs = useApi<TrainerRecommendations>(`/recommendations/trainers/${encodeURIComponent(trainer.id)}?limit=${REC_LIMIT}`);
   const list = useApi<PokemonCard[]>("/pokemon");
-  const [tab, setTab] = useState<"rec" | "mine">("rec");
+  const save = useCurrentSave();
+  const version = useGameVersion();
+  const [tab, setTab] = useState<"rec" | "mine">(save ? "mine" : "rec");
   const [query, setQuery] = useState("");
   const [team, setTeam] = useState<PickedPokemon[] | null>(null);
 
@@ -54,12 +58,16 @@ export function PickPokemonModal({ trainer, level, onClose }: { trainer: Trainer
     preloadBgm("victory");
   }, [scene]);
 
-  // 추천을 받으면 상위 3마리를 미리 골라 둡니다 (한 번만).
+  const nameOf = (pid: number) => (list.status === "ok" ? list.data.find((p) => p.id === pid)?.name ?? "" : "");
+  // 처음 골라 둘 포켓몬 (한 번만): 세이브가 있으면 내 파티, 없으면 추천 상위 3마리
   useEffect(() => {
-    if (team === null && recs.status === "ok") {
+    if (team !== null) return;
+    if (save && list.status === "ok") {
+      setTeam(save.party.map((p) => ({ pid: p.pid, name: list.data.find((x) => x.id === p.pid)?.name ?? "", level: p.level })));
+    } else if (!save && recs.status === "ok") {
       setTeam(recs.data.items.slice(0, DEFAULT_PICK).map((p) => ({ pid: p.pokemon_id, name: p.name, level })));
     }
-  }, [recs.status, recs.data, team, level]);
+  }, [save, list.status, list.data, recs.status, recs.data, team, level]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -71,13 +79,14 @@ export function PickPokemonModal({ trainer, level, onClose }: { trainer: Trainer
 
   const picked = team ?? [];
   const has = (pid: number) => picked.some((p) => p.pid === pid);
-  const toggle = (pid: number, name: string) => {
+  /** lv를 주지 않으면 추천 레벨로 넣습니다 (내 포켓몬은 세이브 레벨). */
+  const toggle = (pid: number, name: string, lv: number = level) => {
     playSound(SOUND_CHOOSE, PICK_VOLUME);
     setTeam((cur) => {
       const now = cur ?? [];
       if (now.some((p) => p.pid === pid)) return now.filter((p) => p.pid !== pid);
       if (now.length >= MAX_TEAM) return now;
-      return [...now, { pid, name, level }];
+      return [...now, { pid, name, level: lv }];
     });
   };
 
@@ -98,7 +107,7 @@ export function PickPokemonModal({ trainer, level, onClose }: { trainer: Trainer
     <div className="bt-modal-bg" onClick={onClose}>
       <section className="panel bt-modal" role="dialog" aria-label={`${trainer.name}에게 데려갈 포켓몬`} onClick={(e) => e.stopPropagation()}>
         <div className="ph">
-          {trainer.name}에게 데려갈 포켓몬<span className="sub">최대 {MAX_TEAM}마리 · 레벨은 추천 레벨 Lv.{level}</span>
+          {trainer.name}에게 데려갈 포켓몬<span className="sub">최대 {MAX_TEAM}마리 · 내 포켓몬은 세이브 레벨, 추천·검색은 추천 레벨 Lv.{level}</span>
         </div>
         <div className="pb">
           <div className="bt-slots">
@@ -106,7 +115,7 @@ export function PickPokemonModal({ trainer, level, onClose }: { trainer: Trainer
               const p = picked[i];
               if (!p) return <div key={`e${i}`} className="bt-slot empty">+ 비어 있음</div>;
               return (
-                <button key={p.pid} type="button" className="bt-slot" onClick={() => toggle(p.pid, p.name)} title="눌러서 빼기">
+                <button key={p.pid} type="button" className="bt-slot" onClick={() => toggle(p.pid, p.name, p.level)} title="눌러서 빼기">
                   <span className="x">✕</span>
                   <img src={bwSpriteUrl(p.pid)} alt="" />
                   <span>{p.name}</span>
@@ -129,11 +138,25 @@ export function PickPokemonModal({ trainer, level, onClose }: { trainer: Trainer
           </div>
 
           {tab === "mine" ? (
-            <div className="bt-wait">
-              내가 가진 포켓몬으로 대결하는 기능은 준비 중입니다.
-              <br />
-              보유 포켓몬 API(Redis)가 생기면 이 칸에 연결됩니다.
-            </div>
+            !save ? (
+              <div className="bt-wait">불러온 세이브 파일이 없습니다. 관장을 고르면 그 시점의 세이브를 불러옵니다.</div>
+            ) : (
+              <div className="bt-mine">
+                <p className="bt-save-line">
+                  세이브: 포켓몬스터 {VERSION_LABEL[version]} · {save.location} · 배지 {save.badges}개 · 플레이 {playTime(save.play_minutes)} · 파티 {save.party.length}마리
+                </p>
+                <div className="bt-cands">
+                  {save.party.map((p) => (
+                    <button key={p.pid} type="button" className={has(p.pid) ? "bt-cand on" : "bt-cand"} onClick={() => toggle(p.pid, nameOf(p.pid), p.level)}>
+                      {has(p.pid) && <span className="check">✓</span>}
+                      <img src={bwSpriteUrl(p.pid)} alt="" />
+                      <span>{nameOf(p.pid)}</span>
+                      <span className="score mine">Lv.{p.level}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )
           ) : query.trim() ? (
             <div className="bt-cands">
               {found.length === 0 && <p className="empty" style={{ gridColumn: "1 / -1" }}>찾는 포켓몬이 없습니다.</p>}

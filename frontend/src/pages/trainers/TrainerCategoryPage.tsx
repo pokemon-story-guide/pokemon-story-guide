@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { useApi, useApiAll, type TrainerDetail, type TrainerSummary } from "../../api/client";
 import { bwAnimatedUrl } from "../../lib/pokemon";
 import { DesignFrame, DesignTopbar } from "../../components/DesignFrame";
-import { CHAMPION_ID, forVersion, TRAINER_IMAGE_BASE } from "../../config/trainerGroups";
+import { CHAMPION_ID, forVersion, TRAINER_IMAGE_BASE, type GameVersion } from "../../config/trainerGroups";
+import { useGameVersion } from "../../lib/gameSave";
 import emblemPng from "../../data/plasma/plasma-emblem.png";
 import emblemGif from "../../data/plasma/plasma-emblem.gif";
 
@@ -20,7 +21,7 @@ import emblemGif from "../../data/plasma/plasma-emblem.gif";
  */
 
 /** 체육관 순서대로 카드에 세울 관장 (1번은 세 쌍둥이 중 덴트, 8번은 고른 버전의 관장) */
-const GYM_FACES: readonly string[] = ["cilan", "lenora", "burgh", "elesa", "clay", "skyla", "brycen", forVersion(["drayden", "iris"])[0]];
+const gymFaces = (version: GameVersion): string[] => ["cilan", "lenora", "burgh", "elesa", "clay", "skyla", "brycen", forVersion(["drayden", "iris"], version)[0]];
 
 const ELITE_FACES: readonly string[] = ["shauntal", "grimsley", "caitlin", "marshal"];
 
@@ -54,7 +55,7 @@ function Sprite({ id, size, className = "" }: { id: string; size: number; classN
 }
 
 function GymArt() {
-  const faces = GYM_FACES;
+  const faces = gymFaces(useGameVersion());
   return (
     <div className="cat-art gym-art">
       {/* 몬스터볼: 마우스를 올리고 있는 동안 잡을 때처럼 흔들림 */}

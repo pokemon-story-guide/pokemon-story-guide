@@ -1555,6 +1555,25 @@
   top: calc(var(--band-h) / 2 + 8px);
 }
 
+/* 띠만 보여 주는 연출 (모의 전투 대결하기): 화면을 반쯤 어둡게 하고 띠가 오른쪽에서 밀려 들어옵니다 */
+.elite-intro--band {
+  background: rgba(0, 0, 0, 0.55);
+  animation: elite-intro-dim 1900ms ease forwards;
+}
+.elite-intro--band .elite-intro__stage.is-band .elite-intro__band {
+  animation: elite-intro-band-slide 420ms cubic-bezier(.2, .9, .3, 1.15);
+}
+@keyframes elite-intro-dim {
+  0% { background: rgba(0, 0, 0, 0); }
+  8%, 88% { background: rgba(0, 0, 0, 0.55); }
+  100% { background: rgba(0, 0, 0, 0); }
+}
+@keyframes elite-intro-band-slide {
+  0% { opacity: 1; transform: translateX(100%); filter: brightness(2.4); }
+  60% { transform: translateX(-2%); filter: brightness(1.4); }
+  100% { opacity: 1; transform: translateX(0); filter: brightness(1); }
+}
+
 @keyframes elite-intro-strike {
   from { opacity: 1; filter: brightness(3.5); }
   to { opacity: 1; filter: brightness(1); }
@@ -1579,4 +1598,8 @@
   .elite-intro__stage.is-band .elite-intro__name {
     animation: none;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elite-intro--band .elite-intro__stage.is-band .elite-intro__band { animation: none; }
 }

@@ -4,6 +4,7 @@ import { useApi, useApiAll, type RecommendedMoves, type TrainerDetail } from "..
 import { startBgm, stopBgm, sceneForCategory } from "../../battle/bgm";
 import { flashHit, playMoveEffect } from "../../battle/effects";
 import { recall, sendOut, trainerExit } from "../../battle/sendout";
+import { playHit, preloadSfx } from "../../battle/sfx";
 import { BattleEngine, type BattleUnit, type Choice, type MonView, type SideView } from "../../battle/engine";
 import { josa, type BattleEvent, type Side } from "../../battle/events";
 import { HpBox, hpColor } from "../../components/battle/HpBox";
@@ -24,6 +25,12 @@ const backAnimatedUrl = (id: number) =>
 const TEXT_MS = 820;
 
 const sleep = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+
+/**
+ * 연출이 끝나기를 기다리되 ms가 지나면 그냥 넘어갑니다.
+ * 애니메이션이 끝났다는 신호가 오지 않는 드문 경우에도 전투가 멈추지 않게 합니다 (서버 점검 22판 중 1번 멈춤 대비).
+ */
+const within = <T,>(promise: Promise<T>, ms: number): Promise<T | undefined> => Promise.race([promise, sleep(ms).then(() => undefined)]);
 
 /** 지금 붙어 있는 전투 화면 수 (화면을 떠날 때 BGM을 멈추는 데 씀) */
 let mountedBattles = 0;
@@ -62,6 +69,7 @@ export function BattlePage() {
   // (개발 모드 StrictMode는 화면을 한 번 뗐다 다시 붙이므로, 다음 틱에도 전투 화면이 없을 때만 멈춥니다)
   useEffect(() => {
     mountedBattles += 1;
+    preloadSfx();
     return () => {
       mountedBattles -= 1;
       window.setTimeout(() => {
@@ -146,7 +154,7 @@ function BattleView({ trainer, mine, foes, backTo }: { trainer: TrainerDetail; m
           setShown((s) => ({ ...s, log: [...s.log, { text: `— ${ev.n}턴 —`, turn: true }] }));
         } else if (ev.type === "recall") {
           const img = sprite[ev.side].current;
-          const done = stage.current && img ? await recall(stage.current, img, ev.side) : undefined;
+          const done = stage.current && img ? await within(recall(stage.current, img, ev.side), 3000) : undefined;
           setShown((s) => ({ ...s, hidden: { ...s.hidden, [ev.side]: true } }));
           await sleep(40);
           done?.();
@@ -155,7 +163,7 @@ function BattleView({ trainer, mine, foes, backTo }: { trainer: TrainerDetail; m
           // 상대의 첫 내보내기: 서 있던 트레이너가 먼저 옆으로 빠집니다.
           if (ev.side === "e" && trainerImg.current) {
             setShown((s) => ({ ...s, lineup: { ...s.lineup, e: false } }));
-            await trainerExit(trainerImg.current);
+            await within(trainerExit(trainerImg.current), 1500);
             setShown((s) => ({ ...s, trainer: false }));
           }
           setShown((s) => ({
@@ -167,7 +175,7 @@ function BattleView({ trainer, mine, foes, backTo }: { trainer: TrainerDetail; m
           await sleep(40); // 새 포켓몬 그림이 붙을 때까지
           const img = sprite[ev.side].current;
           const padEl = pad[ev.side].current;
-          const done = alive() && stage.current && img && padEl ? await sendOut(stage.current, img, padEl, ev.side) : undefined;
+          const done = alive() && stage.current && img && padEl ? await within(sendOut(stage.current, img, padEl, ev.side), 3500) : undefined;
           setShown((s) => ({ ...s, hidden: { ...s.hidden, [ev.side]: false } }));
           await sleep(40);
           done?.();
@@ -175,10 +183,11 @@ function BattleView({ trainer, mine, foes, backTo }: { trainer: TrainerDetail; m
         } else if (ev.type === "move") {
           const atk = sprite[ev.side].current;
           const def = sprite[ev.side === "p" ? "e" : "p"].current;
-          if (stage.current && atk && def) await playMoveEffect(stage.current, atk, def, ev.moveType, ev.category, ev.selfTarget);
+          if (stage.current && atk && def) await within(playMoveEffect(stage.current, atk, def, ev.moveType, ev.category, ev.selfTarget), 4000);
         } else if (ev.type === "hp") {
           const target = sprite[ev.side].current;
           if (ev.damage && target) void flashHit(target);
+          if (ev.hit) playHit(ev.hit);
           setShown((s) => ({ ...s, hp: { ...s.hp, [ev.side + ev.idx]: ev.hp } }));
           await sleep(620);
         } else if (ev.type === "faint") {

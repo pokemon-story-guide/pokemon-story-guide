@@ -1,0 +1,294 @@
+[
+  {
+    "id": "n-1",
+    "stage": 0,
+    "location_id": 55,
+    "location": "넝쿨마을",
+    "badges": 0,
+    "play_minutes": 25,
+    "party": [
+      {
+        "pid": 4,
+        "level": 7
+      },
+      {
+        "pid": 12,
+        "level": 5
+      },
+      {
+        "pid": 10,
+        "level": 5
+      },
+      {
+        "pid": 37,
+        "level": 6
+      }
+    ]
+  },
+  {
+    "id": "gym-1",
+    "stage": 0,
+    "location_id": 46,
+    "location": "성신시티",
+    "badges": 0,
+    "play_minutes": 95,
+    "party": [
+      {
+        "pid": 4,
+        "level": 15
+      },
+      {
+        "pid": 21,
+        "level": 13
+      },
+      {
+        "pid": 12,
+        "level": 12
+      },
+      {
+        "pid": 10,
+        "level": 11
+      }
+    ]
+  },
+  {
+    "id": "gym-2",
+    "stage": 1,
+    "location_id": 47,
+    "location": "칠보시티",
+    "badges": 1,
+    "play_minutes": 190,
+    "party": [
+      {
+        "pid": 5,
+        "level": 21
+      },
+      {
+        "pid": 13,
+        "level": 19
+      },
+      {
+        "pid": 21,
+        "level": 18
+      },
+      {
+        "pid": 30,
+        "level": 18
+      }
+    ]
+  },
+  {
+    "id": "gym-3",
+    "stage": 2,
+    "location_id": 48,
+    "location": "구름시티",
+    "badges": 2,
+    "play_minutes": 270,
+    "party": [
+      {
+        "pid": 5,
+        "level": 25
+      },
+      {
+        "pid": 22,
+        "level": 23
+      },
+      {
+        "pid": 13,
+        "level": 23
+      },
+      {
+        "pid": 26,
+        "level": 22
+      }
+    ]
+  },
+  {
+    "id": "gym-4",
+    "stage": 3,
+    "location_id": 49,
+    "location": "뇌문시티",
+    "badges": 3,
+    "play_minutes": 360,
+    "party": [
+      {
+        "pid": 5,
+        "level": 29
+      },
+      {
+        "pid": 58,
+        "level": 29
+      },
+      {
+        "pid": 13,
+        "level": 27
+      },
+      {
+        "pid": 26,
+        "level": 27
+      }
+    ]
+  },
+  {
+    "id": "gym-5",
+    "stage": 4,
+    "location_id": 50,
+    "location": "물풍경시티",
+    "badges": 4,
+    "play_minutes": 450,
+    "party": [
+      {
+        "pid": 5,
+        "level": 33
+      },
+      {
+        "pid": 58,
+        "level": 32
+      },
+      {
+        "pid": 26,
+        "level": 31
+      },
+      {
+        "pid": 22,
+        "level": 30
+      }
+    ]
+  },
+  {
+    "id": "gym-6",
+    "stage": 5,
+    "location_id": 51,
+    "location": "궐수시티",
+    "badges": 5,
+    "play_minutes": 540,
+    "party": [
+      {
+        "pid": 5,
+        "level": 35
+      },
+      {
+        "pid": 58,
+        "level": 34
+      },
+      {
+        "pid": 27,
+        "level": 33
+      },
+      {
+        "pid": 101,
+        "level": 33
+      },
+      {
+        "pid": 14,
+        "level": 33
+      },
+      {
+        "pid": 22,
+        "level": 32
+      }
+    ]
+  },
+  {
+    "id": "gym-7",
+    "stage": 6,
+    "location_id": 52,
+    "location": "설화시티",
+    "badges": 6,
+    "play_minutes": 640,
+    "party": [
+      {
+        "pid": 6,
+        "level": 39
+      },
+      {
+        "pid": 58,
+        "level": 38
+      },
+      {
+        "pid": 102,
+        "level": 37
+      },
+      {
+        "pid": 27,
+        "level": 36
+      },
+      {
+        "pid": 14,
+        "level": 36
+      },
+      {
+        "pid": 22,
+        "level": 36
+      }
+    ]
+  },
+  {
+    "id": "gym-8",
+    "stage": 7,
+    "location_id": 53,
+    "location": "쌍용시티",
+    "badges": 7,
+    "play_minutes": 740,
+    "party": [
+      {
+        "pid": 6,
+        "level": 43
+      },
+      {
+        "pid": 59,
+        "level": 42
+      },
+      {
+        "pid": 102,
+        "level": 41
+      },
+      {
+        "pid": 89,
+        "level": 40
+      },
+      {
+        "pid": 27,
+        "level": 40
+      },
+      {
+        "pid": 22,
+        "level": 40
+      }
+    ]
+  },
+  {
+    "id": "league",
+    "stage": 8,
+    "location_id": 59,
+    "location": "하나리그",
+    "badges": 8,
+    "play_minutes": 860,
+    "party": [
+      {
+        "pid": 6,
+        "level": 50
+      },
+      {
+        "pid": 59,
+        "level": 49
+      },
+      {
+        "pid": 102,
+        "level": 48
+      },
+      {
+        "pid": 90,
+        "level": 48
+      },
+      {
+        "pid": 27,
+        "level": 47
+      },
+      {
+        "pid": 22,
+        "level": 47
+      }
+    ]
+  }
+]

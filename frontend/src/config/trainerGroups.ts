@@ -27,8 +27,9 @@ export const CHAMPION_ID = "alder";
 /** 플라스마단 게치스 ID. 나머지 플라스마단(N)은 API가 스토리 순서로 줍니다. */
 export const PLASMA_GHETSIS_ID = "ghetsis";
 
-/** 게임 버전 */
-export type GameVersion = "black" | "white";
+import { getVersion, type GameVersion } from "../lib/gameSave";
+
+export type { GameVersion };
 
 /**
  * 버전마다 다른 상대 (같은 자리, 다른 사람).
@@ -44,13 +45,10 @@ export const VERSION_ONLY: Readonly<Record<string, GameVersion>> = {
 };
 
 /**
- * 지금 고른 게임 버전. null이면 두 버전을 모두 보여 줍니다.
- * 스토리 진행(사용자 진행도)을 연결할 때 사용자가 고른 버전으로 바뀝니다.
+ * 버전에 맞는 트레이너만 남깁니다. 기본은 지금 고른 버전(기본 블랙, 로고를 누르면 화이트 — lib/gameSave.ts).
+ * version에 null을 주면 두 버전을 모두 남깁니다.
  */
-export const CURRENT_VERSION: GameVersion | null = null;
-
-/** 버전에 맞는 트레이너만 남깁니다. version이 null이면 그대로 둡니다. */
-export function forVersion(ids: readonly string[], version: GameVersion | null = CURRENT_VERSION): string[] {
+export function forVersion(ids: readonly string[], version: GameVersion | null = getVersion()): string[] {
   return ids.filter((id) => version === null || VERSION_ONLY[id] === undefined || VERSION_ONLY[id] === version);
 }
 

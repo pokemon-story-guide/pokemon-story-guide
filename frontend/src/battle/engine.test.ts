@@ -17,6 +17,30 @@ const MAGNEZONE = -32; // 자포코일 (462, 특성 자력: 강철 타입 교체
 const trainer = { name: "시험", category: "gym-leader" };
 const moved = (events: ReturnType<BattleEngine["act"]>, side: "p" | "e") => events.some((e) => e.type === "move" && e.side === side);
 
+describe("기술에 맞는 소리 (hp 이벤트의 hit)", () => {
+  const EMBER = { id: 52, name: "불꽃세례" };
+  const hitOn = (foePid: number) => {
+    const engine = new BattleEngine([unit(TEPIG, "뚜꾸리", 30, [EMBER])], [unit(foePid, "상대", 30, [SPLASH])], trainer);
+    engine.start();
+    const events = engine.act({ kind: "move", index: 0 });
+    // 기술 데미지는 첫 번째 hp 이벤트입니다 (불꽃세례는 10%로 화상이 붙어 턴 끝에 화상 데미지가 더 나올 수 있음)
+    const first = events.find((e) => e.type === "hp" && e.side === "e");
+    return [first?.type === "hp" ? first.hit : undefined];
+  };
+  it("풀 타입에 불꽃 기술 → 효과가 굉장함 소리", () => expect(hitOn(1)).toEqual(["super"])); // 주리비얀
+  it("물 타입에 불꽃 기술 → 효과가 별로 소리", () => expect(hitOn(7)).toEqual(["weak"])); // 수댕이
+  it("노말 타입에 불꽃 기술 → 보통 소리", () => expect(hitOn(10)).toEqual(["normal"])); // 보르쥐
+  it("독처럼 기술이 아닌 데미지에는 맞는 소리를 내지 않는다", () => {
+    const TOXIC = { id: 92, name: "맹독" };
+    const engine = new BattleEngine([unit(AUDINO, "다부니", 50, [TOXIC])], [unit(AUDINO, "다부니", 50, [SPLASH])], trainer);
+    engine.start();
+    const events = [...engine.act({ kind: "move", index: 0 }), ...engine.act({ kind: "move", index: 0 })];
+    const poison = events.filter((e) => e.type === "hp" && e.side === "e" && e.damage);
+    expect(poison.length).toBeGreaterThan(0);
+    expect(poison.every((e) => e.type === "hp" && e.hit === undefined)).toBe(true);
+  });
+});
+
 describe("기술 선택은 엔진 요청 기준", () => {
   it("PP를 모두 쓰면 발버둥 한 칸이 나오고, 골라서 전투가 이어진다", () => {
     const engine = new BattleEngine([unit(AUDINO, "다부니", 100, [SPLASH])], [unit(AUDINO, "다부니", 100, [SPLASH])], trainer);

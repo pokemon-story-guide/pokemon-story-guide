@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { StatusView } from "../components/StatusView";
-import { forVersion, PLASMA_GHETSIS_ID } from "../config/trainerGroups";
+import { forVersion, PLASMA_GHETSIS_ID, type GameVersion } from "../config/trainerGroups";
+import { useGameVersion } from "../lib/gameSave";
 import { byId, useApi, type TrainerSummary } from "./client";
 
 /**
@@ -22,8 +23,8 @@ export interface TrainerGroups {
   nStory: TrainerSummary[];
 }
 
-export function groupTrainers(list: readonly TrainerSummary[]): TrainerGroups {
-  const visible = new Set(forVersion(list.map((t) => t.id)));
+export function groupTrainers(list: readonly TrainerSummary[], version: GameVersion): TrainerGroups {
+  const visible = new Set(forVersion(list.map((t) => t.id), version));
   const shown = list.filter((t) => visible.has(t.id));
   return {
     byId: byId(list),
@@ -35,10 +36,11 @@ export function groupTrainers(list: readonly TrainerSummary[]): TrainerGroups {
   };
 }
 
-/** 트레이너 목록을 불러옵니다 (여러 화면이 함께 써도 한 번만 요청). */
+/** 트레이너 목록을 불러옵니다 (여러 화면이 함께 써도 한 번만 요청). 버전을 바꾸면 바로 다시 묶습니다. */
 export function useTrainers() {
   const state = useApi<TrainerSummary[]>("/trainers");
-  return { ...state, groups: state.status === "ok" ? groupTrainers(state.data) : undefined };
+  const version = useGameVersion();
+  return { ...state, groups: state.status === "ok" ? groupTrainers(state.data, version) : undefined };
 }
 
 /**

@@ -10,7 +10,8 @@ export type BattleEvent =
   /** 나와 있던 포켓몬을 볼로 돌려보냄 (교체·날려버리기 전) */
   | { type: "recall"; side: Side }
   | { type: "move"; side: Side; moveType: string; category: MoveCategory; selfTarget: boolean }
-  | { type: "hp"; side: Side; idx: number; hp: number; max: number; damage: boolean }
+  /** hit: 기술에 맞아 줄었을 때만 효과(보통·굉장함·별로). 독·반동 같은 데미지는 없음 */
+  | { type: "hp"; side: Side; idx: number; hp: number; max: number; damage: boolean; hit?: "normal" | "super" | "weak" }
   | { type: "faint"; side: Side; idx: number }
   | { type: "status"; side: Side; idx: number; status: string }
   | { type: "turn"; n: number }
