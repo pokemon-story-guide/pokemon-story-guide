@@ -9,8 +9,8 @@ from fastapi.testclient import TestClient
 from api.main import app
 from api.services import progress_service
 
-DEFAULT = {"version": None, "gym_unlocked": 1, "champion_unlocked": False, "n_story_cleared": 0}
-VALID = {"version": "black", "gym_unlocked": 4, "champion_unlocked": False, "n_story_cleared": 2}
+DEFAULT = {"version": None, "gym_unlocked": 1, "champion_unlocked": False, "n_story_cleared": 0, "party": []}
+VALID = {"version": "black", "gym_unlocked": 4, "champion_unlocked": False, "n_story_cleared": 2, "party": []}
 
 
 class FakeRedis:
@@ -186,6 +186,44 @@ class ProgressApiTest(unittest.TestCase):
         response = self.client.patch("/api/progress", json={"gym_unlocked": 5})
         self.assertEqual(response.status_code, 503)
         self.assertIn("기록 저장소", response.json()["detail"])
+
+    def test_patch_party_keeps_other_fields(self):
+        self.client.put("/api/progress", json=VALID)
+        party = [{"pokemon_id": 4, "level": 15}, {"pokemon_id": 12, "level": 14}]
+        response = self.client.patch("/api/progress", json={"party": party})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {**VALID, "party": party})
+        self.assertEqual(self.client.get("/api/progress").json(), {**VALID, "party": party})
+
+    def test_old_record_without_party_returns_empty_party(self):
+        progress_id = uuid.uuid4().hex
+        old_record = {"version": "white", "gym_unlocked": 3, "champion_unlocked": False, "n_story_cleared": 1}
+        self.redis.data[f"progress:{progress_id}"] = json.dumps(old_record)
+        response = self.client.get("/api/progress", headers=self._cookie_header(progress_id))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {**old_record, "party": []})
+
+    def test_invalid_party_returns_422_without_saving(self):
+        member = {"pokemon_id": 4, "level": 15}
+        cases = [
+            [{"pokemon_id": 999, "level": 15}],
+            [{"pokemon_id": 4, "level": 0}],
+            [{"pokemon_id": 4, "level": 101}],
+            [member] * 7,
+            [{**member, "nickname": "a"}],
+        ]
+        for party in cases:
+            with self.subTest(party=party):
+                response = self.client.patch("/api/progress", json={"party": party})
+                self.assertEqual(response.status_code, 422)
+        self.assertEqual(self.redis.data, {})
+
+    def test_put_with_party_saves_party(self):
+        party = [{"pokemon_id": 4, "level": 15}] * 6
+        response = self.client.put("/api/progress", json={**VALID, "party": party})
+        self.assertEqual(response.status_code, 200)
+        key = f"progress:{self.client.cookies['progress_id']}"
+        self.assertEqual(json.loads(self.redis.data[key])["party"], party)
 
 if __name__ == "__main__":
     unittest.main()

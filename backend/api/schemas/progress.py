@@ -1,9 +1,34 @@
+from functools import lru_cache
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from api.services import pokemon_service
+
 # 사용자가 고를 수 있는 게임 버전입니다.
 GameVersion = Literal["black", "white"]
+
+
+@lru_cache(maxsize=1)
+def _known_pokemon_ids() -> frozenset[int]:
+    """데이터에 있는 포켓몬 ID 목록입니다. 처음 한 번만 읽고 기억해 둡니다."""
+    return frozenset(row["id"] for row in pokemon_service.search_pokemon())
+
+
+class PartyMember(BaseModel):
+    """파티에 넣은 포켓몬 한 마리입니다. 이름·타입은 포켓몬 API에서 받습니다."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    pokemon_id: int = Field(description="하나도감 기준 포켓몬 ID.", examples=[4])
+    level: int = Field(ge=1, le=100, description="레벨(1~100).", examples=[15])
+
+    @field_validator("pokemon_id")
+    @classmethod
+    def _known_pokemon(cls, value):
+        if value not in _known_pokemon_ids():
+            raise ValueError("데이터에 없는 포켓몬 ID입니다.")
+        return value
 
 
 class Progress(BaseModel):
@@ -36,6 +61,12 @@ class Progress(BaseModel):
         description="깬 N 스토리 수(0~6). 버전을 고르면 N 스토리는 5개입니다.",
         examples=[2],
     )
+    party: list[PartyMember] = Field(
+        default_factory=list,
+        max_length=6,
+        description="내 포켓몬 파티(최대 6마리). 처음에는 비어 있습니다.",
+        examples=[[{"pokemon_id": 4, "level": 15}]],
+    )
 
 
 class ProgressUpdate(BaseModel):
@@ -51,8 +82,14 @@ class ProgressUpdate(BaseModel):
     gym_unlocked: int | None = Field(default=None, ge=1, le=8, description="열린 체육관 수(1~8).", examples=[5])
     champion_unlocked: bool | None = Field(default=None, description="챔피언이 열렸는지 여부.", examples=[True])
     n_story_cleared: int | None = Field(default=None, ge=0, le=6, description="깬 N 스토리 수(0~6).", examples=[3])
+    party: list[PartyMember] | None = Field(
+        default=None,
+        max_length=6,
+        description="내 포켓몬 파티(최대 6마리). 보내면 파티 전체를 이 목록으로 바꿉니다.",
+        examples=[[{"pokemon_id": 4, "level": 15}]],
+    )
 
-    @field_validator("gym_unlocked", "champion_unlocked", "n_story_cleared")
+    @field_validator("gym_unlocked", "champion_unlocked", "n_story_cleared", "party")
     @classmethod
     def _reject_null(cls, value):
         # 바꾸지 않을 값은 null 대신 빼고 보내야 합니다.
