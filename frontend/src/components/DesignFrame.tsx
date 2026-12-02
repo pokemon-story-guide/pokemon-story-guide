@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import "../styles/design.css";
+import "../styles/game-theme.css";
 import logoUrl from "../data/ui/logo.png";
 
 /** 목업 캔버스 크기 (1440×810). 창 크기에 맞춰 같은 비율로 줄입니다. */

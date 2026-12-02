@@ -286,8 +286,8 @@ function BattleView({ trainer, mine, foes, backTo }: { trainer: TrainerDetail; m
                 alt={me.name}
               />
             )}
-            {foe && shown.active.e >= 0 && !shown.hidden.e && <HpBox side="e" mon={foe} hp={hpOf("e")} team={view.e.team.length} fainted={shown.fainted.e} />}
-            {me && shown.active.p >= 0 && !shown.hidden.p && <HpBox side="p" mon={me} hp={hpOf("p")} team={view.p.team.length} fainted={shown.fainted.p} />}
+            {foe && shown.active.e >= 0 && !shown.hidden.e && <HpBox side="e" mon={foe} hp={hpOf("e")} />}
+            {me && shown.active.p >= 0 && !shown.hidden.p && <HpBox side="p" mon={me} hp={hpOf("p")} />}
             {intro && (
               <div className="bt-intro" aria-hidden="true">
                 <i />

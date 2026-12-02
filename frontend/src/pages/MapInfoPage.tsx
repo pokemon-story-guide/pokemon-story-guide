@@ -47,12 +47,19 @@ function badgeOf(placeName: string): number | undefined {
   return index < 0 ? undefined : index + 1;
 }
 
-/** 사람 칸 한 줄 (관장, 사천왕, 챔피언 공통) */
+/** 사람 칸 한 줄 (관장, 사천왕, 챔피언 공통). 사진을 못 받으면 다른 화면처럼 이름 첫 글자를 보여 줍니다. */
 function PersonRow({ t }: { t: TrainerSummary }) {
+  const [failed, setFailed] = useState(false);
   return (
     <div className="lrow leader">
       <span className="face">
-        <img src={trainerImageSrc(t.id, PORTRAIT_FORMAT)} alt="" />
+        {failed ? (
+          <span className="dsg-face-fallback" role="img" aria-label={t.name}>
+            {t.name.charAt(0)}
+          </span>
+        ) : (
+          <img src={trainerImageSrc(t.id, PORTRAIT_FORMAT)} alt="" onError={() => setFailed(true)} />
+        )}
       </span>
       <span className="nm">{t.name}</span>
       {t.type && <span className={`type ${t.type}`}>{typeLabel(t.type)}</span>}
