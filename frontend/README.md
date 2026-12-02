@@ -26,7 +26,6 @@ src/api/                  백엔드 API 연결 (응답 타입, useApi, 트레이
 src/components/           공통 컴포넌트 (DesignFrame, LeaderFlags, EliteIntro, UnlockTrack, StatusView, MenuList)
 src/pages/                화면 단위 파일 (trainers/ 아래는 트레이너 정보 화면, battle/ 아래는 모의 전투 화면)
 src/battle/               모의 전투 로직 (engine: 전투 엔진 @pkmn/sim 연결, events: 화면 이벤트, effects: 기술 이펙트, sendout: 몬스터볼 내보내기·돌려보내기, bgm: 배틀 BGM(음악 파일), sfx: 맞는 소리·대결 시작 소리)
-src/mainBgm.ts            모든 화면의 메인 BGM (첫 입력 때 시작, 대결 중에는 멈췄다가 끝나면 이어서)
 src/lib/gameSave.ts       게임 버전(블랙·화이트, 위쪽 바의 PokéNav 로고를 누르면 전환)과 세이브 묵데이터(관장을 누르면 그 시점의 세이브)
 src/lib/progress.ts       스토리 진행 상태(열린 체육관·챔피언 해금·깬 N 스토리·버전), 진행 상태 API(/api/progress, Redis)에 저장
 src/lib/unlock.ts         자동 잠금 해제 (관장을 고르면 다음 관장, 사천왕 4명을 고르면 챔피언, 진행에 맞춰 N 스토리. 열리는 효과는 화면에 돌아왔을 때)
@@ -56,6 +55,6 @@ src/assets/               로고, 배경 등 이미지 (디자인 확정 후 추
 - 백엔드 응답 모양이 바뀌면 `src/api/client.ts`의 타입부터 맞춥니다. 프론트에 데이터 복사본을 두지 않습니다.
 - 서버에 없는 화면 전용 정보만 프론트에 둡니다: 지도 좌표(`src/data/map/`), 체육관 시티 이름·버전 전용 인물(`src/config/trainerGroups.ts`), 타입 상성표(`src/data/pokemon/type_chart.json`).
 - 스토리 진행 순서(`src/config/storyProgress.ts`)는 서버에 진행 순서 API가 없어 임시로 둡니다. 상대 파티 화면의 추천 포켓몬과 대결하기의 상대 추천 탭이 "그 상대 전에 잡을 수 있는 포켓몬"부터 보여 줄 때 씁니다. 서버에 생기면 지우고 API로 바꿉니다.
-  - 시작 포켓몬은 세이브 묵데이터와 같은 뚜꾸리로 봅니다: 1번째 관장은 콘, 꿈터 선물은 야나프, 다른 시작 포켓몬은 구할 수 없음.
+  - 시작 포켓몬은 세이브 묵데이터의 파티에서 읽습니다(뚜꾸리): 1번째 관장은 콘(관장 선택에서 콘·덴트·팟 중 누구를 눌러도 콘), 꿈터 선물은 야나프, 다른 시작 포켓몬은 구할 수 없음.
   - 장소보다 늦게 잡히는 포켓몬(파도타기·낚시로만, 파도타기로 가는 고레벨 풀숲, 선물)은 `src/data/story/encounter-stages.json`(PokeAPI 블랙·화이트 출현 데이터로 생성, `scripts/build_encounter_stages.py`)을 씁니다.
   - 버전 전용 포켓몬(고디탱·유니란·벌차이·수리둥보 계열)은 위쪽 바 로고로 고른 버전의 것만 구할 수 있다고 봅니다.

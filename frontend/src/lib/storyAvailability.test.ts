@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import encounterStages from "../data/story/encounter-stages.json";
 import saves from "../data/saves/mock-saves.json";
 import type { PokemonDetail, TrainerDetail } from "../api/client";
-import { FIRST_GYM_LEADER, PLAYER_STARTER_ID, POSTGAME_STAGE, STAGE_TRAINERS, STARTER_GIFT_ID, STORY_STAGES, SURF_STAGE } from "../config/storyProgress";
+import { FIRST_GYM_LEADER, firstGymLeaderFor, PLAYER_STARTER_ID, starterOf, POSTGAME_STAGE, STAGE_TRAINERS, STARTER_GIFT_ID, STORY_STAGES, SURF_STAGE } from "../config/storyProgress";
 import { makeStoryInfo, type StoryData } from "./storyAvailability";
 import { nStoryRequirement, openNStories } from "./unlock";
 
@@ -35,6 +35,16 @@ const data: StoryData = {
 
 describe("스토리 판단 (뚜꾸리를 고른 블랙)", () => {
   const forCress = makeStoryInfo(FIRST_GYM_LEADER, 17, "black", data);
+
+  it("세이브 파티의 시작 포켓몬으로 1번째 관장을 정함 (주리비얀 → 팟, 뚜꾸리 → 콘, 수댕이 → 덴트)", () => {
+    expect(starterOf([5, 17, 12])).toBe(4); // 차오꿀 → 뚜꾸리
+    expect(starterOf([3])).toBe(1);
+    expect(starterOf([9])).toBe(7);
+    expect(firstGymLeaderFor(1)).toBe("chili");
+    expect(firstGymLeaderFor(4)).toBe("cress");
+    expect(firstGymLeaderFor(7)).toBe("cilan");
+    expect(starterOf(saves[1].party.map((p) => p.pid))).toBe(4); // gym-1 세이브는 뚜꾸리
+  });
 
   it("1번째 관장은 뚜꾸리에 맞춰 콘", () => {
     expect(PLAYER_STARTER_ID).toBe(4);

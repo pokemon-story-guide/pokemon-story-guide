@@ -136,7 +136,7 @@ function TrainerDetailView({ trainer }: { trainer: TrainerDetail }) {
     img.src = trainerBustSrc(trainer.id);
     return img;
   });
-  // 대결하기로 배틀 BGM을 튼 채 이 화면을 떠나면(전투 화면으로 가는 경우는 제외) 배틀 BGM을 끄고 메인 BGM으로 돌아갑니다
+  // 대결하기로 배틀 BGM을 튼 채 이 화면을 떠나면(전투 화면으로 가는 경우는 제외) 배틀 BGM을 끕니다
   useEffect(() => () => stopBgmIfLeftBattle(), []);
   // 고르기 창에서 "배틀 시작"을 누르기 전까지 쓸 곡을 미리 받아 둡니다
   useEffect(() => preloadBgm(sceneForCategory(trainer.category)), [trainer.category]);
@@ -188,7 +188,7 @@ function TrainerDetailView({ trainer }: { trainer: TrainerDetail }) {
               onClick={() => {
                 playSound(SOUND_CHOOSE);
                 playEncounter();
-                // 실제 게임처럼 조우 연출과 함께 그 상대의 배틀 BGM을 시작합니다 (메인 BGM은 이때 꺼짐, battle/bgm.ts)
+                // 실제 게임처럼 조우 연출과 함께 그 상대의 배틀 BGM을 시작합니다 (battle/bgm.ts)
                 startBgm(sceneForCategory(trainer.category));
                 setBand(true);
               }}
@@ -309,7 +309,7 @@ function TrainerDetailView({ trainer }: { trainer: TrainerDetail }) {
           trainer={trainer}
           level={ace + 3}
           onClose={() => {
-            // 대결하지 않고 닫으면 배틀 BGM을 끄고 메인 BGM으로 돌아갑니다
+            // 대결하지 않고 닫으면 배틀 BGM을 끕니다
             stopBgm();
             setPicking(false);
           }}

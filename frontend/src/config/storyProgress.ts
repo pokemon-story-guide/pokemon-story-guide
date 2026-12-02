@@ -13,6 +13,7 @@
  * (frontend/scripts/build_encounter_stages.py로 PokeAPI 블랙/화이트 출현 데이터에서 생성).
  */
 import encounterStages from "../data/story/encounter-stages.json";
+import mockSaves from "../data/saves/mock-saves.json";
 
 export interface StoryStage {
   /** 이 단계 끝에 만나는 상대 (화면 안내 문구용) */
@@ -45,14 +46,20 @@ export const STORY_STAGES: StoryStage[] = [
 /** 위 단계에 없는 장소(11~16번도로, 보배마을, 물결만, 자이언트홀 등)는 엔딩 뒤로 봅니다. */
 export const POSTGAME_STAGE = STORY_STAGES.length;
 
-/**
- * 플레이어가 고른 시작 포켓몬: 뚜꾸리 (세이브 묵데이터 src/data/saves/mock-saves.json의 파티와 같음).
- * 시작 포켓몬은 셋 중 하나만 고를 수 있어서, 나머지 둘(과 그 진화형)은 스토리에서 구할 수 없습니다.
- */
-export const PLAYER_STARTER_ID = 4;
-
 /** 시작 포켓몬 셋 (주리비얀·뚜꾸리·수댕이) */
 export const STARTER_IDS: readonly number[] = [1, 4, 7];
+
+/** 파티에서 시작 포켓몬 계열을 찾아 그 시작 포켓몬(1·4·7)을 돌려줍니다 (주리비얀 1~3, 뚜꾸리 4~6, 수댕이 7~9). 없으면 null */
+export function starterOf(partyIds: readonly number[]): number | null {
+  const pid = partyIds.find((id) => id >= 1 && id <= 9);
+  return pid === undefined ? null : 1 + 3 * Math.floor((pid - 1) / 3);
+}
+
+/**
+ * 플레이어가 고른 시작 포켓몬: 세이브 묵데이터(src/data/saves/mock-saves.json)의 파티에서 읽습니다 (지금은 뚜꾸리).
+ * 시작 포켓몬은 셋 중 하나만 고를 수 있어서, 나머지 둘(과 그 진화형)은 스토리에서 구할 수 없습니다.
+ */
+export const PLAYER_STARTER_ID: number = starterOf(mockSaves[0].party.map((p) => p.pid)) ?? 4;
 
 /**
  * 시작 포켓몬에 따라 정해지는 것 (블랙·화이트): 성신시티 체육관에서 상대하는 관장(내 시작 포켓몬에 유리한 타입)과
@@ -65,8 +72,13 @@ const BY_STARTER: Record<number, { firstGym: string; gift: number }> = {
   7: { firstGym: "cilan", gift: 19 },
 };
 
-/** 1번째 체육관에서 실제로 상대하는 관장 (뚜꾸리 → 콘) */
-export const FIRST_GYM_LEADER = BY_STARTER[PLAYER_STARTER_ID].firstGym;
+/** 시작 포켓몬 → 1번째 체육관에서 실제로 상대하는 관장 (세이브 파티를 모르면 플레이어 시작 포켓몬 기준) */
+export function firstGymLeaderFor(starterId: number | null): string {
+  return (BY_STARTER[starterId ?? PLAYER_STARTER_ID] ?? BY_STARTER[PLAYER_STARTER_ID]).firstGym;
+}
+
+/** 1번째 체육관에서 실제로 상대하는 관장 (세이브 묵데이터의 뚜꾸리 → 콘) */
+export const FIRST_GYM_LEADER = firstGymLeaderFor(PLAYER_STARTER_ID);
 
 /** 꿈터에서 받는 원숭이 (뚜꾸리 → 야나프). 1번째 관장 전 단계에 꿈터에서 받습니다. */
 export const STARTER_GIFT_ID = BY_STARTER[PLAYER_STARTER_ID].gift;

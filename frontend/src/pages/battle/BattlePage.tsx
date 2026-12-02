@@ -62,7 +62,7 @@ export function BattlePage() {
     return { mine, foes };
   }, [picked, trainer.status, trainer.data, moves.status, moves.data, movePaths.length]);
 
-  // 화면을 떠나면 배틀 음악을 멈추고 메인 BGM으로 돌아갑니다.
+  // 화면을 떠나면 배틀 음악을 멈춥니다.
   // (개발 모드 StrictMode는 화면을 한 번 뗐다 다시 붙이므로, 다음 틱에도 전투 화면이 없을 때만 멈춥니다)
   useEffect(() => {
     enterBattleScreen();

@@ -1,4 +1,3 @@
-import { pauseMainBgm, resumeMainBgm } from "../mainBgm";
 import { decodedSound, getAudioContext, loadSound, preloadSound } from "../sound";
 import gymUrl from "../data/battle/bgm/gym.mp3";
 import eliteUrl from "../data/battle/bgm/elite.mp3";
@@ -10,9 +9,8 @@ import victoryUrl from "../data/battle/bgm/victory.mp3";
  * - gym: 관장전 (gym.mp3, 0.4초부터 재생·반복)   elite: 사천왕전 (elite.mp3)
  * - champion·plasma: 챔피언전·플라스마단(게치스·N)전 (champion.mp3 한 곡을 함께 씀)
  * - victory: 승리 (victory.mp3, 한 번만 재생)
- * - 대결하기를 누르면 그 상대의 곡이 나오고 메인 BGM(mainBgm.ts)은 멈춥니다. 대결이 끝나면(졌을 때, 승리 곡이 끝났을 때,
- *   고르기 창을 닫거나 전투 화면을 나갈 때) 메인 BGM이 다시 나옵니다.
- * - 볼륨은 파일마다 소리 크기(RMS)를 재서 맞췄습니다: 예전 칩튠 BGM보다 조금 작은 크기(RMS 약 0.049).
+ * - 대결하기를 누르면 그 상대의 곡이 나오고, 졌을 때·고르기 창을 닫거나 전투 화면을 나갈 때 멈춥니다.
+ * - 볼륨은 파일마다 소리 크기(RMS)를 재서 맞췄습니다: 예전 칩튠 BGM보다 작은 크기(RMS 약 0.037).
  */
 
 export type BgmScene = "gym" | "elite" | "champion" | "plasma" | "victory";
@@ -27,11 +25,11 @@ interface Track {
 }
 
 const TRACKS: Record<BgmScene, Track> = {
-  gym: { url: gymUrl, volume: 0.18, start: 0.4, loop: true },
-  elite: { url: eliteUrl, volume: 0.22, start: 0, loop: true },
-  champion: { url: championUrl, volume: 0.18, start: 0, loop: true },
-  plasma: { url: championUrl, volume: 0.18, start: 0, loop: true },
-  victory: { url: victoryUrl, volume: 0.39, start: 0, loop: false },
+  gym: { url: gymUrl, volume: 0.135, start: 0.4, loop: true },
+  elite: { url: eliteUrl, volume: 0.165, start: 0, loop: true },
+  champion: { url: championUrl, volume: 0.135, start: 0, loop: true },
+  plasma: { url: championUrl, volume: 0.135, start: 0, loop: true },
+  victory: { url: victoryUrl, volume: 0.29, start: 0, loop: false },
 };
 
 /** 화면에 들어올 때 미리 받아 풀어 둡니다 (누르는 순간 바로 나오도록). */
@@ -69,12 +67,11 @@ export function stopBgmIfLeftBattle(): void {
 
 /**
  * 장면 곡을 시작합니다. 버튼을 누른 처리 안에서 부르면 바로 납니다 (아직 풀지 못한 파일이면 풀리는 대로 시작).
- * 같은 곡이 이미 나오고 있으면 그대로 둡니다. 메인 BGM은 멈춥니다.
+ * 같은 곡이 이미 나오고 있으면 그대로 둡니다.
  */
 export function startBgm(scene: BgmScene): void {
   if (current?.scene === scene) return;
-  pauseMainBgm();
-  if (current) stopBgm(0.15, false);
+  if (current) stopBgm(0.15);
   const ctx = getAudioContext();
   if (!ctx) return;
   const track = TRACKS[scene];
@@ -102,12 +99,11 @@ export function startBgm(scene: BgmScene): void {
         node.loopStart = track.start;
         node.loopEnd = buffer.duration;
       } else {
-        // 승리 곡처럼 한 번만 나오는 곡은 끝나면 메인 BGM으로 돌아갑니다
+        // 승리 곡처럼 한 번만 나오는 곡은 끝나면 정리합니다
         node.onended = () => {
           if (current === entry) {
             current = null;
             gain.disconnect();
-            resumeMainBgm();
           }
         };
       }
@@ -124,8 +120,8 @@ export function startBgm(scene: BgmScene): void {
   }
 }
 
-/** 곡을 서서히 줄이며 멈춥니다. resumeMain이면(기본) 메인 BGM을 다시 틉니다. */
-export function stopBgm(fade = 0.5, resumeMain = true): void {
+/** 곡을 서서히 줄이며 멈춥니다. */
+export function stopBgm(fade = 0.5): void {
   const playing = current;
   current = null;
   const ctx = getAudioContext();
@@ -142,7 +138,6 @@ export function stopBgm(fade = 0.5, resumeMain = true): void {
       playing.stop();
     }
   }
-  if (resumeMain) resumeMainBgm();
 }
 
 /** 지금 나오는 곡 (없으면 null) */

@@ -27,8 +27,10 @@ export function storyGymLeaders(list: readonly TrainerSummary[], version: GameVe
 export interface TrainerGroups {
   /** id → 트레이너 */
   byId: Record<string, TrainerSummary>;
-  /** 체육관 번호(1~8) → 관장 목록 */
+  /** 체육관 번호(1~8) → 스토리에서 상대하는 관장 (1번은 시작 포켓몬에 따라 한 명) */
   gym: (badge: number) => TrainerSummary[];
+  /** 체육관 번호(1~8) → 그 체육관의 관장 전부 (1번은 콘·덴트·팟 셋, 관장 선택 화면용) */
+  gymAll: (badge: number) => TrainerSummary[];
   eliteFour: TrainerSummary[];
   champion: TrainerSummary | undefined;
   ghetsis: TrainerSummary | undefined;
@@ -42,6 +44,7 @@ export function groupTrainers(list: readonly TrainerSummary[], version: GameVers
   return {
     byId: byId(list),
     gym: (badge) => shown.filter((t) => isStoryGymLeader(t) && t.badge_order === badge),
+    gymAll: (badge) => shown.filter((t) => t.category === "gym-leader" && t.badge_order === badge),
     eliteFour: shown.filter((t) => t.category === "elite-four"),
     champion: shown.find((t) => t.category === "champion"),
     ghetsis: shown.find((t) => t.id === PLASMA_GHETSIS_ID),
