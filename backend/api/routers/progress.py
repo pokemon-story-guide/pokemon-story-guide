@@ -78,7 +78,7 @@ def _load_progress(progress_id: str) -> Progress:
         "- 로그인 없이 쿠키(`progress_id`)로 구분합니다. 처음 요청 때 서버가 발급하고, 이후 브라우저가 자동으로 보냅니다.\n"
         "- 같은 브라우저에서만 기록이 이어집니다. 쿠키를 지우면 새 사용자로 시작합니다.\n\n"
         "**기록이 없을 때**\n"
-        "- 처음 상태(버전 `null`, 열린 체육관 1개, 챔피언 잠김, 깬 N 스토리 0개)를 반환합니다."
+        "- 처음 상태(버전 `null`, 열린 체육관 1개, 챔피언 잠김, 깬 N 스토리 0개, 빈 파티)를 반환합니다."
     ),
     response_description="저장된 진행 상태 (없으면 처음 상태)",
     responses={503: REDIS_ERROR_RESPONSE},
@@ -104,6 +104,7 @@ def read_progress(response: Response, progress_id: ProgressCookie = None):
         "- `version`: `black`, `white`, `null`\n"
         "- `gym_unlocked`: 1~8\n"
         "- `n_story_cleared`: 0~6\n"
+        "- `party`: 최대 6마리, `[{\"pokemon_id\": 4, \"level\": 15}]` (레벨 1~100, 데이터에 있는 포켓몬)\n"
         "- 범위를 벗어나거나 정해지지 않은 값이 있으면 저장하지 않고 422를 반환합니다."
     ),
     response_description="저장된 진행 상태",
@@ -150,6 +151,7 @@ def reset_progress(response: Response, progress_id: ProgressCookie = None):
         "**사용 예**\n"
         "- 체육관 화면: `{\"gym_unlocked\": 5}`\n"
         "- 사천왕 화면: `{\"champion_unlocked\": true}`\n"
+        "- 파티 저장: `{\"party\": [{\"pokemon_id\": 4, \"level\": 15}]}` (파티 전체를 이 목록으로 바꿈)\n"
         "- 버전을 고르지 않은 상태로 되돌리기: `{\"version\": null}`\n\n"
         "**규칙**\n"
         "- 기록이 없으면 처음 상태에 보낸 값을 더해 저장합니다.\n"
