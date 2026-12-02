@@ -21,7 +21,7 @@ npm test           # 모의 전투 엔진 회귀 테스트 (vitest, 실제 @pkmn
 
 ```text
 src/config/menuItems.ts   메인 메뉴 항목(이름, 설명, 경로) 정의
-src/config/               화면 설정 (지도 좌표·이동 mapGraph, 트레이너 화면 설정 trainerGroups)
+src/config/               화면 설정 (지도 좌표·이동 mapGraph, 트레이너 화면 설정 trainerGroups, 스토리 진행 순서 storyProgress)
 src/api/                  백엔드 API 연결 (응답 타입, useApi, 트레이너 묶음)
 src/components/           공통 컴포넌트 (DesignFrame, LeaderFlags, EliteIntro, UnlockTrack, StatusView, MenuList)
 src/pages/                화면 단위 파일 (trainers/ 아래는 트레이너 정보 화면, battle/ 아래는 모의 전투 화면)
@@ -52,3 +52,4 @@ src/assets/               로고, 배경 등 이미지 (디자인 확정 후 추
   - `trainers.tsx`: 트레이너 목록과 화면 묶음(체육관 번호, 사천왕, 챔피언, N)
 - 백엔드 응답 모양이 바뀌면 `src/api/client.ts`의 타입부터 맞춥니다. 프론트에 데이터 복사본을 두지 않습니다.
 - 서버에 없는 화면 전용 정보만 프론트에 둡니다: 지도 좌표(`src/data/map/`), 체육관 시티 이름·버전 전용 인물(`src/config/trainerGroups.ts`), 타입 상성표(`src/data/pokemon/type_chart.json`).
+- 스토리 진행 순서(`src/config/storyProgress.ts`)는 서버에 진행 순서 API가 없어 임시로 둡니다. 관장별 추천 포켓몬을 "그 상대 전에 잡을 수 있는 포켓몬"부터 보여 줄 때 씁니다. 서버에 생기면 지우고 API로 바꿉니다.
