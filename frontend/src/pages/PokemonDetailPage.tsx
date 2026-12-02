@@ -328,8 +328,9 @@ function PokemonDetailView({
               <LeaderRow tag="좋음" cls="good" leaders={goodLeaders} />
               <div className="lsep" />
               <LeaderRow tag="나쁨" cls="bad" leaders={badLeaders} />
+              {/* 평가 기준은 추천 API가 주는 문장(evaluation_basis)을 그대로 보여 줍니다 (#45 능력치 반영 이후 기준이 바뀜) */}
               <p className="lnote">
-                보통 {normalCount}명 · 점수는 상대 파티 전체와의 타입 상성 기준(0~100)이며, 기술·레벨은 반영하지 않습니다.
+                보통 {normalCount}명 · 점수(0~100)는 {rated[0]?.rec.evaluation_basis ?? "상대 파티 전체와의 상성 기준입니다."}
               </p>
                 </>
               )}
