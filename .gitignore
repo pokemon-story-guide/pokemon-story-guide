@@ -9,3 +9,10 @@ node_modules/
 dist/
 build/
 .DS_Store
+data/scripts/.cache/
+data/_test/
+*.tsbuildinfo
+
+# 뱃지 이미지는 쓰는 화면이 없어 저장소에 올리지 않습니다 (로컬 시험용)
+frontend/public/badge-images/
+

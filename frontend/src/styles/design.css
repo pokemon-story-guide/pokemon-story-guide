@@ -1,0 +1,881 @@
+/*
+ * 목업 디자인 (화면목업_원본_HTML 기준). 모든 규칙은 .dsg 아래에만 적용되어 다른 화면과 섞이지 않습니다.
+ * 캔버스는 1440×810 고정이며, 실제 크기에 맞춰 DesignFrame이 비율대로 줄입니다.
+ */
+.dsg-viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(160deg, #e3f7ea 0%, #d6f1e8 50%, #d3ecf6 100%);
+}
+.dsg {
+  --bg: linear-gradient(160deg, #e3f7ea 0%, #d6f1e8 50%, #d3ecf6 100%);
+  --slate: #3d4752;
+  --slate2: #59646f;
+  --line: #cfd5db;
+  --soft: #f3f5f7;
+  --ink: #1e2730;
+  --muted: #7a8591;
+  --red: #e3350d;
+  --yellow: #f5c63c;
+  --green: #1f7a5a;
+  --t-water: #4f86e8; --t-fire: #ef7a2e; --t-grass: #5fb04a; --t-electric: #e8b919;
+  --t-ground: #c9a14a; --t-rock: #a8923a; --t-flying: #8f7be6; --t-bug: #93a51c;
+  --t-poison: #9b46a3; --t-normal: #9a9a7a; --t-ice: #5fc2c8; --t-dragon: #6a3ef0;
+  --t-fighting: #c0392b; --t-psychic: #ef5687; --t-steel: #9a9ab8;
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 810px;
+  overflow: hidden;
+  font-family: "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+  color: var(--ink);
+  background:
+    repeating-linear-gradient(135deg, #d6f1e8 0 2px, transparent 2px 14px),
+    var(--bg);
+  transform-origin: 0 0;
+}
+.dsg * { box-sizing: border-box; margin: 0; padding: 0; }
+.dsg button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* ---------- top bar ---------- */
+.dsg .topbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: linear-gradient(180deg, #9ad8ff, #62bdf6);
+  border-bottom: 4px solid #1b2a5a;
+  position: relative;
+}
+.dsg .brand { height: 46px; image-rendering: pixelated; filter: drop-shadow(0 2px 0 rgba(0,0,0,.15)); }
+.dsg .back {
+  position: absolute; left: 20px; top: 50%; transform: translateY(-50%);
+  height: 36px; padding: 0 14px; display: flex; align-items: center; gap: 6px;
+  background: #fff; border: 2px solid var(--slate); border-radius: 8px;
+  font-size: 14px; font-weight: 800; color: var(--slate); text-decoration: none;
+  box-shadow: 0 3px 0 rgba(30,39,48,.25);
+}
+.dsg .back:hover { border-color: var(--red); color: var(--red); }
+
+/* ---------- panels ---------- */
+.dsg .panel {
+  background: #fff;
+  border: 2px solid var(--slate);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 0 rgba(30,39,48,.18);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.dsg .ph {
+  background: linear-gradient(180deg, var(--slate2), var(--slate));
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: -.2px;
+  flex: none;
+}
+.dsg .ph::before { content: ""; width: 6px; height: 16px; background: var(--yellow); border-radius: 2px; }
+.dsg .ph .sub { margin-left: auto; font-size: 12px; font-weight: 500; color: #cfd6dc; }
+.dsg .pb { padding: 14px 16px; flex: 1; min-height: 0; }
+.dsg .empty { color: #a3adb7; font-size: 14px; font-weight: 700; text-align: center; padding: 18px 8px; border: 2px dashed #c3cad1; border-radius: 8px; }
+
+/* ---------- type badges ---------- */
+.dsg .type {
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 800; font-size: 13px;
+  padding: 3px 12px; border-radius: 4px; min-width: 52px;
+  text-shadow: 0 1px 0 rgba(0,0,0,.25);
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,.18);
+  white-space: nowrap;
+}
+.dsg .water{background:var(--t-water)} .dsg .fire{background:var(--t-fire)} .dsg .grass{background:var(--t-grass)}
+.dsg .electric{background:var(--t-electric)} .dsg .ground{background:var(--t-ground)} .dsg .rock{background:var(--t-rock)}
+.dsg .flying{background:var(--t-flying)} .dsg .bug{background:var(--t-bug)} .dsg .poison{background:var(--t-poison)}
+.dsg .normal{background:var(--t-normal)} .dsg .ice{background:var(--t-ice)} .dsg .dragon{background:var(--t-dragon)}
+.dsg .fighting{background:var(--t-fighting)} .dsg .dark{background:#5a4a3f} .dsg .ghost{background:#6b5a9e}
+.dsg .psychic{background:var(--t-psychic)} .dsg .steel{background:var(--t-steel)}
+
+.dsg .chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 10px;
+  background: #edf0f3; color: #9aa4ae; border: 1px solid #dde2e7; white-space: nowrap;
+}
+.dsg .chip.on { background: #fff6d6; color: #8a6400; border-color: #f0cf6a; }
+
+/* ---------- shared pokemon pieces ---------- */
+.dsg .mon {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #fff, #e3e9ef);
+  border: 2px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; flex: none;
+}
+.dsg .mon img { width: 88px; height: 88px; image-rendering: pixelated; margin-top: 4px; object-fit: contain; }
+.dsg .mon.empty-slot { border: 2px dashed #c9d0d7; background: #f5f7f9; }
+.dsg .namebox { background: var(--slate2); color: #fff; font-weight: 900; padding: 3px 14px; border-radius: 6px; text-align: center; white-space: nowrap; }
+
+/* ---------- trainer: 상대 선택 (배틀 VS 패널) ---------- */
+.dsg .flag-stage { height: 746px; display: flex; justify-content: center; align-items: flex-start; gap: 14px; padding: 40px 60px 0; }
+/* 두 구역 나누기 (사천왕 | VS | 챔피언) */
+.dsg .flag-stage.split { gap: 0; padding: 40px 40px 0; }
+.dsg .flag-zone { display: flex; justify-content: center; align-items: flex-start; gap: 12px; }
+.dsg .flag-zone.main { width: 790px; flex: none; }
+.dsg .flag-zone.side { flex: 1; }
+/* 두 구역 사이 (잠금 해제 진행 바 자리): 패널 가운데 높이에, 양쪽 패널과 닿지 않게 */
+.dsg .flag-between { flex: none; width: 150px; height: var(--between-h, 560px); display: flex; align-items: center; margin-top: 0; }
+
+/* 잠금 해제 진행 바: 유튜브 재생바처럼 몬스터볼이 굴러가며 지나간 자리가 빨갛게 채워짐 */
+.dsg .unlock-track { position: relative; width: 100%; height: 40px; --travel: 1600ms; }
+.dsg .ut-rail {
+  position: absolute; left: 0; right: 0; top: 50%; height: 12px; margin-top: -6px; border-radius: 6px;
+  background: rgba(30,39,48,.18); border: 2px solid #1e2730; overflow: hidden; box-shadow: inset 0 2px 0 rgba(0,0,0,.12);
+}
+.dsg .ut-fill { height: 100%; background: linear-gradient(180deg, #ff5a3c, #e3350d); transition: width var(--travel) cubic-bezier(.45,.05,.35,1); }
+.dsg .unlock-track.arrived .ut-fill { animation: ut-glow 1s ease-in-out var(--travel) 2; }
+@keyframes ut-glow { 50% { filter: brightness(1.4); } }
+.dsg .ut-ball {
+  position: absolute; top: 50%; width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(180deg, #e3350d 0 46%, #1e2730 46% 54%, #f4f6f8 54% 100%);
+  border: 3px solid #1e2730; box-shadow: 0 3px 0 rgba(0,0,0,.25);
+  transition: left var(--travel) cubic-bezier(.45,.05,.35,1), transform var(--travel) cubic-bezier(.45,.05,.35,1);
+}
+.dsg .ut-ball::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; transform: translate(-50%,-50%);
+  border-radius: 50%; background: #fff; border: 3px solid #1e2730;
+}
+.dsg .unlock-track.arrived .ut-ball { animation: ut-ball-arrive 600ms ease-out var(--travel); }
+@keyframes ut-ball-arrive { 0% { box-shadow: 0 0 0 0 rgba(255,216,74,.9); } 100% { box-shadow: 0 0 0 16px rgba(255,216,74,0); } }
+@media (prefers-reduced-motion: reduce) {
+  .dsg .unlock-track { --travel: 1ms; }
+}
+/* 패널: 비스듬하게 기운 타입 색 띠 */
+.dsg .vsp {
+  position: relative; flex: none; width: var(--fw); height: var(--fh);
+  transform: skewX(-10deg); border: 4px solid #1e2730; border-radius: 6px; overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 72%, #fff) 0%, var(--c) 48%, color-mix(in srgb, var(--c) 55%, #000) 100%);
+  box-shadow: 6px 6px 0 rgba(30,39,48,.22);
+  transition: transform .18s ease, box-shadow .18s ease, filter .9s ease, background .9s ease;
+}
+/* 안쪽 글씨·사진은 바로 세웁니다 */
+.dsg .vsp-in {
+  position: absolute; inset: 0; transform: skewX(10deg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(12px * var(--ps, 1));
+  padding-bottom: 30px;
+}
+.dsg .vsp .person {
+  display: flex; flex-direction: column; align-items: center; cursor: pointer;
+  background: none; border: 0; padding: 0;
+}
+/* 사진 칸: 한 명이면 정사각형(전신 그림이 크게), 여러 명이면 2:1. 비율이 다른 그림도 늘어나지 않게 칸 아래에 맞춥니다 */
+/* 사진 칸: 정사각형. 한 명이면 크게(패널 폭에 맞춰), 여러 명이면 조금 작게 (관장 1번 3명도 패널 안에 들어가게) */
+.dsg .vsp .vph { display: block; width: calc(100px * var(--ps, 1)); height: calc(100px * var(--ps, 1)); }
+.dsg .vsp.single .vph {
+  width: min(calc(128px * var(--ps, 1)), calc(var(--fw) - 12px));
+  height: min(calc(128px * var(--ps, 1)), calc(var(--fw) - 12px));
+}
+.dsg .vsp .vph img {
+  display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%;
+  image-rendering: pixelated; filter: brightness(1) drop-shadow(0 4px 0 rgba(0,0,0,.3));
+  /* 잠김 → 열림 때 그림자에서 색으로 서서히 (두 filter의 함수 목록을 같게 둬야 부드럽게 바뀜) */
+  transition: filter .9s ease .2s;
+}
+.dsg .vsp .person.shadow img { filter: brightness(0) drop-shadow(0 4px 0 rgba(0,0,0,.25)); }
+.dsg .vsp .nm {
+  color: #fff; font-weight: 900; font-size: calc(19px * var(--ps, 1)); letter-spacing: -.3px; margin-top: 6px; white-space: nowrap;
+  text-shadow: 0 2px 0 rgba(0,0,0,.5), 0 0 6px rgba(0,0,0,.35);
+}
+.dsg .vsp .person:not(.shadow):hover .nm { color: #ffe680; }
+.dsg .vsp .sub {
+  font-weight: 900; font-size: calc(10px + 2.5px * var(--ps, 1)); color: #ffe680; letter-spacing: 1px; white-space: nowrap;
+  text-shadow: 0 2px 0 rgba(0,0,0,.5);
+}
+/* 고른 패널: 노란 테두리가 빛나며 살짝 떠오름 */
+.dsg .vsp.sel { transform: skewX(-10deg) translateY(-8px); box-shadow: 0 0 0 5px #ffd84a, 0 0 28px 8px rgba(255,216,74,.85); z-index: 5; }
+/* 잠긴 패널: 회색 + 그림자 */
+.dsg .vsp.locked { background: linear-gradient(180deg, #8a8f96, #5d636b 48%, #3a3f45); }
+.dsg .vsp.locked .person { cursor: default; }
+.dsg .vsp.locked .sub { color: #c9ced4; }
+/*
+ * 새로 열린 패널 (화면에 돌아왔을 때, lib/unlock.ts): 회색 덮개가 걷히고 그림자가 색을 되찾으며 노란 빛이 퍼집니다.
+ * 배경 그라데이션은 서서히 바뀌지 않아서, 잠긴 색의 덮개(::before)를 위에 두었다가 투명하게 합니다.
+ */
+.dsg .vsp.unlocking { animation: vsp-unlock 1.5s ease-out; }
+.dsg .vsp.unlocking::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg, #8a8f96, #5d636b 48%, #3a3f45);
+  animation: vsp-cover 1s ease .2s forwards;
+}
+.dsg .vsp.unlocking .vsp-in { z-index: 1; }
+@keyframes vsp-cover { to { opacity: 0; } }
+@keyframes vsp-unlock {
+  0% { box-shadow: 6px 6px 0 rgba(30,39,48,.22); }
+  40% { box-shadow: 0 0 0 6px #ffd84a, 0 0 34px 12px rgba(255,216,74,.9); filter: brightness(1.2); }
+  100% { box-shadow: 6px 6px 0 rgba(30,39,48,.22); filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dsg .vsp.unlocking, .dsg .vsp.unlocking::before { animation-duration: 1ms; }
+}
+
+.dsg .flag-footer { position: absolute; left: 28px; right: 28px; bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dsg .flag-note { font-size: 13px; color: #5b6775; font-weight: 700; }
+
+/* ---------- trainer: party page (상대 파티) ---------- */
+.dsg .wrap3 { display: grid; grid-template-columns: 340px 1fr 440px; gap: 18px; padding: 18px 28px; height: 746px; }
+.dsg .col { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
+.dsg .leader .pb { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; }
+.dsg .portrait {
+  width: 100%; flex: none; height: 450px; border-radius: 10px; border: 3px solid #1e2730;
+  display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+  box-shadow: inset 0 0 0 4px rgba(0,0,0,.15);
+}
+.dsg .portrait::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,.08) 0 10px, transparent 10px 20px); }
+.dsg .portrait img { width: 100%; image-rendering: pixelated; position: relative; filter: drop-shadow(0 4px 0 rgba(0,0,0,.2)); }
+.dsg .portrait .portrait-fallback { position: relative; width: 140px; height: 140px; display: flex; align-items: center; justify-content: center; border: 3px solid #c9d1da; border-radius: 18px; background: #f2f5f8; color: #5b6775; font-size: 64px; font-weight: 900; }
+.dsg .portrait .no { position: absolute; left: 12px; top: 10px; color: #fff; font-weight: 900; font-size: 14px; text-shadow: 0 1px 0 rgba(0,0,0,.4); }
+.dsg .lname { background: var(--slate2); color: #fff; font-size: 24px; font-weight: 900; padding: 6px 0; width: 70%; text-align: center; border-radius: 8px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.2); }
+.dsg .leader .type { font-size: 15px; padding: 4px 22px; }
+.dsg .city { background: #fff3b0; border: 2px solid #e2c34a; color: #5c4700; font-weight: 800; font-size: 16px; padding: 6px 0; width: 80%; text-align: center; border-radius: 8px; }
+.dsg .lmeta { display: flex; gap: 6px; font-size: 12.5px; }
+.dsg .lmeta span { background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px; font-weight: 700; color: #4b5661; }
+
+.dsg .party .pb { padding: 0; display: flex; flex-direction: column; }
+.dsg .prow { flex: 1; display: grid; grid-template-columns: 74px 1fr auto; align-items: center; gap: 14px; padding: 0 18px; border-bottom: 2px solid var(--slate); }
+.dsg .prow:last-child { border-bottom: 0; }
+.dsg .prow .info { display: grid; grid-template-columns: auto auto; gap: 7px 10px; justify-content: start; align-items: center; }
+.dsg .prow .namebox { font-size: 16px; min-width: 96px; padding: 3px 14px; }
+.dsg .lv { background: #7b4aa0; color: #fff; font-weight: 800; font-size: 13px; padding: 3px 12px; border-radius: 6px; text-align: center; justify-self: start; }
+.dsg .types { display: flex; gap: 5px; }
+.dsg .types .type { min-width: 48px; font-size: 12px; padding: 2px 9px; }
+.dsg .mbtn { background: #ffe680; border: 2px solid #d9b52a; color: #5c4700; font-weight: 900; font-size: 14px; padding: 8px 16px; border-radius: 8px; box-shadow: 0 3px 0 #c9a21a; }
+.dsg .prow.on { background: #fff9dd; box-shadow: inset 5px 0 0 var(--yellow); }
+.dsg .prow.on .mbtn { background: var(--yellow); border-color: #1e2730; box-shadow: 0 1px 0 #1e2730; transform: translateY(2px); }
+.dsg .prow.on .mbtn::after { content: " ▶"; }
+.dsg .prow.empty { color: #b0b9c2; font-size: 14px; font-weight: 700; grid-template-columns: 74px 1fr; }
+.dsg .prow.empty .slot { border: 2px dashed #d3d9df; border-radius: 8px; padding: 10px 14px; }
+
+.dsg .mu .pb { padding: 12px 16px; }
+.dsg .mline { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; }
+.dsg .mline + .mline { border-top: 2px dashed var(--line); }
+.dsg .tag { flex: none; width: 64px; text-align: center; color: #fff; font-weight: 900; font-size: 15px; padding: 7px 0; border-radius: 8px; }
+.dsg .tag.good { background: #2d6fd6; } .dsg .tag.bad { background: #d9402f; }
+.dsg .mline .types { flex-wrap: wrap; gap: 6px; }
+.dsg .mline .type { font-size: 13px; padding: 4px 10px; min-width: 0; }
+.dsg .mline .type em { font-style: normal; margin-left: 4px; background: rgba(0,0,0,.25); border-radius: 3px; padding: 0 4px; font-size: 11px; }
+.dsg .mline small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 6px; width: 100%; }
+.dsg .mu .who { font-size: 13px; font-weight: 800; color: var(--muted); }
+.dsg .mu .who b { color: var(--ink); font-size: 15px; }
+
+.dsg .rec .pb { display: flex; flex-direction: column; gap: 12px; }
+.dsg .rlv { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.dsg .rlv b { background: var(--red); color: #fff; padding: 2px 12px; border-radius: 6px; font-size: 16px; }
+.dsg .rlv small { margin-left: auto; font-size: 12px; color: var(--muted); font-weight: 700; }
+/* 추천 포켓몬 (추천 API #25, 점수 높은 순) */
+.dsg .rec .pb { position: relative; }
+.dsg .recmore {
+  position: absolute; right: 16px; top: 14px; height: 28px; padding: 0 12px; border-radius: 14px;
+  border: 2px solid var(--slate); background: #fff; font-size: 12px; font-weight: 800; color: var(--ink); cursor: pointer;
+}
+.dsg .recmore:hover { background: #fff8dc; border-color: #e2c34a; }
+.dsg .recgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-content: start; }
+.dsg .recgrid.more { overflow-y: auto; min-height: 0; flex: 1; padding-right: 4px; }
+.dsg .recmon {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px 7px;
+  border-radius: 10px; border: 2px solid var(--line); background: #f7f9fb; text-decoration: none; color: var(--ink);
+  transition: transform .12s ease, border-color .12s ease;
+}
+.dsg .recmon:hover { transform: translateY(-2px); border-color: #e2c34a; background: #fff8dc; }
+.dsg .recmon img { width: 64px; height: 64px; image-rendering: pixelated; }
+.dsg .recmon .rank { position: absolute; left: 6px; top: 4px; font-size: 12px; font-weight: 900; color: var(--muted); }
+.dsg .recmon .rn { font-size: 13px; font-weight: 900; white-space: nowrap; }
+.dsg .recmon .rs { font-size: 11px; font-weight: 900; padding: 1px 8px; border-radius: 8px; color: #fff; background: #8a95a3; }
+.dsg .recmon.good .rs { background: #2d6fd6; }
+.dsg .recmon.bad .rs { background: #8a3fa0; }
+/* 이 상대 뒤에야 잡을 수 있는 포켓몬: 점선 테두리 + 흐린 그림 + 언제부터인지 표시 */
+.dsg .recmon.later { border-style: dashed; background: #f1f3f5; }
+.dsg .recmon.later img { opacity: .55; }
+.dsg .recmon .when { position: absolute; right: 5px; top: 4px; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+.dsg .pill { align-self: center; border: 2px solid var(--slate); border-radius: 16px; padding: 3px 16px; font-size: 13px; font-weight: 800; background: #fff; }
+
+/* ---------- map info ---------- */
+.dsg .mapwrap { display: flex; padding: 18px 28px; height: 746px; }
+.dsg .outer { flex: 1; }
+/* 지도는 원본(256×168)의 정확히 3배(768×504)로 보여 줘서 픽셀이 고르게 보이게 합니다. 테두리 3px 포함 774×510 */
+.dsg .outer .pb { display: grid; grid-template-columns: 774px 1fr; gap: 20px; padding: 18px 20px; }
+.dsg .left { display: flex; flex-direction: column; gap: 12px; }
+.dsg .mapbox { position: relative; width: 774px; height: 510px; border: 3px solid var(--slate); border-radius: 10px; overflow: hidden; background: #3a6fb5; }
+/* 지도는 표시 크기보다 큰 이미지(map-large.png, 1228×806)라, 부드럽게 줄여서 보여 줍니다 */
+.dsg .mapbox > img { width: 100%; height: 100%; image-rendering: auto; display: block; }
+.dsg .mapbox .dim { position: absolute; inset: 0; background: rgba(0,0,0,.12); }
+.dsg .lens {
+  position: absolute; width: 168px; height: 168px; border-radius: 50%; transform: translate(-50%,-50%);
+  background-repeat: no-repeat; image-rendering: pixelated;
+  border: 5px solid var(--yellow); box-shadow: 0 0 0 3px #1e2730, 0 0 24px 8px rgba(255,220,80,.85), 0 8px 18px rgba(0,0,0,.4);
+}
+.dsg .lens::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; transform: translate(-50%,-50%); border-radius: 50%;
+  background: #fff6c4; border: 4px solid var(--red); box-shadow: 0 0 10px 4px rgba(255,240,170,.9);
+}
+.dsg .ring { position: absolute; transform: translate(-50%,-50%); border-radius: 50%; border: 3px solid rgba(255,226,90,.7); }
+.dsg .ring.r1 { width: 200px; height: 200px; } .dsg .ring.r2 { width: 236px; height: 236px; opacity: .45; }
+.dsg .spark { position: absolute; color: #fff7b0; font-size: 22px; text-shadow: 0 0 8px #ffd84a; }
+.dsg .placebar {
+  height: 54px; border-radius: 10px; background: linear-gradient(180deg, #f6a25a, #e8833a); border: 3px solid #1e2730;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  color: #fff; font-weight: 900; font-size: 24px; letter-spacing: -.3px; text-shadow: 0 2px 0 rgba(0,0,0,.25); box-shadow: 0 3px 0 rgba(30,39,48,.25);
+}
+.dsg .pin { width: 16px; height: 16px; border-radius: 50% 50% 50% 0; background: #fff; transform: rotate(-45deg); box-shadow: 0 2px 0 rgba(0,0,0,.25); flex: none; }
+.dsg .placesel {
+  appearance: none; -webkit-appearance: none; background: transparent; border: 0; color: #fff; font: inherit; font-weight: 900; font-size: 24px;
+  text-align: center; text-align-last: center; cursor: pointer; max-width: 600px; outline: none;
+}
+.dsg .placesel option { color: var(--ink); font-size: 16px; }
+.dsg .list { border: 3px solid var(--slate); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+.dsg .list .lh { background: linear-gradient(180deg, var(--slate2), var(--slate)); color: #fff; font-weight: 800; font-size: 16px; padding: 10px 16px; display: flex; align-items: center; gap: 8px; }
+.dsg .list .lh::before { content: ""; width: 6px; height: 16px; background: var(--yellow); border-radius: 2px; }
+.dsg .list .lh small { margin-left: auto; font-size: 12px; color: #cfd6dc; font-weight: 600; }
+.dsg .list .lh .lpager { display: flex; align-items: center; gap: 6px; margin-left: 6px; font-size: 13px; color: #fff; }
+.dsg .list .lh .lpager button { width: 26px; height: 24px; border: 2px solid var(--ink); border-radius: 6px; background: var(--yellow); color: var(--ink); font-size: 11px; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.dsg .list .lh .lpager button:disabled { background: #8a939c; color: #d6dbe0; cursor: default; }
+.dsg .lbody { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; }
+.dsg .lrow { flex: none; height: 96px; display: flex; align-items: center; gap: 14px; padding: 0 16px; border-bottom: 2px dashed var(--line); cursor: pointer; background: #fff; border-left: 0; border-right: 0; border-top: 0; text-align: left; }
+.dsg .lrow:last-child { border-bottom: 0; }
+.dsg .lrow:hover { background: #fff8dc; }
+.dsg .lrow.blank { cursor: default; }
+.dsg .lrow.blank:hover { background: #fff; }
+.dsg .lrow .nm { background: var(--slate2); color: #fff; font-weight: 900; font-size: 17px; padding: 5px 0; width: 104px; text-align: center; border-radius: 6px; }
+.dsg .lrow .tp { background: #ffe680; border: 2px solid #e2c34a; color: #5c4700; font-weight: 800; font-size: 14px; padding: 4px 0; width: 92px; text-align: center; border-radius: 6px; margin-left: auto; }
+.dsg .nomap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 16px; background: rgba(12,16,22,.3); text-shadow: 0 2px 0 rgba(0,0,0,.4); }
+
+/* 장소 이동 버튼 (맵 정보): 왼쪽·오른쪽 화살표와 장소 이름 */
+.dsg .placebar { position: relative; }
+.dsg .placebar .pname { flex: 1; text-align: center; }
+/* 위·아래 버튼은 오른쪽 끝에 붙여서 장소 이름이 바 가운데에 오게 합니다 */
+.dsg .placebar .navgroup { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; gap: 8px; }
+.dsg .navbtn {
+  width: 40px; height: 30px; border-radius: 6px;
+  background: rgba(0,0,0,.22); color: #fff; font-size: 15px; font-weight: 900;
+  border: 0; cursor: pointer;
+}
+.dsg .navbtn:hover { background: rgba(0,0,0,.4); }
+.dsg .navbtn:disabled { opacity: .35; cursor: default; background: rgba(0,0,0,.22); }
+.dsg .navhint { font-size: 12px; color: #5b6775; font-weight: 700; text-align: center; }
+/*
+ * 지도 위 현재 위치.
+ * 빨간 원(CSS, 마을 원의 청록 속과 같은 크기)만 장소를 따라 움직이며 깜빡입니다.
+ * 시티에서는 원 안에 꼭 맞게 겹쳐서 원 안이 청록색 ↔ 빨간색으로 바뀌어 보입니다.
+ */
+/* 지도 위 마을·시티 원을 누르는 칸 (맵 정보). 마우스를 올리면 원 둘레가 빛납니다 */
+.dsg .mapcity {
+  position: absolute; z-index: 2; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; cursor: pointer;
+}
+.dsg .mapcity:hover { box-shadow: 0 0 0 3px rgba(255, 255, 255, .85), 0 0 14px 4px rgba(255, 236, 140, .9); }
+.dsg .mapcity:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.dsg .mapcity.on { cursor: default; box-shadow: none; }
+/* 현재 위치 빨간 원: 지도 속 마을 원의 청록 속과 같은 크기의 매끈한 원 (가장자리는 진한 빨강 테) */
+.dsg .mapbox > .mapnode {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 38% 34%, #ff8a70 0%, #f2391c 38%, #c4200a 100%);
+  box-shadow: inset 0 0 0 2px #7a1406;
+  pointer-events: none;
+}
+.dsg .mapnode-red {
+  z-index: 3;
+  animation: mapnode-flash 1s ease-in-out infinite;
+}
+@keyframes mapnode-flash {
+  0%, 100% { opacity: 1; filter: brightness(1.15) drop-shadow(0 0 4px rgba(255, 60, 30, .95)) drop-shadow(0 0 10px rgba(255, 120, 60, .6)); }
+  50% { opacity: .15; filter: brightness(1) drop-shadow(0 0 0 rgba(255, 60, 30, 0)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dsg .mapnode-red { animation: none; }
+}
+/* 관장 칸 (시티 장소일 때) */
+.dsg .lrow.leader { cursor: default; gap: 14px; }
+.dsg .lrow.leader .face { width: 120px; height: 60px; border: 2px solid #8db3ef; border-radius: 6px; overflow: hidden; background: #edf4ff; flex: none; }
+.dsg .lrow.leader .face img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; display: block; }
+
+/*
+ * 맵 정보: 처음엔 지도만 가운데(--map-shift만큼 오른쪽으로), 장소를 고르면(.open) 지도는 왼쪽 제자리로,
+ * 오른쪽 목록은 미끄러지며 나타납니다. 첫 화면은 움직임 없이 그 자리에 두고(.anim은 그린 뒤에 붙음) 고를 때만 움직입니다.
+ */
+.dsg .mapstage .left { position: relative; transform: translateX(var(--map-shift, 0px)); }
+.dsg .mapstage.open .left { transform: none; }
+.dsg .mapstage .maplist { opacity: 0; transform: translateX(48px); visibility: hidden; pointer-events: none; }
+.dsg .mapstage.open .maplist { opacity: 1; transform: none; visibility: visible; pointer-events: auto; }
+.dsg .mapstage.anim .left { transition: transform .38s cubic-bezier(.3, .7, .2, 1); }
+.dsg .mapstage.anim .maplist { transition: opacity .2s ease, transform .3s ease-in, visibility 0s linear .3s; }
+.dsg .mapstage.anim.open .maplist { transition: opacity .28s ease .12s, transform .38s cubic-bezier(.3, .7, .2, 1) .06s, visibility 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .dsg .mapstage.anim .left, .dsg .mapstage.anim .maplist { transition: none; }
+}
+/* 목록의 관장 줄도 눌러서 상대 파티로 갑니다 */
+.dsg .maplist .lrow.leader { cursor: pointer; }
+.dsg .maplist .lrow .go { margin-left: auto; font-size: 18px; color: #9aa29a; }
+/* 키보드로 고르는 중인 줄: 주황 선택 커서 */
+.dsg .maplist .lrow.kb { background: linear-gradient(90deg, rgba(240, 128, 48, .2), transparent 75%); box-shadow: inset 6px 0 0 var(--ds-hot, #f08030); }
+.dsg .maplist .lrow.kb .go { color: var(--ds-hot, #f08030); }
+.dsg .maplist .lh .mapclose {
+  margin-left: auto; flex: none; padding: 3px 10px; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  color: #fff; border: 2px solid #2c343c; border-radius: 8px; background: linear-gradient(#6c7884 0 50%, #56616c 50%); text-shadow: 0 1px 0 #2c343c;
+}
+.dsg .maplist .lh small + .mapclose, .dsg .maplist .lh .lpager + .mapclose { margin-left: 10px; }
+.dsg .maplist .lh .mapclose:hover { filter: brightness(1.12); }
+
+/* 지도만 볼 때 빨간 원 옆에 따라다니는 미리보기. 지도 테두리에 잘리지 않도록 지도 안쪽(768×504)과 같은 크기의 겹칠 층에 둡니다 */
+.dsg .mapover { position: absolute; left: 3px; top: 3px; width: 768px; height: 504px; z-index: 5; pointer-events: none; }
+.dsg .mapprev {
+  position: absolute; pointer-events: auto; display: flex; flex-direction: column; gap: 5px; min-width: 210px; white-space: nowrap;
+  padding: 8px 10px; text-align: left; font: inherit; color: var(--ds-text, #3a4048); cursor: pointer;
+  background: var(--ds-box, #fbfbf6); border: 3px solid var(--ds-line, #3c4650); border-radius: 10px;
+  box-shadow: inset 0 0 0 2px #fff, 0 4px 0 rgba(0, 0, 0, .3); animation: mapprev-in .16s ease-out;
+}
+.dsg .mapprev:hover { border-color: var(--ds-hot, #f08030); }
+.dsg .mapprev::before { content: ""; position: absolute; left: -11px; top: 14px; border: 8px solid transparent; border-right-color: var(--ds-line, #3c4650); }
+.dsg .mapprev.flip::before { left: auto; right: -11px; border-right-color: transparent; border-left-color: var(--ds-line, #3c4650); }
+.dsg .mapprev:hover::before { border-right-color: var(--ds-hot, #f08030); }
+.dsg .mapprev.flip:hover::before { border-right-color: transparent; border-left-color: var(--ds-hot, #f08030); }
+.dsg .mapprev b { font-size: 15px; white-space: nowrap; }
+.dsg .mp-row { display: flex; gap: 3px; align-items: center; }
+.dsg .mp-mon { width: 40px; height: 40px; border-radius: 6px; background: var(--ds-well, #e8ebe2); display: flex; align-items: center; justify-content: center; }
+.dsg .mp-mon img { width: 40px; height: 40px; image-rendering: pixelated; display: block; }
+.dsg .mp-face { width: 58px; height: 42px; border: 2px solid var(--ds-line2, #cfd4c8); border-radius: 6px; background: #edf4ff; overflow: hidden; display: flex; }
+.dsg .mp-face img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; display: block; }
+.dsg .mp-more { font-size: 12px; font-weight: 800; color: var(--muted); padding: 0 4px; }
+/* 안내 글은 칸 너비를 넓히지 않고 칸 안에서 줄바꿈합니다 */
+.dsg .mp-note { font-size: 12.5px; color: var(--muted); white-space: normal; width: 0; min-width: 100%; }
+.dsg .mapprev small { font-size: 11.5px; color: var(--muted); }
+.dsg .mapprev small em { font-style: normal; color: #fff; background: #56616c; border-radius: 4px; padding: 0 5px; margin-right: 3px; }
+@keyframes mapprev-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .dsg .mapprev { animation: none; }
+}
+
+/* ---------- pokemon search ---------- */
+.dsg .sbar { display: flex; gap: 12px; padding: 14px 18px; background: linear-gradient(180deg, var(--slate2), var(--slate)); align-items: center; }
+.dsg .sbox { flex: 1; height: 50px; background: #fff; border-radius: 8px; display: flex; align-items: center; overflow: hidden; border: 2px solid #2b333c; }
+.dsg .sbox .q { width: 56px; height: 100%; display: flex; align-items: center; justify-content: center; border-right: 2px solid var(--line); flex: none; }
+.dsg .sbox .q i { width: 20px; height: 20px; border: 3px solid var(--slate); border-radius: 50%; position: relative; }
+.dsg .sbox .q i::after { content: ""; position: absolute; width: 9px; height: 3px; background: var(--slate); right: -8px; bottom: -4px; transform: rotate(45deg); border-radius: 2px; }
+.dsg .sbox input { flex: 1; height: 100%; border: 0; outline: none; padding: 0 16px; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); background: transparent; min-width: 0; }
+.dsg .sbox input::placeholder { color: #9aa4ae; }
+.dsg .filter { position: relative; height: 50px; padding: 0 14px; background: #fff; border-radius: 8px; border: 2px solid #2b333c; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--slate); }
+.dsg .filter select { appearance: none; -webkit-appearance: none; border: 0; background: transparent; font: inherit; font-weight: 800; font-size: 15px; color: var(--slate); padding-right: 18px; outline: none; cursor: pointer; }
+.dsg .chev { position: absolute; right: 14px; top: 50%; width: 9px; height: 9px; border-right: 3px solid var(--slate2); border-bottom: 3px solid var(--slate2); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.dsg .meta { display: flex; align-items: center; padding: 10px 20px 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+.dsg .meta b { color: var(--ink); margin: 0 4px; }
+.dsg .meta .sort { margin-left: auto; }
+.dsg .area { position: relative; flex: 1; overflow: hidden; padding: 12px 40px 0 20px; min-height: 0; }
+.dsg .area .scroll { overflow-y: auto; height: 100%; padding-bottom: 20px; scrollbar-width: thin; }
+.dsg .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.dsg .card {
+  background: #fff; border: 2px solid var(--slate); border-radius: 10px; overflow: hidden; height: 318px;
+  display: flex; flex-direction: column; box-shadow: 0 3px 0 rgba(30,39,48,.18); cursor: pointer;
+  text-decoration: none; color: inherit; transition: transform .12s ease, border-color .12s ease;
+}
+.dsg .card:hover { border-color: var(--red); box-shadow: 0 0 0 3px rgba(227,53,13,.18), 0 6px 0 rgba(30,39,48,.18); transform: translateY(-3px); }
+.dsg .ctab { height: 44px; display: flex; align-items: stretch; border-bottom: 2px solid var(--slate); flex: none; }
+.dsg .ctab .no { background: var(--slate); color: #fff; font-weight: 900; font-size: 16px; padding: 0 26px 0 12px; display: flex; align-items: center; clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%); }
+.dsg .ctab b { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 900; letter-spacing: -.4px; padding-right: 10px; }
+.dsg .cimg { flex: 1; display: flex; align-items: flex-end; justify-content: center; background: radial-gradient(circle at 50% 55%, #fff 0, #eef2f6 72%); margin: 10px 12px 0; border-radius: 8px; border: 1px solid var(--line); min-height: 0; }
+.dsg .cimg img { height: calc((92% - 8px) * 0.8); max-width: 92%; object-fit: contain; }
+.dsg .ctypes { display: flex; justify-content: center; gap: 8px; padding: 12px 0 14px; }
+.dsg .ctypes .type { min-width: 72px; font-size: 14px; padding: 5px 14px; }
+.dsg .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: linear-gradient(180deg, rgba(255,255,255,0), #fff); pointer-events: none; }
+
+/* ---------- pokemon detail ---------- */
+.dsg .dwrap { display: grid; grid-template-columns: 400px 1fr 1fr; gap: 18px; padding: 18px 28px; height: 746px; }
+.dsg .dex { flex: 1; }
+.dsg .dex .tab { display: flex; align-items: stretch; height: 46px; background: #fff; border-bottom: 2px solid var(--slate); flex: none; }
+.dsg .dex .no { background: var(--slate); color: #fff; font-weight: 900; font-size: 22px; letter-spacing: .5px; padding: 0 34px 0 18px; display: flex; align-items: center; clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%); }
+.dsg .dex .region { margin-left: auto; align-self: center; margin-right: 14px; font-size: 12px; color: var(--muted); font-weight: 700; }
+.dsg .dex .body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; }
+.dsg .dimg { height: 232px; flex: none; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 60%, #fff 0, #eef2f6 70%); border: 2px solid var(--line); border-radius: 8px; }
+.dsg .dimg img { height: 100%; object-fit: contain; }
+.dsg .namerow { display: flex; align-items: center; gap: 10px; }
+.dsg .namerow h1 { font-size: 26px; font-weight: 900; letter-spacing: -.5px; }
+.dsg .namerow .type { font-size: 14px; padding: 4px 16px; }
+.dsg .facts { display: grid; grid-template-columns: 58px 1.3fr 62px 1fr; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font-size: 13px; flex: none; }
+.dsg .facts div { padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.dsg .facts .k { background: var(--slate2); color: #fff; font-weight: 700; text-align: center; white-space: nowrap; padding: 6px 4px; }
+.dsg .facts .v { background: var(--soft); font-weight: 600; color: #6a7782; }
+.dsg .facts div:nth-last-child(-n+4) { border-bottom: 0; }
+/* 분류·특성·키·몸무게가 하나라도 없을 때 같은 자리(같은 크기)에 보여 주는 짧은 설명 */
+.dsg .pdesc {
+  /* 분류·특성 칸과 같은 높이(61px, 세 줄) */
+  height: 61px; flex: none; margin: 0; padding: 4px 10px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--soft);
+  font-size: 12px; line-height: 1.4; font-weight: 600; color: #4b5661;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3;
+}
+.dsg .mapbtn { height: 40px; border-radius: 8px; background: linear-gradient(180deg, #6b7681, #4e5862); color: #fff; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 3px 0 #333c45; flex: none; }
+.dsg .mapbtn:disabled { opacity: .5; }
+.dsg .locs h3 { font-size: 13px; color: var(--muted); font-weight: 800; margin-bottom: 7px; }
+.dsg .loc { display: flex; align-items: center; gap: 8px; border: 2px solid var(--slate); border-radius: 7px; padding: 10px 12px; margin-bottom: 7px; font-size: 14px; font-weight: 700; }
+.dsg .loc .chips { margin-left: auto; display: flex; gap: 4px; }
+.dsg .mrow { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.dsg .mrow:last-child { border-bottom: 0; }
+.dsg .mlab { width: 100px; flex: none; display: flex; justify-content: space-between; align-items: center; color: #fff; font-weight: 800; font-size: 14px; padding: 5px 10px; border-radius: 6px; }
+.dsg .mlab b { font-size: 12px; font-weight: 700; opacity: .9; }
+.dsg .adv { background: #e8833a; } .dsg .half { background: #e8a25e; } .dsg .weak { background: #d9573f; } .dsg .zero { background: #8b939b; }
+.dsg .mrow .types { display: flex; gap: 6px; flex-wrap: wrap; }
+.dsg .mrow .types .type { min-width: 44px; padding: 3px 9px; }
+.dsg .mrow .types .type .x4 { margin-left: 4px; padding: 0 4px; border-radius: 4px; background: rgba(0,0,0,.28); font-size: 11px; font-weight: 800; }
+.dsg .mnote { font-size: 12px; color: var(--muted); font-weight: 700; margin-left: 6px; }
+.dsg .evo .pb { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; position: relative; }
+.dsg .evo .dimg { width: 300px; height: 210px; }
+/* 진화 칸의 애니메이션 GIF: 칸 안에 맞춰 같은 비율로 키웁니다 (도트라서 pixelated) */
+.dsg .evo .dimg img { width: auto; height: 100%; max-width: 100%; object-fit: contain; image-rendering: pixelated; }
+/* 진화 화살표: 왼쪽은 이전 진화, 오른쪽은 다음 진화로 이동합니다 (있을 때만 보임) */
+.dsg a.arrow { text-decoration: none; cursor: pointer; }
+.dsg .arrow.prev { right: auto; left: 18px; }
+.dsg .tri-left {
+  display: block;
+  width: 0;
+  height: 0;
+  border-top: 20px solid transparent;
+  border-bottom: 20px solid transparent;
+  border-right: 26px solid var(--yellow);
+  filter: drop-shadow(0 2px 0 #c99a12);
+}
+.dsg a.arrow:hover .tri,
+.dsg a.arrow:hover .tri-left,
+.dsg a.arrow:focus-visible .tri,
+.dsg a.arrow:focus-visible .tri-left { filter: drop-shadow(0 0 6px rgba(255,216,74,.95)) drop-shadow(0 2px 0 #c99a12); }
+.dsg .evname { background: var(--t-ground); color: #fff; font-weight: 900; font-size: 18px; padding: 8px 40px; border-radius: 8px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18); }
+.dsg .arrow { position: absolute; top: 50%; right: 18px; transform: translateY(-62%); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.dsg .arrow .tri { width: 0; height: 0; border-top: 20px solid transparent; border-bottom: 20px solid transparent; border-left: 26px solid var(--yellow); filter: drop-shadow(0 2px 0 #c99a12); }
+.dsg .arrow small { font-size: 11px; font-weight: 700; color: var(--muted); text-align: center; line-height: 1.3; }
+.dsg .leaders .pb { display: flex; flex-direction: column; gap: 8px; padding: 10px 14px; }
+.dsg .lrow2 { display: flex; gap: 10px; align-items: center; }
+.dsg .lrow2 .tag2 { width: 52px; flex: none; font-size: 15px; font-weight: 900; text-align: center; }
+.dsg .lrow2.good .tag2 { color: #2d6fd6; } .dsg .lrow2.bad .tag2 { color: #8a3fa0; }
+.dsg .ld { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.dsg .ld .face { width: 100%; aspect-ratio: 2 / 1; border-radius: 6px; overflow: hidden; border: 2px solid var(--line); background: #eef2f6; }
+.dsg .lrow2.good .face { border-color: #8db3ef; background: #edf4ff; } .dsg .lrow2.bad .face { border-color: #c79ad4; background: #f7eefa; }
+.dsg .ld .face img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; image-rendering: pixelated; display: block; }
+/* 관장 상성 점수 (추천 API, 0~100) */
+.dsg .ld .face { position: relative; }
+.dsg .ld .score {
+  position: absolute; right: 3px; top: 3px; min-width: 26px; padding: 1px 5px; border-radius: 8px;
+  font-size: 12px; font-weight: 900; color: #fff; text-align: center; border: 2px solid #1e2730;
+}
+.dsg .lrow2.good .score { background: #2d6fd6; } .dsg .lrow2.bad .score { background: #8a3fa0; }
+.dsg .leaders .lnote { margin: 2px 0 0; font-size: 11px; font-weight: 700; color: #7a8693; }
+.dsg .ld .namebox { font-size: 13px; font-weight: 800; padding: 2px 0; width: 100%; text-align: center; border-radius: 4px; }
+.dsg .lsep { height: 1px; background: var(--line); }
+.dsg .moves .pb { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; }
+/* 레벨별 추천 기술 (추천 기술 API) */
+.dsg .moves .ph .mvpick { margin-left: auto; max-width: 250px; height: 26px; border-radius: 6px; border: 0; padding: 0 6px; font: inherit; font-size: 12px; font-weight: 700; color: var(--ink); background: #fff; cursor: pointer; }
+.dsg .mvcard { border: 2px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.dsg .mvcard.filler { opacity: .55; border-style: dashed; }
+.dsg .mvtop { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.dsg .mvtop b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dsg .mvtop em { font-style: normal; font-size: 11px; font-weight: 800; color: #fff; background: #e3350d; border-radius: 4px; padding: 0 5px; flex: none; }
+.dsg .mvtop small { font-size: 11px; font-weight: 800; color: var(--muted); margin-left: auto; flex: none; }
+.dsg .mvmeta { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.dsg .mvmeta .type { min-width: 0; font-size: 11.5px; padding: 1px 8px; }
+.dsg .mvnote { grid-column: 1 / -1; margin: 0; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.dsg .desc { padding: 13px 16px; font-size: 14px; line-height: 1.55; color: #36414c; flex: none; }
+.dsg .desc b { color: var(--ink); margin-right: 8px; }
+
+/* ---------- popover (맵보기) ---------- */
+.dsg .overlay { position: absolute; inset: 0; background: rgba(12,16,22,.68); display: flex; align-items: center; justify-content: center; }
+.dsg .modal { width: 880px; background: #fff; border: 3px solid var(--slate); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.dsg .modal .ph { font-size: 18px; padding: 12px 18px; }
+.dsg .close { margin-left: auto; width: 28px; height: 28px; border-radius: 6px; background: rgba(255,255,255,.15); position: relative; cursor: pointer; }
+.dsg .close::before, .dsg .close::after { content: ""; position: absolute; left: 6px; top: 13px; width: 16px; height: 2.5px; background: #fff; transform: rotate(45deg); }
+.dsg .close::after { transform: rotate(-45deg); }
+.dsg .mfoot { display: flex; align-items: center; gap: 10px; padding: 14px 24px 18px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.dsg .mlist { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 24px 6px; }
+.dsg .mlist .loc { margin: 0; }
+.dsg .nonetxt { color: #a3adb7; font-size: 13px; font-weight: 600; }
+.dsg .dex .no small { font-size: 12px; font-weight: 600; color: #b9c2ca; margin-right: 8px; }
+.dsg .spot { position: absolute; transform: translate(-50%,-50%); }
+.dsg .spot .core { width: 26px; height: 26px; border-radius: 50%; background: #fff6c4; border: 4px solid var(--yellow); box-shadow: 0 0 18px 8px rgba(255,226,90,.95); position: relative; z-index: 2; }
+.dsg .spot .ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 3px solid rgba(255,230,110,.9); transform: translate(-50%,-50%); }
+.dsg .spot .r1 { width: 58px; height: 58px; } .dsg .spot .r2 { width: 92px; height: 92px; opacity: .55; } .dsg .spot .r3 { width: 128px; height: 128px; opacity: .25; }
+.dsg .mapbox .spot { z-index: 2; }
+.dsg .dex .type { font-size: 14px; }
+.dsg-face-fallback { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-weight: 900; color: #5b6775; font-size: 18px; }
+.dsg .lbody .empty { margin: 16px; }
+
+/* ---------- trainer category (트레이너 정보 첫 화면) ---------- */
+.dsg .cat-page { position: relative; height: 746px; padding: 18px 28px; }
+.dsg .cat-panel { height: 100%; }
+.dsg .cat-stage {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 34px;
+  padding: 26px 46px 34px;
+}
+
+/* ---------- 카테고리 카드 (블랙·화이트 분위기) ---------- */
+.dsg .cat-card {
+  position: relative; flex: 1; max-width: 420px; height: 500px; padding: 0; overflow: hidden;
+  display: flex; flex-direction: column; align-items: stretch;
+  border-radius: 18px; border: 4px solid #1e2730; color: #fff; cursor: pointer; text-align: center;
+  background: var(--cat-bg);
+  box-shadow: 0 6px 0 rgba(30,39,48,.28);
+  transition: transform .25s cubic-bezier(.2,.8,.3,1.2), box-shadow .25s ease;
+}
+/* 카드 안쪽 빛 (위쪽이 밝게) */
+.dsg .cat-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,.22), rgba(255,255,255,0) 60%);
+}
+/* 마우스를 올리면: 커지고 노란 테두리가 빛남 */
+.dsg .cat-card:hover,
+.dsg .cat-card:focus-visible {
+  outline: none; transform: translateY(-8px) scale(1.045); z-index: 2;
+  box-shadow: 0 0 0 5px #ffd84a, 0 0 32px 10px rgba(255,216,74,.7), 0 12px 0 rgba(30,39,48,.22);
+}
+.dsg .cat-card.gym { --cat-bg: linear-gradient(165deg, #e2574b 0%, #b62f26 48%, #6e1712 100%); }
+.dsg .cat-card.elite { --cat-bg: linear-gradient(165deg, #7c5ccf 0%, #4b2f96 50%, #23154f 100%); }
+.dsg .cat-card.plasma { --cat-bg: linear-gradient(165deg, #5470c2 0%, #2c3f86 50%, #121a42 100%); }
+
+/* 그림 자리 */
+.dsg .cat-art { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+/* 아래 이름 띠 */
+.dsg .cat-label {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 14px 10px 18px; background: rgba(12,16,24,.42); border-top: 3px solid rgba(255,255,255,.18);
+}
+.dsg .cat-label b { font-size: 34px; font-weight: 900; letter-spacing: -.5px; text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+.dsg .cat-label small { font-size: 14px; font-weight: 800; color: #ffe680; letter-spacing: .5px; }
+
+/* 인물: 평소 PNG → 마우스를 올리면 같은 자리의 숨쉬기 GIF로 서서히 */
+.dsg .cat-sprite { position: relative; display: block; width: var(--s); height: var(--s); flex: none; }
+.dsg .cat-sprite img { position: absolute; image-rendering: pixelated; transition: opacity .35s ease; filter: drop-shadow(0 3px 0 rgba(0,0,0,.28)); }
+.dsg .cat-sprite .still { inset: 0; width: 100%; height: 100%; }
+.dsg .cat-sprite .moving { left: calc(var(--s) * -2 / 80); top: calc(var(--s) * -2 / 80); width: calc(var(--s) * 84 / 80); height: calc(var(--s) * 84 / 80); opacity: 0; }
+.dsg .cat-card:hover .cat-sprite .still, .dsg .cat-card:focus-visible .cat-sprite .still { opacity: 0; }
+.dsg .cat-card:hover .cat-sprite .moving, .dsg .cat-card:focus-visible .cat-sprite .moving { opacity: 1; }
+/* 그림 파일이 없을 때: 첫 글자 타일, GIF가 없으면 마우스를 올려도 그대로 둠 */
+.dsg .cat-sprite .cat-fallback { position: absolute; inset: 14%; display: flex; align-items: center; justify-content: center; border: 2px solid #c9d1da; border-radius: 10px; background: #f2f5f8; color: #5b6775; font-weight: 900; font-size: calc(var(--s) * .3); }
+.dsg .cat-card:hover .cat-sprite.no-gif .still, .dsg .cat-card:focus-visible .cat-sprite.no-gif .still { opacity: 1; }
+
+/* 관장: 몬스터볼 + 관장 8명 */
+.dsg .gym-art { gap: 22px; padding-top: 10px; }
+.dsg .gym-ball { position: relative; width: 64px; height: 64px; }
+.dsg .gym-ball .ball { position: absolute; inset: 0; transform-origin: 50% 90%; }
+.dsg .gym-ball .lid, .dsg .gym-ball .base { position: absolute; left: 0; right: 0; height: 50%; border: 4px solid #1e2730; }
+.dsg .gym-ball .lid {
+  top: 0; border-radius: 64px 64px 0 0; border-bottom-width: 3px;
+  background: radial-gradient(circle at 32% 32%, #ff8a6e 0 12%, #e3350d 40%, #a51f06 100%);
+}
+.dsg .gym-ball .base {
+  bottom: 0; border-radius: 0 0 64px 64px; border-top-width: 3px;
+  background: radial-gradient(circle at 40% 0%, #ffffff 0 30%, #d9dee4 100%);
+}
+.dsg .gym-ball .btn {
+  position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; transform: translate(-50%, -50%);
+  border-radius: 50%; background: #fff; border: 4px solid #1e2730; box-shadow: 0 0 0 2px #fff inset;
+}
+/* 마우스를 올리고 있는 동안: 잡을 때처럼 세 번 흔들리고 잠깐 쉬기를 반복 (한 번에 2.4초) */
+.dsg .cat-card:hover .gym-ball .ball, .dsg .cat-card:focus-visible .gym-ball .ball { animation: ball-wobble 2.4s ease-in-out infinite; }
+@keyframes ball-wobble {
+  0%, 75%, 100% { transform: rotate(0); }
+  8% { transform: rotate(-16deg); } 16% { transform: rotate(12deg); } 24% { transform: rotate(0); }
+  33% { transform: rotate(-16deg); } 41% { transform: rotate(12deg); } 49% { transform: rotate(0); }
+  58% { transform: rotate(-16deg); } 66% { transform: rotate(12deg); }
+}
+
+/*
+ * 관장·사천왕 줄: 인물은 고정 위치(같은 간격, 화면에서 계산)에 서고, 마우스를 올리면 대표 포켓몬만 나옵니다.
+ * 관장 아랫줄은 윗줄보다, 사천왕 줄은 노간주보다 앞 층이라 서로 가리지 않습니다.
+ */
+.dsg .ace-row { position: relative; z-index: 1; flex: none; align-self: stretch; }
+.dsg .gym-row + .gym-row { z-index: 2; margin-top: 26px; }
+.dsg .gym-slot, .dsg .elite-slot { position: absolute; bottom: 0; }
+.dsg .elite-row { z-index: 2; margin-bottom: 8px; }
+.dsg .elite-slot { display: flex; flex-direction: column; align-items: flex-start; }
+
+/* 사천왕 및 챔피언: 뒤에 노간주, 앞에 사천왕 4명과 방 문의 파란 불빛 */
+.dsg .elite-art { gap: 0; padding-top: 6px; }
+.dsg .elite-art .champ { position: relative; z-index: 1; display: flex; justify-content: center; margin-bottom: -6px; transform: translateY(-18px); }
+
+/*
+ * 대표 포켓몬(관장·사천왕·챔피언 공통): 평소에는 숨어 있다가, 카드에 마우스를 올리면 인물 오른쪽 어깨 뒤에서
+ * 그림자로 올라와 색을 되찾습니다. 크기·위치는 화면에서 노간주·불카모스 비율로 계산해 넣고(usePairs), --i는 나오는 순서입니다.
+ */
+.dsg .cat-art .ace {
+  position: absolute; z-index: 0; pointer-events: none; image-rendering: pixelated; transform-origin: 50% 100%;
+  opacity: 0; transform: translateY(26px) scale(.55); filter: brightness(0);
+  transition: opacity .3s ease, transform .5s cubic-bezier(.2, .9, .3, 1.35), filter .45s ease;
+}
+.dsg .cat-art .cat-sprite { z-index: 1; }
+.dsg .cat-card:hover .cat-art .ace, .dsg .cat-card:focus-visible .cat-art .ace {
+  opacity: 1; transform: translateY(0) scale(1); filter: brightness(1) drop-shadow(0 3px 0 rgba(0,0,0,.3));
+  transition-delay: calc(var(--i) * var(--step, 120ms) + 150ms), calc(var(--i) * var(--step, 120ms) + 150ms), calc(var(--i) * var(--step, 120ms) + 600ms);
+}
+.dsg .gym-art { --step: 90ms; }
+.dsg .door-light {
+  width: 70px; height: 16px; margin-top: -8px; margin-left: 1px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(120,170,255,.55), rgba(120,170,255,0) 70%);
+  opacity: .35; transition: opacity .25s ease, box-shadow .25s ease;
+}
+.dsg .cat-card:hover .door-light, .dsg .cat-card:focus-visible .door-light {
+  opacity: 1; background: radial-gradient(ellipse, #bfe2ff 0%, rgba(80,160,255,.9) 35%, rgba(80,160,255,0) 72%);
+  transition-delay: calc(var(--i) * 110ms);
+}
+
+/* 플라스마단: 엠블럼. 평소 PNG → 마우스를 올리면 커지며 반짝이는 GIF로 */
+.dsg .plasma-art { position: relative; }
+.dsg .plasma-art .emblem { position: relative; z-index: 1; display: block; width: 210px; height: 210px; transition: transform .35s cubic-bezier(.2,.8,.3,1.2); }
+/* 마크 뒤 인물(게치스·N): 남색 그림자처럼 흐릿하게, 아래쪽은 사라지게. 마크 가운데를 기준으로 양쪽에서 비침 */
+.dsg .plasma-art .plasma-ghost {
+  position: absolute; z-index: 0; top: 50%; width: 230px; height: 230px; pointer-events: none; image-rendering: pixelated;
+  opacity: 0; filter: brightness(.3) sepia(1) hue-rotate(185deg) saturate(2.2) blur(.6px);
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 92%); mask-image: linear-gradient(180deg, #000 45%, transparent 92%);
+  transition: opacity .5s ease .15s, transform .6s cubic-bezier(.2, .8, .3, 1) .15s;
+}
+.dsg .plasma-art .plasma-ghost.left { right: calc(50% - 22px); transform: translate(40px, -56%); }
+.dsg .plasma-art .plasma-ghost.right { left: calc(50% + 22px); transform: translate(-40px, -56%); }
+.dsg .cat-card:hover .plasma-art .plasma-ghost, .dsg .cat-card:focus-visible .plasma-art .plasma-ghost { opacity: .75; transform: translate(0, -56%); }
+.dsg .plasma-art .emblem img { position: absolute; transition: opacity .4s ease; filter: drop-shadow(0 6px 0 rgba(0,0,0,.3)); }
+.dsg .plasma-art .emblem .still { inset: 0; width: 100%; height: 100%; }
+/* GIF는 엠블럼이 그림 안에서 차지하는 비율이 PNG와 달라, 112.5%로 키우고 위치를 맞춰 정확히 겹칩니다 */
+.dsg .plasma-art .emblem .moving { left: -6.3%; top: -5.0%; width: 112.5%; height: 112.5%; opacity: 0; }
+.dsg .plasma-art .emblem .glow {
+  position: absolute; inset: -30px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(120,220,255,.55) 0%, rgba(120,220,255,0) 65%); opacity: 0; transition: opacity .4s ease;
+}
+.dsg .cat-card:hover .plasma-art .emblem, .dsg .cat-card:focus-visible .plasma-art .emblem { transform: scale(1.12); }
+.dsg .cat-card:hover .plasma-art .still, .dsg .cat-card:focus-visible .plasma-art .still { opacity: 0; }
+.dsg .cat-card:hover .plasma-art .moving, .dsg .cat-card:focus-visible .plasma-art .moving { opacity: 1; }
+.dsg .cat-card:hover .plasma-art .glow, .dsg .cat-card:focus-visible .plasma-art .glow { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dsg .cat-card, .dsg .plasma-art .emblem { transition: none; }
+  .dsg .cat-card:hover .gym-ball .ball, .dsg .cat-card:focus-visible .gym-ball .ball { animation: none; }
+}
+
+/* ---------- N 스토리 목록 (관장 선택처럼 차례로 풀림) ---------- */
+.dsg .nstory-page { height: 680px; padding: 24px 28px 0; }
+.dsg .nstory-panel { height: 100%; }
+.dsg .nstory-row {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 0;
+  padding: 0 22px;
+}
+/* 스토리 한 칸: 플라스마단 남색 카드 */
+.dsg .nstep {
+  position: relative; flex: none; width: 178px; height: 300px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  border-radius: 14px; border: 3px solid #1e2730; cursor: pointer; padding: 0;
+  background: linear-gradient(180deg, #34478f, #22306a);
+  box-shadow: 0 4px 0 rgba(30, 39, 48, .25);
+  transition: transform .15s ease, box-shadow .15s ease, background .9s ease;
+}
+.dsg .nstep .no {
+  color: #ffe680; font-weight: 900; font-size: 15px; letter-spacing: 1px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .35);
+}
+.dsg .nstep .face {
+  width: 160px; height: 80px; display: flex; align-items: center; justify-content: center;
+}
+.dsg .nstep .face img {
+  width: 160px; height: 80px; image-rendering: pixelated; display: block;
+  filter: brightness(1) drop-shadow(0 4px 0 rgba(0, 0, 0, .25));
+  transition: filter .9s ease .2s;
+}
+.dsg .nstep .place {
+  color: #fff; font-weight: 900; font-size: 18px; letter-spacing: -.3px; text-align: center;
+  padding: 0 8px; text-shadow: 0 2px 0 rgba(0, 0, 0, .4);
+}
+/* 지금 할 스토리: 노란 테두리가 은은하게 빛남 */
+.dsg .nstep.now { border-color: #ffd84a; box-shadow: 0 0 0 3px rgba(255, 216, 74, .35), 0 0 18px 4px rgba(255, 216, 74, .45), 0 4px 0 rgba(30, 39, 48, .25); }
+.dsg .nstep:not(.locked):hover { transform: translateY(-4px) scale(1.03); }
+.dsg .nstep:not(.locked):hover .place { color: #ffe680; }
+/* 깬 스토리: 조금 차분하게 */
+.dsg .nstep.done { background: linear-gradient(180deg, #2c3b78, #1c2758); }
+/* 잠긴 스토리: 회색 카드 + N 그림자 */
+.dsg .nstep.locked { cursor: default; background: linear-gradient(180deg, #5d636b, #42474e); }
+.dsg .nstep.locked .face img { filter: brightness(0) drop-shadow(0 4px 0 rgba(0, 0, 0, .25)); }
+.dsg .nstep.locked .no { color: #c9ced4; }
+.dsg .nstep.locked .place { color: #c9ced4; }
+/* 새로 열린 스토리 (화면에 돌아왔을 때): 관장 패널과 같은 효과 — 회색 덮개가 걷히고 N이 색을 되찾으며 노란 빛 */
+.dsg .nstep.unlocking { animation: nstep-unlock 1.5s ease-out; }
+.dsg .nstep.unlocking::before {
+  content: ""; position: absolute; inset: 0; border-radius: 11px; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg, #5d636b, #42474e);
+  animation: vsp-cover 1s ease .2s forwards;
+}
+.dsg .nstep.unlocking > * { position: relative; z-index: 1; }
+@keyframes nstep-unlock {
+  40% { box-shadow: 0 0 0 5px #ffd84a, 0 0 30px 10px rgba(255, 216, 74, .9); filter: brightness(1.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dsg .nstep.unlocking, .dsg .nstep.unlocking::before { animation-duration: 1ms; }
+}
+/* 스토리 사이 화살표: 앞 스토리를 깨면 노랗게 켜져 다음을 가리킵니다 */
+.dsg .narrow { flex: none; width: 46px; height: 30px; display: flex; align-items: center; justify-content: center; }
+.dsg .narrow i {
+  display: block; width: 0; height: 0;
+  border-top: 13px solid transparent; border-bottom: 13px solid transparent; border-left: 20px solid #b9c0c8;
+  transition: border-left-color .9s ease, filter .9s ease;
+}
+.dsg .narrow.on i {
+  border-left-color: #ffd84a;
+  filter: drop-shadow(0 0 6px rgba(255, 200, 40, .9));
+  animation: narrow-nudge 1s ease-in-out infinite;
+}
+@keyframes narrow-nudge {
+  0%, 100% { transform: translateX(-3px); }
+  50% { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dsg .narrow.on i { animation: none; }
+}
+
+/* ---------- 공통 상태 화면 (불러오는 중 / 정보 없음 / 오류) ---------- */
+.dsg .status-view {
+  height: 100%; min-height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  color: #3d4855; font-weight: 800; font-size: 18px; text-align: center;
+}
+.dsg .status-view p { margin: 0; }
+.dsg .status-view small { color: #7a8693; font-weight: 700; font-size: 13px; }
+.dsg .status-view .spinner {
+  width: 44px; height: 44px; border-radius: 50%; border: 5px solid #d6dee6; border-top-color: var(--red, #e3350d);
+  animation: status-spin .8s linear infinite;
+}
+@keyframes status-spin { to { transform: rotate(360deg); } }
+.dsg .status-view .sicon {
+  width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 900; line-height: 1;
+}
+.dsg .status-view .sicon.none { color: #7a8693; border: 4px solid #b9c0c8; }
+.dsg .status-view .sicon.err { color: #fff; background: var(--red, #e3350d); }
+.dsg .status-view .retry {
+  margin-top: 4px; padding: 8px 20px; border-radius: 10px; border: 3px solid #1e2730; background: #ffd84a;
+  color: #3a2c00; font-weight: 900; font-size: 15px; cursor: pointer; box-shadow: 0 3px 0 rgba(30, 39, 48, .25);
+}
+.dsg .status-view .retry:hover { filter: brightness(1.05); }
+/* 화면 전체(깃발 영역 등)를 상태 화면으로 채울 때 */
+.dsg .status-page { height: 746px; padding: 24px 28px; }
+.dsg .status-page > .panel { height: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .dsg .status-view .spinner { animation-duration: 2.4s; }
+}
+
+/* ---------- 숨은 버튼: 로고를 누르면 블랙 ↔ 화이트 (바뀐 버전을 잠깐 알림) ---------- */
+.dsg .topbar .brand { cursor: pointer; }
+.version-toast {
+  position: absolute; left: 50%; top: 100%; transform: translate(-50%, 8px); z-index: 30; pointer-events: none;
+  padding: 6px 16px; border-radius: 10px; background: #1e2730; color: #fff; font-size: 14px; font-weight: 800; white-space: nowrap;
+  box-shadow: 0 3px 0 rgba(0,0,0,.25); animation: version-toast 1.6s ease forwards;
+}
+@keyframes version-toast { 0% { opacity: 0; transform: translate(-50%, 0); } 12%, 80% { opacity: 1; transform: translate(-50%, 8px); } 100% { opacity: 0; transform: translate(-50%, 8px); } }
+@media (prefers-reduced-motion: reduce) { .version-toast { animation-duration: 1.6s; animation-timing-function: steps(1, end); } }

@@ -1,0 +1,120 @@
+/*
+ * 게임 분위기 테마 (디자인 시안 A안: 밝은 DS 화면).
+ * design.css 다음에 불러와서 겉모습만 덮어씁니다. 화면 배치(크기·위치)는 바꾸지 않습니다.
+ *
+ * 기준: 닌텐도 DS 포켓몬(4·5세대) 화면
+ * - 배경: 배틀 필드의 민트·청록 하늘 + 가로 빛줄기
+ * - 패널: DS 대화창처럼 짙은 바깥 테두리 안쪽에 흰 줄이 한 번 더 있는 회색빛 흰 상자
+ * - 버튼: 4세대 배틀 버튼처럼 위 절반이 밝은 두 톤 + 같은 계열의 진한 테두리 + 흰 글씨 그림자
+ *         (빨강 = 주요 행동, 노랑 = 고르기, 파랑 = 이동, 회색 = 보조)
+ * - 고른 칸·마우스를 올린 칸: 주황 선택 커서
+ * - 글꼴: 갈무리11 (DS 게임 글씨 느낌의 한글 도트 글꼴, SIL OFL 1.1, src/data/fonts/). 글꼴 등록은 theme.css에 있습니다.
+ */
+
+.dsg {
+  --ds-line: #3c4650;
+  --ds-line2: #cfd4c8;
+  --ds-box: linear-gradient(180deg, #fdfdf8, #eff1e8);
+  --ds-well: #e8ebe2;
+  --ds-hot: #f08030;
+  --ds-text: #3a4048;
+  --ds-shadow: #c8c8c0;
+  --ink: #3a4048;
+  --muted: #6c747c;
+  --line: #cfd4c8;
+  --soft: #eef0e8;
+  font-family: "Galmuri11", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,0) 0 22px, rgba(255,255,255,.28) 22px 26px, rgba(255,255,255,0) 26px 61px, rgba(255,255,255,.18) 61px 64px),
+    linear-gradient(180deg, #5ccfc0 0%, #a6ecd8 45%, #d6f7e6 100%);
+}
+.dsg-viewport { background: linear-gradient(180deg, #5ccfc0 0%, #a6ecd8 45%, #d6f7e6 100%); }
+
+/* ---------- 두 톤 버튼 공통 색 ---------- */
+.dsg .mbtn, .dsg .recmore, .dsg .lrow .tp, .dsg .city, .dsg .status-view .retry, .dsg .list .lh .lpager button {
+  --l: #f8d860; --m: #e8b020; --d: #9a7010;
+}
+.dsg .back { --l: #70b0f8; --m: #3878e0; --d: #20489a; }
+.dsg .rlv b, .dsg .tag.bad { --l: #f8786a; --m: #e04838; --d: #9a2a20; }
+.dsg .tag.good { --l: #70b0f8; --m: #3878e0; --d: #20489a; }
+.dsg .lv { --l: #9a6ad0; --m: #7b4aa0; --d: #4a2a70; }
+.dsg .mapbtn, .dsg .namebox, .dsg .lname, .dsg .lrow .nm, .dsg .facts .k { --l: #6c7884; --m: #56616c; --d: #2c343c; }
+
+/* ---------- 위쪽 바 ---------- */
+.dsg .topbar { background: linear-gradient(180deg, #fafaf4 0 55%, #dcdfd4 55%); border-bottom: 4px solid var(--ds-line); }
+.dsg .back {
+  color: #fff; background: linear-gradient(var(--l) 0 50%, var(--m) 50%); border: 3px solid var(--d); border-radius: 12px;
+  text-shadow: 0 2px 0 var(--d); box-shadow: 0 3px 0 rgba(0,0,0,.25); font-weight: 700;
+}
+.dsg .back:hover { color: #fff; border-color: var(--d); filter: brightness(1.08); }
+
+/* ---------- 패널 ---------- */
+.dsg .panel, .dsg .list, .dsg .modal {
+  background: var(--ds-box); border: 3px solid var(--ds-line); border-radius: 12px;
+  box-shadow: inset 0 0 0 2px #fff, 0 4px 0 rgba(0,0,0,.28);
+}
+.dsg .ph, .dsg .list .lh, .dsg .sbar {
+  background: linear-gradient(180deg, #56616c 0 50%, #46505a 50%);
+  text-shadow: 0 2px 0 #1f262c; border-bottom: 3px solid var(--ds-line);
+}
+/* 노란 막대 대신 몬스터볼 표시 */
+.dsg .ph::before, .dsg .list .lh::before {
+  width: 16px; height: 16px; border-radius: 50%; flex: none;
+  background: linear-gradient(#f04030 0 45%, #202830 45% 55%, #fff 55%); box-shadow: 0 0 0 2px #202830;
+}
+.dsg .ph .sub, .dsg .list .lh small { color: #dfe5ea; text-shadow: none; }
+
+/* ---------- 두 톤 버튼·이름표 ---------- */
+.dsg .mbtn, .dsg .recmore, .dsg .lrow .tp, .dsg .status-view .retry, .dsg .list .lh .lpager button,
+.dsg .rlv b, .dsg .tag, .dsg .lv, .dsg .mapbtn, .dsg .namebox, .dsg .lname, .dsg .lrow .nm {
+  color: #fff; background: linear-gradient(var(--l) 0 50%, var(--m) 50%); border: 2px solid var(--d);
+  text-shadow: 0 2px 0 var(--d); box-shadow: 0 2px 0 rgba(0,0,0,.2);
+}
+.dsg .mbtn, .dsg .status-view .retry { border-width: 3px; border-radius: 12px; }
+.dsg .recmore { border-width: 2px; }
+.dsg .recmore:hover, .dsg .mbtn:hover, .dsg .status-view .retry:hover, .dsg .mapbtn:hover:not(:disabled) { filter: brightness(1.08); background: linear-gradient(var(--l) 0 50%, var(--m) 50%); border-color: var(--d); }
+.dsg .list .lh .lpager button:disabled { --l: #9aa2aa; --m: #808890; --d: #50585f; color: #e4e8ec; }
+.dsg .facts .k { background: linear-gradient(var(--l) 0 50%, var(--m) 50%); text-shadow: 0 1px 0 var(--d); }
+.dsg .city { color: #5a4008; background: linear-gradient(#fff3b8 0 50%, #ffe48a 50%); border: 3px solid var(--d); text-shadow: none; }
+
+/* ---------- 타입 표시: 게임 타입 아이콘처럼 진한 테두리와 위쪽 하이라이트 ---------- */
+.dsg .type { border: 2px solid rgba(0,0,0,.28); border-radius: 7px; box-shadow: inset 0 1px 0 rgba(255,255,255,.4); text-shadow: 0 1px 0 rgba(0,0,0,.35); font-weight: 700; }
+.dsg .mlab { border: 2px solid rgba(0,0,0,.25); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); text-shadow: 0 1px 0 rgba(0,0,0,.3); }
+
+/* ---------- 고른 칸·마우스를 올린 칸: 주황 선택 커서 ---------- */
+.dsg .prow { border-bottom-color: var(--ds-line2); }
+.dsg .prow.on { background: linear-gradient(90deg, rgba(240,128,48,.16), transparent 70%); box-shadow: inset 6px 0 0 var(--ds-hot); }
+.dsg .prow.on .mbtn { background: linear-gradient(var(--l) 0 50%, var(--m) 50%); border-color: var(--d); box-shadow: 0 1px 0 rgba(0,0,0,.2); }
+.dsg .recmon { background: #fff; border: 3px solid var(--ds-line2); border-radius: 12px; }
+.dsg .recmon:hover { border-color: var(--ds-hot); background: #fff; }
+.dsg .recmon .rs { border: 2px solid rgba(0,0,0,.22); }
+.dsg .card { background: var(--ds-box); border: 3px solid var(--ds-line); border-radius: 12px; box-shadow: inset 0 0 0 2px #fff, 0 4px 0 rgba(0,0,0,.22); }
+.dsg .card:hover { border-color: var(--ds-hot); box-shadow: inset 0 0 0 2px #fff, 0 0 0 3px rgba(240,128,48,.3), 0 6px 0 rgba(0,0,0,.2); }
+.dsg .ctab { border-bottom: 3px solid var(--ds-line); }
+.dsg .ctab .no, .dsg .dex .no { background: linear-gradient(180deg, #56616c 0 50%, #46505a 50%); text-shadow: 0 2px 0 #1f262c; }
+.dsg .lrow:hover { background: rgba(240,128,48,.1); }
+.dsg .lrow.blank:hover { background: transparent; }
+.dsg .lrow, .dsg .lrow.blank { background: transparent; }
+
+/* ---------- 이름·제목 글씨: 게임 글씨처럼 오른쪽 아래 밝은 그림자 ---------- */
+.dsg .ctab b, .dsg .namerow h1, .dsg .recmon .rn, .dsg .rlv, .dsg .placebar .pname, .dsg .mu .who b {
+  color: var(--ds-text); text-shadow: 2px 2px 0 var(--ds-shadow);
+}
+.dsg .placebar .pname { color: #fff; text-shadow: 0 2px 0 #9a4a10; }
+
+/* ---------- 그 밖의 상자 ---------- */
+.dsg .portrait { border-color: var(--ds-line); }
+.dsg .mon { border: 3px solid var(--ds-line2); background: var(--ds-well); }
+.dsg .dimg, .dsg .cimg { background: radial-gradient(circle at 50% 58%, #fff 0, var(--ds-well) 75%); border: 2px solid var(--ds-line2); }
+.dsg .loc { border-color: var(--ds-line2); background: #fff; }
+.dsg .lmeta span, .dsg .pill { background: var(--ds-well); border-color: var(--ds-line2); }
+.dsg .pill { border: 2px solid var(--ds-line); }
+.dsg .placebar { background: linear-gradient(180deg, #f8a860 0 50%, #e8803a 50%); border-color: var(--ds-line); }
+.dsg .sbox, .dsg .filter { border-color: var(--ds-line); }
+.dsg .fade { background: linear-gradient(180deg, rgba(239,241,232,0), #eff1e8); }
+
+/* ---------- 안내·빈 상태·오류: 게임 대화창 ---------- */
+.dsg .status-view p {
+  padding: 12px 22px; background: #fff; border: 3px solid var(--ds-line); border-radius: 12px;
+  box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 4px #a8b8c8, 0 4px 0 rgba(0,0,0,.2); color: var(--ds-text);
+}

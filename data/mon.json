@@ -1,0 +1,4458 @@
+[
+  {
+    "id": 0,
+    "name": "비크티니",
+    "types": [
+      "psychic",
+      "fire"
+    ],
+    "base_stats": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "base_stat_total": 600,
+    "location_ids": [
+      0
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 0
+  },
+  {
+    "id": 1,
+    "name": "주리비얀",
+    "types": [
+      "grass"
+    ],
+    "base_stats": [
+      45,
+      45,
+      55,
+      45,
+      55,
+      63
+    ],
+    "base_stat_total": 308,
+    "location_ids": null,
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 2,
+        "name": "샤비",
+        "condition": "17"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 2,
+    "name": "샤비",
+    "types": [
+      "grass"
+    ],
+    "base_stats": [
+      60,
+      60,
+      75,
+      60,
+      75,
+      83
+    ],
+    "base_stat_total": 413,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 1,
+        "name": "주리비얀",
+        "condition": "17"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 3,
+        "name": "샤로다",
+        "condition": "36"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 3,
+    "name": "샤로다",
+    "types": [
+      "grass"
+    ],
+    "base_stats": [
+      75,
+      75,
+      95,
+      75,
+      95,
+      113
+    ],
+    "base_stat_total": 528,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 2,
+        "name": "샤비",
+        "condition": "36"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 4,
+    "name": "뚜꾸리",
+    "types": [
+      "fire"
+    ],
+    "base_stats": [
+      65,
+      63,
+      45,
+      45,
+      45,
+      45
+    ],
+    "base_stat_total": 308,
+    "location_ids": null,
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 5,
+        "name": "차오꿀",
+        "condition": "17"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 5,
+    "name": "차오꿀",
+    "types": [
+      "fire",
+      "fighting"
+    ],
+    "base_stats": [
+      90,
+      93,
+      55,
+      70,
+      55,
+      55
+    ],
+    "base_stat_total": 418,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 4,
+        "name": "뚜꾸리",
+        "condition": "17"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 6,
+        "name": "염무왕",
+        "condition": "36"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 6,
+    "name": "염무왕",
+    "types": [
+      "fire",
+      "fighting"
+    ],
+    "base_stats": [
+      110,
+      123,
+      65,
+      100,
+      65,
+      65
+    ],
+    "base_stat_total": 528,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 5,
+        "name": "차오꿀",
+        "condition": "36"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 7,
+    "name": "수댕이",
+    "types": [
+      "water"
+    ],
+    "base_stats": [
+      55,
+      55,
+      45,
+      63,
+      45,
+      45
+    ],
+    "base_stat_total": 308,
+    "location_ids": null,
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 8,
+        "name": "쌍검자비",
+        "condition": "17"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 8,
+    "name": "쌍검자비",
+    "types": [
+      "water"
+    ],
+    "base_stats": [
+      75,
+      75,
+      60,
+      83,
+      60,
+      60
+    ],
+    "base_stat_total": 413,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 7,
+        "name": "수댕이",
+        "condition": "17"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 9,
+        "name": "대검귀",
+        "condition": "36"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 9,
+    "name": "대검귀",
+    "types": [
+      "water"
+    ],
+    "base_stats": [
+      95,
+      100,
+      85,
+      108,
+      70,
+      70
+    ],
+    "base_stat_total": 528,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 8,
+        "name": "쌍검자비",
+        "condition": "36"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 10,
+    "name": "보르쥐",
+    "types": [
+      "normal"
+    ],
+    "base_stats": [
+      45,
+      55,
+      39,
+      35,
+      39,
+      42
+    ],
+    "base_stat_total": 255,
+    "location_ids": [
+      1,
+      2,
+      3,
+      26
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 11,
+        "name": "보르그",
+        "condition": "20"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 11,
+    "name": "보르그",
+    "types": [
+      "normal"
+    ],
+    "base_stats": [
+      60,
+      85,
+      69,
+      60,
+      69,
+      77
+    ],
+    "base_stat_total": 420,
+    "location_ids": [
+      1,
+      7,
+      15,
+      18,
+      26,
+      43
+    ],
+    "evolution_from": [
+      {
+        "id": 10,
+        "name": "보르쥐",
+        "condition": "20"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 12,
+    "name": "요테리",
+    "types": [
+      "normal"
+    ],
+    "base_stats": [
+      45,
+      60,
+      45,
+      25,
+      45,
+      55
+    ],
+    "base_stat_total": 275,
+    "location_ids": [
+      1,
+      2,
+      3
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 13,
+        "name": "하데리어",
+        "condition": "16"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 13,
+    "name": "하데리어",
+    "types": [
+      "normal"
+    ],
+    "base_stats": [
+      65,
+      80,
+      65,
+      35,
+      65,
+      60
+    ],
+    "base_stat_total": 370,
+    "location_ids": [
+      1,
+      10,
+      32,
+      43
+    ],
+    "evolution_from": [
+      {
+        "id": 12,
+        "name": "요테리",
+        "condition": "16"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 14,
+        "name": "바랜드",
+        "condition": "32"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 14,
+    "name": "바랜드",
+    "types": [
+      "normal"
+    ],
+    "base_stats": [
+      85,
+      100,
+      90,
+      45,
+      90,
+      80
+    ],
+    "base_stat_total": 490,
+    "location_ids": [
+      10,
+      32,
+      43
+    ],
+    "evolution_from": [
+      {
+        "id": 13,
+        "name": "하데리어",
+        "condition": "32"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 15,
+    "name": "쌔비냥",
+    "types": [
+      "dark"
+    ],
+    "base_stats": [
+      41,
+      50,
+      37,
+      50,
+      37,
+      66
+    ],
+    "base_stat_total": 281,
+    "location_ids": [
+      2,
+      3,
+      26
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 16,
+        "name": "레파르다스",
+        "condition": "20"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 16,
+    "name": "레파르다스",
+    "types": [
+      "dark"
+    ],
+    "base_stats": [
+      64,
+      88,
+      50,
+      88,
+      50,
+      106
+    ],
+    "base_stat_total": 446,
+    "location_ids": [
+      5,
+      9,
+      16,
+      26
+    ],
+    "evolution_from": [
+      {
+        "id": 15,
+        "name": "쌔비냥",
+        "condition": "20"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 17,
+    "name": "야나프",
+    "types": [
+      "grass"
+    ],
+    "base_stats": [
+      50,
+      53,
+      48,
+      53,
+      48,
+      64
+    ],
+    "base_stat_total": 316,
+    "location_ids": [
+      28,
+      31,
+      26
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 18,
+        "name": "야나키",
+        "condition": "리프의돌"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 18,
+    "name": "야나키",
+    "types": [
+      "grass"
+    ],
+    "base_stats": [
+      75,
+      98,
+      63,
+      98,
+      63,
+      101
+    ],
+    "base_stat_total": 498,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 17,
+        "name": "야나프",
+        "condition": "리프의돌"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 19,
+    "name": "바오프",
+    "types": [
+      "fire"
+    ],
+    "base_stats": [
+      50,
+      53,
+      48,
+      53,
+      48,
+      64
+    ],
+    "base_stat_total": 316,
+    "location_ids": [
+      28,
+      31,
+      26
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 20,
+        "name": "바오키",
+        "condition": "불꽃의돌"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 20,
+    "name": "바오키",
+    "types": [
+      "fire"
+    ],
+    "base_stats": [
+      75,
+      98,
+      63,
+      98,
+      63,
+      101
+    ],
+    "base_stat_total": 498,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 19,
+        "name": "바오프",
+        "condition": "불꽃의돌"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 21,
+    "name": "앗차프",
+    "types": [
+      "water"
+    ],
+    "base_stats": [
+      50,
+      53,
+      48,
+      53,
+      48,
+      64
+    ],
+    "base_stat_total": 316,
+    "location_ids": [
+      28,
+      31,
+      26
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 22,
+        "name": "앗차키",
+        "condition": "물의돌"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 22,
+    "name": "앗차키",
+    "types": [
+      "water"
+    ],
+    "base_stats": [
+      75,
+      98,
+      63,
+      98,
+      63,
+      101
+    ],
+    "base_stat_total": 498,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 21,
+        "name": "앗차프",
+        "condition": "물의돌"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 23,
+    "name": "몽나",
+    "types": [
+      "psychic"
+    ],
+    "base_stats": [
+      76,
+      25,
+      45,
+      67,
+      55,
+      24
+    ],
+    "base_stat_total": 292,
+    "location_ids": [
+      26
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 24,
+        "name": "몽얌나",
+        "condition": "달의돌"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 24,
+    "name": "몽얌나",
+    "types": [
+      "psychic"
+    ],
+    "base_stats": [
+      116,
+      55,
+      85,
+      107,
+      95,
+      29
+    ],
+    "base_stat_total": 487,
+    "location_ids": [
+      26
+    ],
+    "evolution_from": [
+      {
+        "id": 23,
+        "name": "몽나",
+        "condition": "달의돌"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 25,
+    "name": "콩둘기",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "base_stats": [
+      50,
+      55,
+      50,
+      36,
+      30,
+      43
+    ],
+    "base_stat_total": 264,
+    "location_ids": [
+      3,
+      28
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 26,
+        "name": "유토브",
+        "condition": "21"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 26,
+    "name": "유토브",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "base_stats": [
+      62,
+      77,
+      62,
+      50,
+      42,
+      65
+    ],
+    "base_stat_total": 358,
+    "location_ids": [
+      6,
+      7,
+      12,
+      28,
+      31,
+      37
+    ],
+    "evolution_from": [
+      {
+        "id": 25,
+        "name": "콩둘기",
+        "condition": "21"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 27,
+        "name": "켄호로우",
+        "condition": "32"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 27,
+    "name": "켄호로우",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "base_stats": [
+      80,
+      105,
+      80,
+      65,
+      55,
+      93
+    ],
+    "base_stat_total": 478,
+    "location_ids": [
+      6,
+      7,
+      12,
+      31,
+      37
+    ],
+    "evolution_from": [
+      {
+        "id": 26,
+        "name": "유토브",
+        "condition": "32"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 28,
+    "name": "줄뮤마",
+    "types": [
+      "electric"
+    ],
+    "base_stats": [
+      45,
+      60,
+      32,
+      50,
+      32,
+      76
+    ],
+    "base_stat_total": 295,
+    "location_ids": [
+      3
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 29,
+        "name": "제브라이카",
+        "condition": "27"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 29,
+    "name": "제브라이카",
+    "types": [
+      "electric"
+    ],
+    "base_stats": [
+      75,
+      100,
+      63,
+      80,
+      63,
+      116
+    ],
+    "base_stat_total": 497,
+    "location_ids": [
+      7
+    ],
+    "evolution_from": [
+      {
+        "id": 28,
+        "name": "줄뮤마",
+        "condition": "27"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 30,
+    "name": "단굴",
+    "types": [
+      "rock"
+    ],
+    "base_stats": [
+      55,
+      75,
+      85,
+      25,
+      25,
+      15
+    ],
+    "base_stat_total": 280,
+    "location_ids": [
+      27
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 31,
+        "name": "암트르",
+        "condition": "25"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 31,
+    "name": "암트르",
+    "types": [
+      "rock"
+    ],
+    "base_stats": [
+      70,
+      105,
+      105,
+      50,
+      40,
+      20
+    ],
+    "base_stat_total": 390,
+    "location_ids": [
+      33,
+      34,
+      36,
+      39,
+      40
+    ],
+    "evolution_from": [
+      {
+        "id": 30,
+        "name": "단굴",
+        "condition": "25"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 32,
+        "name": "기가이어스",
+        "condition": "통신"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 32,
+    "name": "기가이어스",
+    "types": [
+      "rock"
+    ],
+    "base_stats": [
+      85,
+      135,
+      130,
+      60,
+      70,
+      25
+    ],
+    "base_stat_total": 505,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 31,
+        "name": "암트르",
+        "condition": "통신"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 33,
+    "name": "또르박쥐",
+    "types": [
+      "psychic",
+      "flying"
+    ],
+    "base_stats": [
+      55,
+      45,
+      43,
+      55,
+      43,
+      72
+    ],
+    "base_stat_total": 313,
+    "location_ids": [
+      27,
+      34,
+      36,
+      39
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 34,
+        "name": "맘박쥐",
+        "condition": "친밀도"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 34,
+    "name": "맘박쥐",
+    "types": [
+      "psychic",
+      "flying"
+    ],
+    "base_stats": [
+      67,
+      57,
+      55,
+      77,
+      55,
+      114
+    ],
+    "base_stat_total": 425,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 33,
+        "name": "또르박쥐",
+        "condition": "친밀도"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 35,
+    "name": "두더류",
+    "types": [
+      "ground"
+    ],
+    "base_stats": [
+      60,
+      85,
+      40,
+      30,
+      45,
+      68
+    ],
+    "base_stat_total": 328,
+    "location_ids": [
+      27,
+      33,
+      34,
+      36
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 36,
+        "name": "몰드류",
+        "condition": "31"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 36,
+    "name": "몰드류",
+    "types": [
+      "ground",
+      "steel"
+    ],
+    "base_stats": [
+      110,
+      135,
+      60,
+      50,
+      65,
+      88
+    ],
+    "base_stat_total": 508,
+    "location_ids": [
+      39,
+      40
+    ],
+    "evolution_from": [
+      {
+        "id": 35,
+        "name": "두더류",
+        "condition": "31"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 37,
+    "name": "다부니",
+    "types": [
+      "normal"
+    ],
+    "base_stats": [
+      103,
+      60,
+      86,
+      60,
+      86,
+      50
+    ],
+    "base_stat_total": 445,
+    "location_ids": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      25,
+      26,
+      28,
+      31,
+      32,
+      37,
+      40,
+      43
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 38,
+    "name": "으랏차",
+    "types": [
+      "fighting"
+    ],
+    "base_stats": [
+      75,
+      80,
+      55,
+      25,
+      35,
+      35
+    ],
+    "base_stat_total": 305,
+    "location_ids": [
+      28,
+      32
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 39,
+        "name": "토쇠골",
+        "condition": "25"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 39,
+    "name": "토쇠골",
+    "types": [
+      "fighting"
+    ],
+    "base_stats": [
+      85,
+      105,
+      85,
+      40,
+      50,
+      40
+    ],
+    "base_stat_total": 405,
+    "location_ids": [
+      36
+    ],
+    "evolution_from": [
+      {
+        "id": 38,
+        "name": "으랏차",
+        "condition": "25"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 40,
+        "name": "노보청",
+        "condition": "통신"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 40,
+    "name": "노보청",
+    "types": [
+      "fighting"
+    ],
+    "base_stats": [
+      105,
+      140,
+      95,
+      55,
+      65,
+      45
+    ],
+    "base_stat_total": 505,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 39,
+        "name": "토쇠골",
+        "condition": "통신"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 41,
+    "name": "동챙이",
+    "types": [
+      "water"
+    ],
+    "base_stats": [
+      50,
+      50,
+      40,
+      50,
+      40,
+      64
+    ],
+    "base_stat_total": 294,
+    "location_ids": [
+      28
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 42,
+        "name": "두까비",
+        "condition": "25"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 42,
+    "name": "두까비",
+    "types": [
+      "water",
+      "ground"
+    ],
+    "base_stats": [
+      75,
+      65,
+      55,
+      65,
+      55,
+      69
+    ],
+    "base_stat_total": 384,
+    "location_ids": [
+      8,
+      38
+    ],
+    "evolution_from": [
+      {
+        "id": 41,
+        "name": "동챙이",
+        "condition": "25"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 43,
+        "name": "두빅굴",
+        "condition": "36"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 43,
+    "name": "두빅굴",
+    "types": [
+      "water",
+      "ground"
+    ],
+    "base_stats": [
+      105,
+      85,
+      75,
+      85,
+      75,
+      74
+    ],
+    "base_stat_total": 499,
+    "location_ids": [
+      8,
+      38
+    ],
+    "evolution_from": [
+      {
+        "id": 42,
+        "name": "두까비",
+        "condition": "36"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 44,
+    "name": "던지미",
+    "types": [
+      "fighting"
+    ],
+    "base_stats": [
+      120,
+      100,
+      85,
+      30,
+      85,
+      45
+    ],
+    "base_stat_total": 465,
+    "location_ids": [
+      10,
+      15,
+      18,
+      28
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 45,
+    "name": "타격귀",
+    "types": [
+      "fighting"
+    ],
+    "base_stats": [
+      75,
+      125,
+      75,
+      30,
+      75,
+      85
+    ],
+    "base_stat_total": 465,
+    "location_ids": [
+      10,
+      15,
+      18,
+      28
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 46,
+    "name": "두르보",
+    "types": [
+      "bug",
+      "grass"
+    ],
+    "base_stats": [
+      45,
+      53,
+      70,
+      40,
+      60,
+      42
+    ],
+    "base_stat_total": 310,
+    "location_ids": [
+      28
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 47,
+        "name": "두르쿤",
+        "condition": "20"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 47,
+    "name": "두르쿤",
+    "types": [
+      "bug",
+      "grass"
+    ],
+    "base_stats": [
+      55,
+      63,
+      90,
+      50,
+      80,
+      42
+    ],
+    "base_stat_total": 380,
+    "location_ids": [
+      6,
+      31,
+      28
+    ],
+    "evolution_from": [
+      {
+        "id": 46,
+        "name": "두르보",
+        "condition": "20"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 48,
+        "name": "모아머",
+        "condition": "친밀도"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 48,
+    "name": "모아머",
+    "types": [
+      "bug",
+      "grass"
+    ],
+    "base_stats": [
+      75,
+      103,
+      80,
+      70,
+      70,
+      92
+    ],
+    "base_stat_total": 490,
+    "location_ids": [
+      6,
+      31
+    ],
+    "evolution_from": [
+      {
+        "id": 47,
+        "name": "두르쿤",
+        "condition": "친밀도"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 49,
+    "name": "마디네",
+    "types": [
+      "bug",
+      "poison"
+    ],
+    "base_stats": [
+      30,
+      45,
+      59,
+      30,
+      39,
+      57
+    ],
+    "base_stat_total": 260,
+    "location_ids": [
+      28,
+      31
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 50,
+        "name": "휠구",
+        "condition": "22"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 50,
+    "name": "휠구",
+    "types": [
+      "bug",
+      "poison"
+    ],
+    "base_stats": [
+      40,
+      55,
+      99,
+      40,
+      79,
+      47
+    ],
+    "base_stat_total": 360,
+    "location_ids": [
+      28
+    ],
+    "evolution_from": [
+      {
+        "id": 49,
+        "name": "마디네",
+        "condition": "22"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 51,
+        "name": "펜드라",
+        "condition": "30"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 51,
+    "name": "펜드라",
+    "types": [
+      "bug",
+      "poison"
+    ],
+    "base_stats": [
+      60,
+      90,
+      89,
+      55,
+      69,
+      112
+    ],
+    "base_stat_total": 475,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 50,
+        "name": "휠구",
+        "condition": "30"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 52,
+    "name": "소미안",
+    "types": [
+      "grass"
+    ],
+    "base_stats": [
+      40,
+      27,
+      60,
+      37,
+      50,
+      66
+    ],
+    "base_stat_total": 280,
+    "location_ids": [
+      28,
+      31,
+      42
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 53,
+        "name": "엘풍",
+        "condition": "태양의돌"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 53,
+    "name": "엘풍",
+    "types": [
+      "grass"
+    ],
+    "base_stats": [
+      60,
+      67,
+      85,
+      77,
+      75,
+      116
+    ],
+    "base_stat_total": 480,
+    "location_ids": [
+      28,
+      31,
+      42
+    ],
+    "evolution_from": [
+      {
+        "id": 52,
+        "name": "소미안",
+        "condition": "태양의돌"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 54,
+    "name": "치릴리",
+    "types": [
+      "grass"
+    ],
+    "base_stats": [
+      45,
+      35,
+      50,
+      70,
+      50,
+      30
+    ],
+    "base_stat_total": 280,
+    "location_ids": [
+      28,
+      31,
+      42
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 55,
+        "name": "드레디어",
+        "condition": "태양의돌"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 55,
+    "name": "드레디어",
+    "types": [
+      "grass"
+    ],
+    "base_stats": [
+      70,
+      60,
+      75,
+      110,
+      75,
+      90
+    ],
+    "base_stat_total": 480,
+    "location_ids": [
+      28,
+      31,
+      42
+    ],
+    "evolution_from": [
+      {
+        "id": 54,
+        "name": "치릴리",
+        "condition": "태양의돌"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 56,
+    "name": "배쓰나이",
+    "types": [
+      "water"
+    ],
+    "base_stats": [
+      70,
+      92,
+      65,
+      80,
+      55,
+      98
+    ],
+    "base_stat_total": 460,
+    "location_ids": [
+      1,
+      3,
+      6,
+      11,
+      14,
+      25,
+      27,
+      28,
+      31,
+      37,
+      39,
+      40,
+      42
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 57,
+    "name": "깜눈크",
+    "types": [
+      "ground",
+      "dark"
+    ],
+    "base_stats": [
+      50,
+      72,
+      35,
+      35,
+      35,
+      65
+    ],
+    "base_stat_total": 292,
+    "location_ids": [
+      4,
+      29,
+      30
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 58,
+        "name": "악비르",
+        "condition": "29"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 58,
+    "name": "악비르",
+    "types": [
+      "ground",
+      "dark"
+    ],
+    "base_stats": [
+      60,
+      82,
+      45,
+      45,
+      45,
+      74
+    ],
+    "base_stat_total": 351,
+    "location_ids": [
+      30
+    ],
+    "evolution_from": [
+      {
+        "id": 57,
+        "name": "깜눈크",
+        "condition": "29"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 59,
+        "name": "악비아르",
+        "condition": "40"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 59,
+    "name": "악비아르",
+    "types": [
+      "ground",
+      "dark"
+    ],
+    "base_stats": [
+      95,
+      117,
+      70,
+      65,
+      70,
+      92
+    ],
+    "base_stat_total": 509,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 58,
+        "name": "악비르",
+        "condition": "40"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 60,
+    "name": "달막화",
+    "types": [
+      "fire"
+    ],
+    "base_stats": [
+      70,
+      90,
+      45,
+      15,
+      45,
+      50
+    ],
+    "base_stat_total": 315,
+    "location_ids": [
+      4,
+      29
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 61,
+        "name": "불비달마",
+        "condition": "35"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 61,
+    "name": "불비달마",
+    "types": [
+      "fire"
+    ],
+    "base_stats": [
+      105,
+      140,
+      55,
+      30,
+      55,
+      95
+    ],
+    "base_stat_total": 480,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 60,
+        "name": "달막화",
+        "condition": "35"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 62,
+    "name": "마라카치",
+    "types": [
+      "grass"
+    ],
+    "base_stats": [
+      75,
+      86,
+      67,
+      106,
+      67,
+      60
+    ],
+    "base_stat_total": 461,
+    "location_ids": [
+      29
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 63,
+    "name": "돌살이",
+    "types": [
+      "bug",
+      "rock"
+    ],
+    "base_stats": [
+      50,
+      65,
+      85,
+      35,
+      35,
+      55
+    ],
+    "base_stat_total": 325,
+    "location_ids": [
+      29
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 64,
+        "name": "암팰리스",
+        "condition": "34"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 64,
+    "name": "암팰리스",
+    "types": [
+      "bug",
+      "rock"
+    ],
+    "base_stats": [
+      70,
+      95,
+      125,
+      65,
+      75,
+      45
+    ],
+    "base_stat_total": 475,
+    "location_ids": [
+      18
+    ],
+    "evolution_from": [
+      {
+        "id": 63,
+        "name": "돌살이",
+        "condition": "34"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 65,
+    "name": "곤율랭",
+    "types": [
+      "dark",
+      "fighting"
+    ],
+    "base_stats": [
+      50,
+      75,
+      70,
+      35,
+      70,
+      48
+    ],
+    "base_stat_total": 348,
+    "location_ids": [
+      1,
+      4,
+      18,
+      29,
+      43
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 66,
+        "name": "곤율거니",
+        "condition": "39"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 66,
+    "name": "곤율거니",
+    "types": [
+      "dark",
+      "fighting"
+    ],
+    "base_stats": [
+      65,
+      90,
+      115,
+      45,
+      115,
+      58
+    ],
+    "base_stat_total": 488,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 65,
+        "name": "곤율랭",
+        "condition": "39"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 67,
+    "name": "심보러",
+    "types": [
+      "psychic",
+      "flying"
+    ],
+    "base_stats": [
+      72,
+      58,
+      80,
+      103,
+      80,
+      97
+    ],
+    "base_stat_total": 490,
+    "location_ids": [
+      29
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 68,
+    "name": "데스마스",
+    "types": [
+      "ghost"
+    ],
+    "base_stats": [
+      38,
+      30,
+      85,
+      55,
+      65,
+      30
+    ],
+    "base_stat_total": 303,
+    "location_ids": [
+      30
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 69,
+        "name": "데스니칸",
+        "condition": "34"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 69,
+    "name": "데스니칸",
+    "types": [
+      "ghost"
+    ],
+    "base_stats": [
+      58,
+      50,
+      145,
+      95,
+      105,
+      30
+    ],
+    "base_stat_total": 483,
+    "location_ids": [
+      30
+    ],
+    "evolution_from": [
+      {
+        "id": 68,
+        "name": "데스마스",
+        "condition": "34"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 70,
+    "name": "프로토가",
+    "types": [
+      "water",
+      "rock"
+    ],
+    "base_stats": [
+      54,
+      78,
+      103,
+      53,
+      45,
+      22
+    ],
+    "base_stat_total": 355,
+    "location_ids": null,
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 71,
+        "name": "늑골라",
+        "condition": "37"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 71,
+    "name": "늑골라",
+    "types": [
+      "water",
+      "rock"
+    ],
+    "base_stats": [
+      74,
+      108,
+      133,
+      83,
+      65,
+      32
+    ],
+    "base_stat_total": 495,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 70,
+        "name": "프로토가",
+        "condition": "37"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 72,
+    "name": "아켄",
+    "types": [
+      "rock",
+      "flying"
+    ],
+    "base_stats": [
+      55,
+      112,
+      45,
+      74,
+      45,
+      70
+    ],
+    "base_stat_total": 401,
+    "location_ids": null,
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 73,
+        "name": "아케오스",
+        "condition": "37"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 73,
+    "name": "아케오스",
+    "types": [
+      "rock",
+      "flying"
+    ],
+    "base_stats": [
+      75,
+      140,
+      65,
+      112,
+      65,
+      110
+    ],
+    "base_stat_total": 567,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 72,
+        "name": "아켄",
+        "condition": "37"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 74,
+    "name": "깨봉이",
+    "types": [
+      "poison"
+    ],
+    "base_stats": [
+      50,
+      50,
+      62,
+      40,
+      62,
+      65
+    ],
+    "base_stat_total": 329,
+    "location_ids": [
+      5,
+      16
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 75,
+        "name": "더스트나",
+        "condition": "36"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 75,
+    "name": "더스트나",
+    "types": [
+      "poison"
+    ],
+    "base_stats": [
+      80,
+      95,
+      82,
+      60,
+      82,
+      75
+    ],
+    "base_stat_total": 474,
+    "location_ids": [
+      9
+    ],
+    "evolution_from": [
+      {
+        "id": 74,
+        "name": "깨봉이",
+        "condition": "36"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 76,
+    "name": "조로아",
+    "types": [
+      "dark"
+    ],
+    "base_stats": [
+      40,
+      65,
+      40,
+      80,
+      40,
+      65
+    ],
+    "base_stat_total": 330,
+    "location_ids": null,
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 77,
+        "name": "조로아크",
+        "condition": "30"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 77,
+    "name": "조로아크",
+    "types": [
+      "dark"
+    ],
+    "base_stats": [
+      60,
+      105,
+      60,
+      120,
+      60,
+      105
+    ],
+    "base_stat_total": 510,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 76,
+        "name": "조로아",
+        "condition": "30"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 78,
+    "name": "치라미",
+    "types": [
+      "normal"
+    ],
+    "base_stats": [
+      55,
+      50,
+      40,
+      40,
+      40,
+      75
+    ],
+    "base_stat_total": 300,
+    "location_ids": [
+      5,
+      9,
+      16,
+      32
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 79,
+        "name": "치라치노",
+        "condition": "빛의돌"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 79,
+    "name": "치라치노",
+    "types": [
+      "normal"
+    ],
+    "base_stats": [
+      75,
+      95,
+      60,
+      65,
+      60,
+      115
+    ],
+    "base_stat_total": 470,
+    "location_ids": [
+      5,
+      9,
+      16,
+      32
+    ],
+    "evolution_from": [
+      {
+        "id": 78,
+        "name": "치라미",
+        "condition": "빛의돌"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 80,
+    "name": "고디탱",
+    "types": [
+      "psychic"
+    ],
+    "base_stats": [
+      45,
+      30,
+      50,
+      55,
+      65,
+      45
+    ],
+    "base_stat_total": 290,
+    "location_ids": [
+      5,
+      16
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 81,
+        "name": "고디보미",
+        "condition": "32"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 81,
+    "name": "고디보미",
+    "types": [
+      "psychic"
+    ],
+    "base_stats": [
+      60,
+      45,
+      70,
+      75,
+      85,
+      55
+    ],
+    "base_stat_total": 390,
+    "location_ids": [
+      9
+    ],
+    "evolution_from": [
+      {
+        "id": 80,
+        "name": "고디탱",
+        "condition": "32"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 82,
+        "name": "고디모아젤",
+        "condition": "41"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 82,
+    "name": "고디모아젤",
+    "types": [
+      "psychic"
+    ],
+    "base_stats": [
+      70,
+      55,
+      95,
+      95,
+      110,
+      65
+    ],
+    "base_stat_total": 490,
+    "location_ids": [
+      9
+    ],
+    "evolution_from": [
+      {
+        "id": 81,
+        "name": "고디보미",
+        "condition": "41"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 83,
+    "name": "유니란",
+    "types": [
+      "psychic"
+    ],
+    "base_stats": [
+      45,
+      30,
+      40,
+      105,
+      50,
+      20
+    ],
+    "base_stat_total": 290,
+    "location_ids": [
+      5,
+      16
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 84,
+        "name": "듀란",
+        "condition": "32"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 84,
+    "name": "듀란",
+    "types": [
+      "psychic"
+    ],
+    "base_stats": [
+      65,
+      40,
+      50,
+      125,
+      60,
+      30
+    ],
+    "base_stat_total": 370,
+    "location_ids": [
+      9
+    ],
+    "evolution_from": [
+      {
+        "id": 83,
+        "name": "유니란",
+        "condition": "32"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 85,
+        "name": "란쿨루스",
+        "condition": "41"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 85,
+    "name": "란쿨루스",
+    "types": [
+      "psychic"
+    ],
+    "base_stats": [
+      110,
+      65,
+      75,
+      125,
+      85,
+      30
+    ],
+    "base_stat_total": 490,
+    "location_ids": [
+      9
+    ],
+    "evolution_from": [
+      {
+        "id": 84,
+        "name": "듀란",
+        "condition": "41"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 86,
+    "name": "꼬지보리",
+    "types": [
+      "water",
+      "flying"
+    ],
+    "base_stats": [
+      62,
+      44,
+      50,
+      44,
+      50,
+      55
+    ],
+    "base_stat_total": 305,
+    "location_ids": [
+      24
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 87,
+        "name": "스완나",
+        "condition": "35"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 87,
+    "name": "스완나",
+    "types": [
+      "water",
+      "flying"
+    ],
+    "base_stats": [
+      75,
+      87,
+      63,
+      87,
+      63,
+      98
+    ],
+    "base_stat_total": 473,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 86,
+        "name": "꼬지보리",
+        "condition": "35"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 88,
+    "name": "바닐프티",
+    "types": [
+      "ice"
+    ],
+    "base_stats": [
+      36,
+      50,
+      50,
+      65,
+      60,
+      44
+    ],
+    "base_stat_total": 305,
+    "location_ids": [
+      6,
+      32,
+      37
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 89,
+        "name": "바닐리치",
+        "condition": "35"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 89,
+    "name": "바닐리치",
+    "types": [
+      "ice"
+    ],
+    "base_stats": [
+      51,
+      65,
+      65,
+      80,
+      75,
+      59
+    ],
+    "base_stat_total": 395,
+    "location_ids": [
+      37
+    ],
+    "evolution_from": [
+      {
+        "id": 88,
+        "name": "바닐프티",
+        "condition": "35"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 90,
+        "name": "배바닐라",
+        "condition": "47"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 90,
+    "name": "배바닐라",
+    "types": [
+      "ice"
+    ],
+    "base_stats": [
+      71,
+      95,
+      85,
+      110,
+      95,
+      79
+    ],
+    "base_stat_total": 535,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 89,
+        "name": "바닐리치",
+        "condition": "47"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 91,
+    "name": "사철록",
+    "types": [
+      "normal",
+      "grass"
+    ],
+    "base_stats": [
+      60,
+      60,
+      50,
+      40,
+      50,
+      75
+    ],
+    "base_stat_total": 335,
+    "location_ids": [
+      6,
+      7,
+      37
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 92,
+        "name": "바라철록",
+        "condition": "34"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 92,
+    "name": "바라철록",
+    "types": [
+      "normal",
+      "grass"
+    ],
+    "base_stats": [
+      80,
+      100,
+      70,
+      60,
+      70,
+      95
+    ],
+    "base_stat_total": 475,
+    "location_ids": [
+      37
+    ],
+    "evolution_from": [
+      {
+        "id": 91,
+        "name": "사철록",
+        "condition": "34"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 93,
+    "name": "에몽가",
+    "types": [
+      "electric",
+      "flying"
+    ],
+    "base_stats": [
+      55,
+      75,
+      60,
+      75,
+      60,
+      103
+    ],
+    "base_stat_total": 428,
+    "location_ids": [
+      5,
+      6,
+      7,
+      10,
+      11,
+      16,
+      25,
+      31,
+      37,
+      40,
+      42
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 94,
+    "name": "딱정곤",
+    "types": [
+      "bug"
+    ],
+    "base_stats": [
+      50,
+      75,
+      45,
+      40,
+      45,
+      60
+    ],
+    "base_stat_total": 315,
+    "location_ids": [
+      6,
+      11
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 95,
+        "name": "슈바르고",
+        "condition": "통신"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 95,
+    "name": "슈바르고",
+    "types": [
+      "bug",
+      "steel"
+    ],
+    "base_stats": [
+      70,
+      135,
+      105,
+      60,
+      105,
+      20
+    ],
+    "base_stat_total": 495,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 94,
+        "name": "딱정곤",
+        "condition": "통신"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 96,
+    "name": "깜놀버슬",
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "base_stats": [
+      69,
+      55,
+      45,
+      55,
+      55,
+      15
+    ],
+    "base_stat_total": 294,
+    "location_ids": [
+      6,
+      7,
+      10
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 97,
+        "name": "뽀록나",
+        "condition": "39"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 97,
+    "name": "뽀록나",
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "base_stats": [
+      114,
+      85,
+      70,
+      85,
+      80,
+      30
+    ],
+    "base_stat_total": 464,
+    "location_ids": [
+      10,
+      11
+    ],
+    "evolution_from": [
+      {
+        "id": 96,
+        "name": "깜놀버슬",
+        "condition": "39"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 98,
+    "name": "탱그릴",
+    "types": [
+      "water",
+      "ghost"
+    ],
+    "base_stats": [
+      55,
+      40,
+      50,
+      65,
+      85,
+      40
+    ],
+    "base_stat_total": 335,
+    "location_ids": [
+      4,
+      17,
+      43
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 99,
+        "name": "탱탱겔",
+        "condition": "40"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 99,
+    "name": "탱탱겔",
+    "types": [
+      "water",
+      "ghost"
+    ],
+    "base_stats": [
+      100,
+      60,
+      70,
+      85,
+      105,
+      60
+    ],
+    "base_stat_total": 480,
+    "location_ids": [
+      4,
+      17,
+      18,
+      43
+    ],
+    "evolution_from": [
+      {
+        "id": 98,
+        "name": "탱그릴",
+        "condition": "40"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 100,
+    "name": "맘복치",
+    "types": [
+      "water"
+    ],
+    "base_stats": [
+      165,
+      75,
+      80,
+      40,
+      45,
+      65
+    ],
+    "base_stat_total": 470,
+    "location_ids": [
+      4,
+      17,
+      18,
+      43
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 101,
+    "name": "파쪼옥",
+    "types": [
+      "bug",
+      "electric"
+    ],
+    "base_stats": [
+      50,
+      47,
+      50,
+      57,
+      50,
+      65
+    ],
+    "base_stat_total": 319,
+    "location_ids": [
+      33
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 102,
+        "name": "전툴라",
+        "condition": "36"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 102,
+    "name": "전툴라",
+    "types": [
+      "bug",
+      "electric"
+    ],
+    "base_stats": [
+      70,
+      77,
+      60,
+      97,
+      60,
+      108
+    ],
+    "base_stat_total": 472,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 101,
+        "name": "파쪼옥",
+        "condition": "36"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 103,
+    "name": "철시드",
+    "types": [
+      "grass",
+      "steel"
+    ],
+    "base_stats": [
+      44,
+      50,
+      91,
+      24,
+      86,
+      10
+    ],
+    "base_stat_total": 305,
+    "location_ids": [
+      33
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 104,
+        "name": "너트령",
+        "condition": "40"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 104,
+    "name": "너트령",
+    "types": [
+      "grass",
+      "steel"
+    ],
+    "base_stats": [
+      74,
+      94,
+      131,
+      54,
+      116,
+      20
+    ],
+    "base_stat_total": 489,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 103,
+        "name": "철시드",
+        "condition": "40"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 105,
+    "name": "기어르",
+    "types": [
+      "steel"
+    ],
+    "base_stats": [
+      40,
+      55,
+      70,
+      45,
+      60,
+      30
+    ],
+    "base_stat_total": 300,
+    "location_ids": [
+      33,
+      43
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 106,
+        "name": "기기어르",
+        "condition": "38"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 106,
+    "name": "기기어르",
+    "types": [
+      "steel"
+    ],
+    "base_stats": [
+      60,
+      80,
+      95,
+      70,
+      85,
+      50
+    ],
+    "base_stat_total": 440,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 105,
+        "name": "기어르",
+        "condition": "38"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 107,
+        "name": "기기기어르",
+        "condition": "49"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 107,
+    "name": "기기기어르",
+    "types": [
+      "steel"
+    ],
+    "base_stats": [
+      60,
+      100,
+      115,
+      70,
+      85,
+      90
+    ],
+    "base_stat_total": 520,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 106,
+        "name": "기기어르",
+        "condition": "49"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 108,
+    "name": "저리어",
+    "types": [
+      "electric"
+    ],
+    "base_stats": [
+      35,
+      55,
+      40,
+      45,
+      40,
+      60
+    ],
+    "base_stat_total": 275,
+    "location_ids": [
+      33
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 109,
+        "name": "저리릴",
+        "condition": "39"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 109,
+    "name": "저리릴",
+    "types": [
+      "electric"
+    ],
+    "base_stats": [
+      65,
+      85,
+      70,
+      75,
+      70,
+      40
+    ],
+    "base_stat_total": 405,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 108,
+        "name": "저리어",
+        "condition": "39"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 110,
+        "name": "저리더프",
+        "condition": "천둥의돌"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 110,
+    "name": "저리더프",
+    "types": [
+      "electric"
+    ],
+    "base_stats": [
+      85,
+      115,
+      80,
+      105,
+      80,
+      50
+    ],
+    "base_stat_total": 515,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 109,
+        "name": "저리릴",
+        "condition": "천둥의돌"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 111,
+    "name": "리그레",
+    "types": [
+      "psychic"
+    ],
+    "base_stats": [
+      55,
+      55,
+      55,
+      85,
+      55,
+      30
+    ],
+    "base_stat_total": 335,
+    "location_ids": [
+      35
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 112,
+        "name": "벰크",
+        "condition": "42"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 112,
+    "name": "벰크",
+    "types": [
+      "psychic"
+    ],
+    "base_stats": [
+      75,
+      75,
+      75,
+      125,
+      95,
+      40
+    ],
+    "base_stat_total": 485,
+    "location_ids": [
+      14
+    ],
+    "evolution_from": [
+      {
+        "id": 111,
+        "name": "리그레",
+        "condition": "42"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 113,
+    "name": "불켜미",
+    "types": [
+      "ghost",
+      "fire"
+    ],
+    "base_stats": [
+      50,
+      30,
+      55,
+      65,
+      55,
+      20
+    ],
+    "base_stat_total": 275,
+    "location_ids": [
+      35
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 114,
+        "name": "램프라",
+        "condition": "41"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 114,
+    "name": "램프라",
+    "types": [
+      "ghost",
+      "fire"
+    ],
+    "base_stats": [
+      60,
+      40,
+      60,
+      95,
+      60,
+      55
+    ],
+    "base_stat_total": 370,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 113,
+        "name": "불켜미",
+        "condition": "41"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 115,
+        "name": "샹델라",
+        "condition": "어둠의돌"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 115,
+    "name": "샹델라",
+    "types": [
+      "ghost",
+      "fire"
+    ],
+    "base_stats": [
+      60,
+      55,
+      90,
+      145,
+      90,
+      80
+    ],
+    "base_stat_total": 520,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 114,
+        "name": "램프라",
+        "condition": "어둠의돌"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 116,
+    "name": "터검니",
+    "types": [
+      "dragon"
+    ],
+    "base_stats": [
+      46,
+      87,
+      60,
+      30,
+      40,
+      57
+    ],
+    "base_stat_total": 320,
+    "location_ids": [
+      34
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 117,
+        "name": "액슨도",
+        "condition": "38"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 117,
+    "name": "액슨도",
+    "types": [
+      "dragon"
+    ],
+    "base_stats": [
+      66,
+      117,
+      70,
+      40,
+      50,
+      67
+    ],
+    "base_stat_total": 410,
+    "location_ids": [
+      39
+    ],
+    "evolution_from": [
+      {
+        "id": 116,
+        "name": "터검니",
+        "condition": "38"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 118,
+        "name": "액스라이즈",
+        "condition": "48"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 118,
+    "name": "액스라이즈",
+    "types": [
+      "dragon"
+    ],
+    "base_stats": [
+      76,
+      147,
+      90,
+      60,
+      70,
+      97
+    ],
+    "base_stat_total": 540,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 117,
+        "name": "액슨도",
+        "condition": "48"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 119,
+    "name": "코고미",
+    "types": [
+      "ice"
+    ],
+    "base_stats": [
+      55,
+      70,
+      40,
+      60,
+      40,
+      40
+    ],
+    "base_stat_total": 305,
+    "location_ids": [
+      7,
+      36,
+      37
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 120,
+        "name": "툰베어",
+        "condition": "37"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 120,
+    "name": "툰베어",
+    "types": [
+      "ice"
+    ],
+    "base_stats": [
+      95,
+      110,
+      80,
+      70,
+      80,
+      50
+    ],
+    "base_stat_total": 485,
+    "location_ids": [
+      37
+    ],
+    "evolution_from": [
+      {
+        "id": 119,
+        "name": "코고미",
+        "condition": "37"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 121,
+    "name": "프리지오",
+    "types": [
+      "ice"
+    ],
+    "base_stats": [
+      70,
+      50,
+      30,
+      95,
+      135,
+      105
+    ],
+    "base_stat_total": 485,
+    "location_ids": [
+      36
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 122,
+    "name": "쪼마리",
+    "types": [
+      "bug"
+    ],
+    "base_stats": [
+      50,
+      40,
+      85,
+      40,
+      65,
+      25
+    ],
+    "base_stat_total": 305,
+    "location_ids": [
+      8,
+      38
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 123,
+        "name": "어지리더",
+        "condition": "통신"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 123,
+    "name": "어지리더",
+    "types": [
+      "bug"
+    ],
+    "base_stats": [
+      80,
+      70,
+      40,
+      100,
+      60,
+      145
+    ],
+    "base_stat_total": 495,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 122,
+        "name": "쪼마리",
+        "condition": "통신"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 124,
+    "name": "메더",
+    "types": [
+      "ground",
+      "electric"
+    ],
+    "base_stats": [
+      109,
+      66,
+      84,
+      81,
+      99,
+      32
+    ],
+    "base_stat_total": 471,
+    "location_ids": [
+      8,
+      38
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 125,
+    "name": "비조푸",
+    "types": [
+      "fighting"
+    ],
+    "base_stats": [
+      45,
+      85,
+      50,
+      55,
+      50,
+      65
+    ],
+    "base_stat_total": 350,
+    "location_ids": [
+      14,
+      37,
+      39
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 126,
+        "name": "비조도",
+        "condition": "50"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 126,
+    "name": "비조도",
+    "types": [
+      "fighting"
+    ],
+    "base_stats": [
+      65,
+      125,
+      60,
+      95,
+      60,
+      105
+    ],
+    "base_stat_total": 510,
+    "location_ids": [
+      14
+    ],
+    "evolution_from": [
+      {
+        "id": 125,
+        "name": "비조푸",
+        "condition": "50"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 127,
+    "name": "크리만",
+    "types": [
+      "dragon"
+    ],
+    "base_stats": [
+      77,
+      120,
+      90,
+      60,
+      90,
+      48
+    ],
+    "base_stat_total": 485,
+    "location_ids": [
+      37
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 128,
+    "name": "골비람",
+    "types": [
+      "ground",
+      "ghost"
+    ],
+    "base_stats": [
+      59,
+      74,
+      50,
+      35,
+      50,
+      35
+    ],
+    "base_stat_total": 303,
+    "location_ids": [
+      37
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 129,
+        "name": "골루그",
+        "condition": "43"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 129,
+    "name": "골루그",
+    "types": [
+      "ground",
+      "ghost"
+    ],
+    "base_stats": [
+      89,
+      124,
+      80,
+      55,
+      80,
+      55
+    ],
+    "base_stat_total": 483,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 128,
+        "name": "골비람",
+        "condition": "43"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 130,
+    "name": "자망칼",
+    "types": [
+      "dark",
+      "steel"
+    ],
+    "base_stats": [
+      45,
+      85,
+      70,
+      40,
+      40,
+      60
+    ],
+    "base_stat_total": 340,
+    "location_ids": [
+      9,
+      11
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 131,
+        "name": "절각참",
+        "condition": "52"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 131,
+    "name": "절각참",
+    "types": [
+      "dark",
+      "steel"
+    ],
+    "base_stats": [
+      65,
+      125,
+      100,
+      60,
+      70,
+      70
+    ],
+    "base_stat_total": 490,
+    "location_ids": [
+      11
+    ],
+    "evolution_from": [
+      {
+        "id": 130,
+        "name": "자망칼",
+        "condition": "52"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 132,
+    "name": "버프론",
+    "types": [
+      "normal"
+    ],
+    "base_stats": [
+      95,
+      110,
+      95,
+      40,
+      95,
+      55
+    ],
+    "base_stat_total": 490,
+    "location_ids": [
+      10
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 133,
+    "name": "수리둥보",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "base_stats": [
+      70,
+      83,
+      50,
+      37,
+      50,
+      60
+    ],
+    "base_stat_total": 350,
+    "location_ids": [
+      10,
+      11,
+      25,
+      39
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 134,
+        "name": "워글",
+        "condition": "54"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 134,
+    "name": "워글",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "base_stats": [
+      100,
+      123,
+      75,
+      57,
+      75,
+      80
+    ],
+    "base_stat_total": 510,
+    "location_ids": [
+      11,
+      25
+    ],
+    "evolution_from": [
+      {
+        "id": 133,
+        "name": "수리둥보",
+        "condition": "54"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 135,
+    "name": "벌차이",
+    "types": [
+      "dark",
+      "flying"
+    ],
+    "base_stats": [
+      70,
+      55,
+      75,
+      45,
+      65,
+      60
+    ],
+    "base_stat_total": 370,
+    "location_ids": [
+      10,
+      11,
+      25,
+      39
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 136,
+        "name": "버랜지나",
+        "condition": "54"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 136,
+    "name": "버랜지나",
+    "types": [
+      "dark",
+      "flying"
+    ],
+    "base_stats": [
+      110,
+      65,
+      105,
+      55,
+      95,
+      80
+    ],
+    "base_stat_total": 510,
+    "location_ids": [
+      11,
+      25
+    ],
+    "evolution_from": [
+      {
+        "id": 135,
+        "name": "벌차이",
+        "condition": "54"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 137,
+    "name": "앤티골",
+    "types": [
+      "fire"
+    ],
+    "base_stats": [
+      85,
+      97,
+      66,
+      105,
+      66,
+      65
+    ],
+    "base_stat_total": 484,
+    "location_ids": [
+      39
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 138,
+    "name": "아이앤트",
+    "types": [
+      "bug",
+      "steel"
+    ],
+    "base_stats": [
+      58,
+      109,
+      112,
+      48,
+      48,
+      109
+    ],
+    "base_stat_total": 484,
+    "location_ids": [
+      39
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 139,
+    "name": "모노두",
+    "types": [
+      "dark",
+      "dragon"
+    ],
+    "base_stats": [
+      52,
+      65,
+      50,
+      45,
+      50,
+      38
+    ],
+    "base_stat_total": 300,
+    "location_ids": [
+      39
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 140,
+        "name": "디헤드",
+        "condition": "50"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 140,
+    "name": "디헤드",
+    "types": [
+      "dark",
+      "dragon"
+    ],
+    "base_stats": [
+      72,
+      85,
+      70,
+      65,
+      70,
+      58
+    ],
+    "base_stat_total": 420,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 139,
+        "name": "모노두",
+        "condition": "50"
+      }
+    ],
+    "evolution_to": [
+      {
+        "id": 141,
+        "name": "삼삼드래",
+        "condition": "64"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 141,
+    "name": "삼삼드래",
+    "types": [
+      "dark",
+      "dragon"
+    ],
+    "base_stats": [
+      92,
+      105,
+      90,
+      125,
+      90,
+      98
+    ],
+    "base_stat_total": 600,
+    "location_ids": null,
+    "evolution_from": [
+      {
+        "id": 140,
+        "name": "디헤드",
+        "condition": "64"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 142,
+    "name": "활화르바",
+    "types": [
+      "bug",
+      "fire"
+    ],
+    "base_stats": [
+      55,
+      85,
+      55,
+      50,
+      55,
+      60
+    ],
+    "base_stat_total": 360,
+    "location_ids": [
+      18
+    ],
+    "evolution_from": null,
+    "evolution_to": [
+      {
+        "id": 143,
+        "name": "불카모스",
+        "condition": "59"
+      }
+    ],
+    "usable": 1
+  },
+  {
+    "id": 143,
+    "name": "불카모스",
+    "types": [
+      "bug",
+      "fire"
+    ],
+    "base_stats": [
+      85,
+      60,
+      65,
+      135,
+      105,
+      100
+    ],
+    "base_stat_total": 550,
+    "location_ids": [
+      30
+    ],
+    "evolution_from": [
+      {
+        "id": 142,
+        "name": "활화르바",
+        "condition": "59"
+      }
+    ],
+    "evolution_to": null,
+    "usable": 1
+  },
+  {
+    "id": 144,
+    "name": "코바르온",
+    "types": [
+      "steel",
+      "fighting"
+    ],
+    "base_stats": [
+      91,
+      90,
+      129,
+      90,
+      72,
+      108
+    ],
+    "base_stat_total": 580,
+    "location_ids": [
+      34
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 0
+  },
+  {
+    "id": 145,
+    "name": "테라키온",
+    "types": [
+      "rock",
+      "fighting"
+    ],
+    "base_stats": [
+      91,
+      129,
+      90,
+      72,
+      90,
+      108
+    ],
+    "base_stat_total": 580,
+    "location_ids": [
+      39
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 0
+  },
+  {
+    "id": 146,
+    "name": "비리디온",
+    "types": [
+      "grass",
+      "fighting"
+    ],
+    "base_stats": [
+      91,
+      90,
+      72,
+      90,
+      129,
+      108
+    ],
+    "base_stat_total": 580,
+    "location_ids": [
+      28
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 0
+  },
+  {
+    "id": 147,
+    "name": "토네로스",
+    "types": [
+      "flying"
+    ],
+    "base_stats": [
+      79,
+      115,
+      70,
+      125,
+      80,
+      111
+    ],
+    "base_stat_total": 580,
+    "location_ids": null,
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 0
+  },
+  {
+    "id": 148,
+    "name": "볼트로스",
+    "types": [
+      "electric",
+      "flying"
+    ],
+    "base_stats": [
+      79,
+      115,
+      70,
+      125,
+      80,
+      111
+    ],
+    "base_stat_total": 580,
+    "location_ids": null,
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 0
+  },
+  {
+    "id": 149,
+    "name": "레시라무",
+    "types": [
+      "dragon",
+      "fire"
+    ],
+    "base_stats": [
+      100,
+      120,
+      100,
+      150,
+      120,
+      90
+    ],
+    "base_stat_total": 680,
+    "location_ids": null,
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 0
+  },
+  {
+    "id": 150,
+    "name": "제크로무",
+    "types": [
+      "dragon",
+      "electric"
+    ],
+    "base_stats": [
+      100,
+      150,
+      120,
+      120,
+      100,
+      90
+    ],
+    "base_stat_total": 680,
+    "location_ids": null,
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 0
+  },
+  {
+    "id": 151,
+    "name": "랜드로스",
+    "types": [
+      "ground",
+      "flying"
+    ],
+    "base_stats": [
+      89,
+      125,
+      90,
+      115,
+      80,
+      101
+    ],
+    "base_stat_total": 600,
+    "location_ids": [
+      42
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 0
+  },
+  {
+    "id": 152,
+    "name": "큐레무",
+    "types": [
+      "dragon",
+      "ice"
+    ],
+    "base_stats": [
+      125,
+      130,
+      90,
+      130,
+      90,
+      95
+    ],
+    "base_stat_total": 660,
+    "location_ids": [
+      40
+    ],
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 0
+  },
+  {
+    "id": 153,
+    "name": "케르디오",
+    "types": [
+      "water",
+      "fighting"
+    ],
+    "base_stats": [
+      91,
+      72,
+      90,
+      129,
+      90,
+      108
+    ],
+    "base_stat_total": 580,
+    "location_ids": null,
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 0
+  },
+  {
+    "id": 154,
+    "name": "메로엣타",
+    "types": [
+      "normal",
+      "psychic"
+    ],
+    "base_stats": [
+      100,
+      77,
+      77,
+      128,
+      128,
+      90
+    ],
+    "base_stat_total": 600,
+    "location_ids": null,
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 0
+  },
+  {
+    "id": 155,
+    "name": "게노세크트",
+    "types": [
+      "bug",
+      "steel"
+    ],
+    "base_stats": [
+      71,
+      120,
+      95,
+      120,
+      95,
+      99
+    ],
+    "base_stat_total": 600,
+    "location_ids": null,
+    "evolution_from": null,
+    "evolution_to": null,
+    "usable": 0
+  }
+]
