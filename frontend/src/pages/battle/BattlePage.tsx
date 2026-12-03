@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useApi, useApiAll, type RecommendedMoves, type TrainerDetail } from "../../api/client";
-import { startBgm, stopBgm, sceneForCategory } from "../../battle/bgm";
+import { enterBattleScreen, leaveBattleScreen, sceneForCategory, startBgm, stopBgm, stopBgmIfLeftBattle } from "../../battle/bgm";
 import { flashHit, playMoveEffect } from "../../battle/effects";
 import { recall, sendOut, trainerExit } from "../../battle/sendout";
 import { playHit, preloadSfx } from "../../battle/sfx";
@@ -31,9 +31,6 @@ const sleep = (ms: number) => new Promise<void>((resolve) => window.setTimeout(r
  * 애니메이션이 끝났다는 신호가 오지 않는 드문 경우에도 전투가 멈추지 않게 합니다 (서버 점검 22판 중 1번 멈춤 대비).
  */
 const within = <T,>(promise: Promise<T>, ms: number): Promise<T | undefined> => Promise.race([promise, sleep(ms).then(() => undefined)]);
-
-/** 지금 붙어 있는 전투 화면 수 (화면을 떠날 때 BGM을 멈추는 데 씀) */
-let mountedBattles = 0;
 
 /**
  * 모의 전투 화면 (/trainers/detail/:trainerId/battle).
@@ -65,16 +62,14 @@ export function BattlePage() {
     return { mine, foes };
   }, [picked, trainer.status, trainer.data, moves.status, moves.data, movePaths.length]);
 
-  // 화면을 떠나면 음악을 멈춥니다.
+  // 화면을 떠나면 배틀 음악을 멈춥니다.
   // (개발 모드 StrictMode는 화면을 한 번 뗐다 다시 붙이므로, 다음 틱에도 전투 화면이 없을 때만 멈춥니다)
   useEffect(() => {
-    mountedBattles += 1;
+    enterBattleScreen();
     preloadSfx();
     return () => {
-      mountedBattles -= 1;
-      window.setTimeout(() => {
-        if (mountedBattles === 0) stopBgm();
-      }, 0);
+      leaveBattleScreen();
+      stopBgmIfLeftBattle();
     };
   }, []);
 

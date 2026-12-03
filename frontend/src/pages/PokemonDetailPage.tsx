@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { DesignFrame, DesignTopbar } from "../components/DesignFrame";
 import { combineStatus, useApi, useApiAll, type Location, type PokemonDetail, type Recommendation, type TrainerSummary } from "../api/client";
-import { useTrainers } from "../api/trainers";
+import { storyGymLeaders, useTrainers } from "../api/trainers";
+import { useGameVersion } from "../lib/gameSave";
 import { StatusView } from "../components/StatusView";
 import { markerStyle, placePosition } from "../config/mapGraph";
 import { PORTRAIT_FORMAT, trainerImageSrc } from "../config/trainerGroups";
@@ -132,7 +133,9 @@ function PokemonDetailView({
   const immuneTo = TYPE_KEYS.filter((a) => attackMultiplier(a, pokemon.types) === 0);
 
   // 관장 상성: 추천 API(#25)로 관장마다 점수·평가·이유를 받습니다 (상대 파티 전체 기준, 서버 알고리즘).
-  const leaders = trainers.filter((t) => t.category === "gym-leader");
+  // 관장은 스토리에서 실제로 상대하는 8명 (1번은 시작 포켓몬에 따라 콘, 8번은 고른 버전의 관장)
+  const version = useGameVersion();
+  const leaders = storyGymLeaders(trainers, version);
   const recs = useApiAll<Recommendation>(
     leaders.map((t) => `/recommendations?pokemon_id=${pokemon.id}&trainer_id=${encodeURIComponent(t.id)}`),
   );

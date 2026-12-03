@@ -5,6 +5,7 @@ import { bwAnimatedUrl } from "../../lib/pokemon";
 import { DesignFrame, DesignTopbar } from "../../components/DesignFrame";
 import { CHAMPION_ID, forVersion, TRAINER_IMAGE_BASE, type GameVersion } from "../../config/trainerGroups";
 import { useGameVersion } from "../../lib/gameSave";
+import { FIRST_GYM_LEADER } from "../../config/storyProgress";
 import emblemPng from "../../data/plasma/plasma-emblem.png";
 import emblemGif from "../../data/plasma/plasma-emblem.gif";
 
@@ -20,8 +21,8 @@ import emblemGif from "../../data/plasma/plasma-emblem.gif";
  * 마우스를 올린 효과는 키보드로 고를 때(포커스)도 같습니다.
  */
 
-/** 체육관 순서대로 카드에 세울 관장 (1번은 세 쌍둥이 중 덴트, 8번은 고른 버전의 관장) */
-const gymFaces = (version: GameVersion): string[] => ["cilan", "lenora", "burgh", "elesa", "clay", "skyla", "brycen", forVersion(["drayden", "iris"], version)[0]];
+/** 체육관 순서대로 카드에 세울 관장 (1번은 시작 포켓몬에 따라 실제로 상대하는 관장 = 뚜꾸리 → 콘, 8번은 고른 버전의 관장) */
+const gymFaces = (version: GameVersion): string[] => [FIRST_GYM_LEADER, "lenora", "burgh", "elesa", "clay", "skyla", "brycen", forVersion(["drayden", "iris"], version)[0]];
 
 const ELITE_FACES: readonly string[] = ["shauntal", "grimsley", "caitlin", "marshal"];
 

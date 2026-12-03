@@ -33,6 +33,8 @@ export interface FlagItem {
   color: string;
   people: FlagPerson[];
   locked?: boolean;
+  /** 이번에 새로 열려서 열리는 효과를 보여 줄 패널 (화면에 돌아왔을 때, lib/unlock.ts) */
+  unlocking?: boolean;
   /** 이름 아래 작은 글씨 (예: 타입, 시티 이름) */
   sub?: string;
 }
@@ -87,6 +89,7 @@ export function LeaderFlags({ group, flags, aside, onPick }: Props) {
       const classes = ["vsp"];
       if (selected) classes.push("sel");
       if (flag.locked) classes.push("locked");
+      if (flag.unlocking && !flag.locked) classes.push("unlocking");
       if (single) classes.push("single");
       return (
         <div

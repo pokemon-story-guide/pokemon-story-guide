@@ -1,17 +1,18 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { DesignFrame, DesignTopbar } from "../../components/DesignFrame";
-import { useApi, useApiAll, type PokemonCard, type Recommendation, type TrainerCategory, type TrainerDetail } from "../../api/client";
+import { useApi, type TrainerCategory, type TrainerDetail } from "../../api/client";
 import { StatusView } from "../../components/StatusView";
 import { PickPokemonModal } from "../../components/battle/PickPokemonModal";
 import { SaveToast } from "../../components/battle/SaveToast";
 import { EliteIntro } from "../../components/EliteIntro";
 import { playEncounter } from "../../battle/sfx";
+import { preloadBgm, sceneForCategory, startBgm, stopBgm, stopBgmIfLeftBattle } from "../../battle/bgm";
 import { loadSaveFor, useCurrentSave } from "../../lib/gameSave";
 import { detailPortraitSrc, GYM_CITIES, trainerBustSrc } from "../../config/trainerGroups";
 import { playSound, SOUND_CHOOSE } from "../../sound";
 import { bwSpriteUrl, defenseMatchup, multLabel, typeLabel } from "../../lib/pokemon";
-import { useStoryAvailability } from "../../lib/storyAvailability";
+import { useStoryRecommendations } from "../../lib/storyRecommendations";
 
 const ROLE_LABEL: Record<TrainerCategory, string> = {
   "gym-leader": "관장",
@@ -56,63 +57,21 @@ export function TrainerDetailPage() {
   return <TrainerDetailView trainer={api.data} />;
 }
 
-/**
- * 추천에서 빼는 전설·환상 포켓몬 (data/mon.json의 usable: 0).
- * 포켓몬 API 응답에 usable이 없어 임시로 화면에 둡니다. API에 생기면 그 값으로 바꿉니다.
- */
-const LEGENDARY_IDS: ReadonlySet<number> = new Set([0, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155]);
-
 /** 처음 보여 줄 추천 포켓몬 수 (더보기를 누르면 전부) */
 const REC_SHOWN = 6;
 
 /**
- * 이 상대에게 추천하는 포켓몬.
- * 임시 방식: 추천 API(#25)에 포켓몬마다 "포켓몬 vs 이 상대" 점수를 물어보고 줄 세웁니다
- * (약 140번 요청, 처음 한 번 1~2초). 목록 API(예: /api/recommendations/top)가 생기면 요청 부분만 교체합니다.
- *
- * 순서 (스토리 진행 기준, lib/storyAvailability.ts):
- * 1) 이 상대를 만나기 전에 잡거나 진화시킬 수 있는 포켓몬을 점수 높은 순으로
- * 2) 그다음 이 상대 뒤에 잡을 수 있는 포켓몬을 먼저 갈 수 있는 장소 순으로, 같은 단계 안에서는 점수 높은 순으로
+ * 이 상대에게 추천하는 포켓몬. 순서는 lib/storyRecommendations.ts (스토리 순서 → 추천 점수).
+ * 대결하기의 "상대 추천" 탭도 같은 순서를 씁니다.
  */
 function RecommendedPokemon({ trainerId, level }: { trainerId: string; level: number }) {
   const [more, setMore] = useState(false);
-  const list = useApi<PokemonCard[]>("/pokemon");
-  const candidates = (list.data ?? []).filter((p) => !LEGENDARY_IDS.has(p.id));
-  const recs = useApiAll<Recommendation>(
-    candidates.map((p) => `/recommendations?pokemon_id=${p.id}&trainer_id=${encodeURIComponent(trainerId)}`),
-  );
-  const story = useStoryAvailability(
-    trainerId,
-    level,
-    candidates.map((p) => p.id),
-  );
+  const { status, error, retry, ranked } = useStoryRecommendations(trainerId, level);
 
-  if (list.status !== "ok" || recs.status !== "ok" || story.status !== "ok" || !story.info || candidates.length === 0) {
-    const status = list.status === "error" || recs.status === "error" || story.status === "error" ? "error" : "loading";
-    return (
-      <StatusView
-        status={status}
-        what="추천 포켓몬"
-        error={list.error ?? recs.error ?? story.error}
-        onRetry={() => {
-          list.retry();
-          recs.retry();
-          story.retry();
-        }}
-      />
-    );
+  if (status !== "ok" || !ranked) {
+    return <StatusView status={status} what="추천 포켓몬" error={error} onRetry={retry} />;
   }
 
-  const info = story.info;
-  const ranked = candidates
-    .map((p, i) => ({ ...p, rec: recs.data[i], story: info(p.id) }))
-    .sort(
-      (a, b) =>
-        Number(b.story.available) - Number(a.story.available) ||
-        (a.story.available ? 0 : a.story.firstStage - b.story.firstStage) ||
-        b.rec.score - a.rec.score ||
-        a.id - b.id,
-    );
   const shown = more ? ranked : ranked.slice(0, REC_SHOWN);
   return (
     <>
@@ -177,6 +136,10 @@ function TrainerDetailView({ trainer }: { trainer: TrainerDetail }) {
     img.src = trainerBustSrc(trainer.id);
     return img;
   });
+  // 대결하기로 배틀 BGM을 튼 채 이 화면을 떠나면(전투 화면으로 가는 경우는 제외) 배틀 BGM을 끕니다
+  useEffect(() => () => stopBgmIfLeftBattle(), []);
+  // 고르기 창에서 "배틀 시작"을 누르기 전까지 쓸 곡을 미리 받아 둡니다
+  useEffect(() => preloadBgm(sceneForCategory(trainer.category)), [trainer.category]);
   const roleLabel = ROLE_LABEL[trainer.category];
   // 세이브(묵데이터): 관장 등을 눌러 들어오면 이미 불러와 있습니다. 주소로 바로 들어와 아직 없으면 이 상대 시점으로 불러옵니다.
   const save = useCurrentSave();
@@ -225,6 +188,8 @@ function TrainerDetailView({ trainer }: { trainer: TrainerDetail }) {
               onClick={() => {
                 playSound(SOUND_CHOOSE);
                 playEncounter();
+                // 실제 게임처럼 조우 연출과 함께 그 상대의 배틀 BGM을 시작합니다 (battle/bgm.ts)
+                startBgm(sceneForCategory(trainer.category));
                 setBand(true);
               }}
             >
@@ -339,7 +304,17 @@ function TrainerDetailView({ trainer }: { trainer: TrainerDetail }) {
           }}
         />
       )}
-      {picking && <PickPokemonModal trainer={trainer} level={ace + 3} onClose={() => setPicking(false)} />}
+      {picking && (
+        <PickPokemonModal
+          trainer={trainer}
+          level={ace + 3}
+          onClose={() => {
+            // 대결하지 않고 닫으면 배틀 BGM을 끕니다
+            stopBgm();
+            setPicking(false);
+          }}
+        />
+      )}
       {fromPick && save && <SaveToast save={save} />}
     </DesignFrame>
   );

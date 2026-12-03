@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import "../styles/design.css";
 import "../styles/game-theme.css";
 import logoUrl from "../data/ui/logo.png";
@@ -61,14 +61,21 @@ export function useVersionToggle() {
   return { toggle, toast };
 }
 
-/** 목업의 상단 바: 로고만 가운데에 둡니다. 뒤로 가기 링크는 실제 이동을 위해 왼쪽에 추가했습니다. */
+/**
+ * 목업의 상단 바: 로고만 가운데에 둡니다. 뒤로 가기 링크는 실제 이동을 위해 왼쪽에 추가했습니다.
+ * 다른 화면에서 "돌아올 곳"을 넘겨받았으면(navigate의 state.backTo, 예: 맵 정보에서 고른 상태) 그곳으로 돌아갑니다.
+ */
 export function DesignTopbar({ backTo, backLabel = "뒤로" }: { backTo?: string; backLabel?: string }) {
   const { toggle, toast } = useVersionToggle();
+  const from = useLocation().state as { backTo?: unknown; backLabel?: unknown } | null;
+  const fromTo = typeof from?.backTo === "string" && /^\/(?!\/)/.test(from.backTo) ? from.backTo : null;
+  const to = fromTo ?? backTo;
+  const label = fromTo && typeof from?.backLabel === "string" ? from.backLabel : backLabel;
   return (
     <header className="topbar">
-      {backTo && (
-        <Link className="back" to={backTo}>
-          ← {backLabel}
+      {to && (
+        <Link className="back" to={to}>
+          ← {label}
         </Link>
       )}
       {/* 숨은 버튼: 위쪽 바의 PokéNav 로고를 눌렀을 때만 블랙 ↔ 화이트 */}

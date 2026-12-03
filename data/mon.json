@@ -1124,7 +1124,6 @@
       15,
       16,
       18,
-      20,
       25,
       26,
       28,
@@ -1850,9 +1849,7 @@
       95
     ],
     "base_stat_total": 480,
-    "location_ids": [
-      29
-    ],
+    "location_ids": null,
     "evolution_from": [
       {
         "id": 60,
@@ -1902,7 +1899,6 @@
     ],
     "base_stat_total": 325,
     "location_ids": [
-      8,
       29
     ],
     "evolution_from": null,

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { StatusView } from "../components/StatusView";
 import { forVersion, PLASMA_GHETSIS_ID, type GameVersion } from "../config/trainerGroups";
+import { FIRST_GYM_LEADER } from "../config/storyProgress";
 import { useGameVersion } from "../lib/gameSave";
 import { byId, useApi, type TrainerSummary } from "./client";
 
@@ -10,12 +11,26 @@ import { byId, useApi, type TrainerSummary } from "./client";
  * - 관장: badge_order(1~8)로 체육관을 나눔 (같은 번호 = 같은 체육관)
  * - 사천왕·챔피언·플라스마단: category, 순서는 API가 준 순서
  * - 버전 전용 인물(8번 관장, N의 성)은 고른 버전만 남김 (forVersion)
+ * - 1번 체육관(성신시티 세 쌍둥이)은 시작 포켓몬에 따라 실제로 상대하는 관장 한 명만 남김 (뚜꾸리 → 콘, config/storyProgress.ts)
  */
+
+/** 스토리에서 실제로 상대하는 관장인지 (1번 체육관은 시작 포켓몬에 따라 한 명) */
+export function isStoryGymLeader(t: TrainerSummary): boolean {
+  return t.category === "gym-leader" && (t.badge_order !== 1 || t.id === FIRST_GYM_LEADER);
+}
+
+/** 스토리에서 상대하는 관장 목록 (1번은 콘, 8번은 고른 버전의 관장) */
+export function storyGymLeaders(list: readonly TrainerSummary[], version: GameVersion): TrainerSummary[] {
+  const visible = new Set(forVersion(list.map((t) => t.id), version));
+  return list.filter((t) => visible.has(t.id) && isStoryGymLeader(t));
+}
 export interface TrainerGroups {
   /** id → 트레이너 */
   byId: Record<string, TrainerSummary>;
-  /** 체육관 번호(1~8) → 관장 목록 */
+  /** 체육관 번호(1~8) → 스토리에서 상대하는 관장 (1번은 시작 포켓몬에 따라 한 명) */
   gym: (badge: number) => TrainerSummary[];
+  /** 체육관 번호(1~8) → 그 체육관의 관장 전부 (1번은 콘·덴트·팟 셋, 관장 선택 화면용) */
+  gymAll: (badge: number) => TrainerSummary[];
   eliteFour: TrainerSummary[];
   champion: TrainerSummary | undefined;
   ghetsis: TrainerSummary | undefined;
@@ -28,7 +43,8 @@ export function groupTrainers(list: readonly TrainerSummary[], version: GameVers
   const shown = list.filter((t) => visible.has(t.id));
   return {
     byId: byId(list),
-    gym: (badge) => shown.filter((t) => t.category === "gym-leader" && t.badge_order === badge),
+    gym: (badge) => shown.filter((t) => isStoryGymLeader(t) && t.badge_order === badge),
+    gymAll: (badge) => shown.filter((t) => t.category === "gym-leader" && t.badge_order === badge),
     eliteFour: shown.filter((t) => t.category === "elite-four"),
     champion: shown.find((t) => t.category === "champion"),
     ghetsis: shown.find((t) => t.id === PLASMA_GHETSIS_ID),
